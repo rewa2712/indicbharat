@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>कथा · Indic Stories — Panchatantra, Vikram-Betaal, Folk Tales &amp; Epics | Indic Bharat</title>
-  <meta name="description" content="Read or listen to 12 timeless Indian stories — Panchatantra fables, interactive Vikram & Betaal riddles, Birbal & Tenali Rama folk tales, and Indian epics — crafted for kids and elders." />
+  <title>कथा · Indic Stories — Hindi &amp; English Tales | Indic Bharat</title>
+  <meta name="description" content="Read or listen to 12 timeless Indian stories in Hindi (हिन्दी) and English — Panchatantra fables, interactive Vikram & Betaal riddles, Birbal & Tenali Rama folk tales, and Indian epics — with Indian Female & Male narration." />
   <link rel="canonical" href="https://www.indicbharat.com/stories/" />
-  <meta property="og:title" content="कथा · Indic Stories — Indic Bharat" />
-  <meta property="og:description" content="12 timeless Indian stories with audio read-aloud, adjustable elder-friendly text size, interactive Vikram & Betaal riddles, and Sanskrit morals." />
+  <meta property="og:title" content="कथा · Indic Stories (हिन्दी &amp; English) — Indic Bharat" />
+  <meta property="og:description" content="12 timeless Indian stories in Hindi & English with Indian Female & Male audio narration, adjustable elder-friendly text size, and interactive Vikram & Betaal riddles." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.indicbharat.com/stories/" />
   <meta name="theme-color" content="#120b08" />
@@ -101,9 +101,9 @@
 
     .story-prose p {
       margin-bottom: 1.15em;
-      line-height: 1.82;
+      line-height: 1.85;
     }
-    .story-prose p:first-child::first-letter {
+    .story-prose.is-en p:first-child::first-letter {
       font-family: var(--font-display);
       font-size: 2.6em;
       line-height: 0.9;
@@ -137,17 +137,25 @@
 
     <!-- Main Catalog Container -->
     <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
-      <!-- Hero Intro -->
+      <!-- Hero Intro + Top Language Switcher -->
       <section class="text-center max-w-2xl mx-auto space-y-3">
         <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#f5b942]">
           कथा · Bedtime &amp; Chai-Time Tales
         </p>
-        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+        <h1 id="pageHeading" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
           Indic Stories
         </h1>
-        <p class="text-sm sm:text-base text-[#fff1df]/82 leading-relaxed">
-          Timeless Panchatantra fables, interactive Vikram &amp; Betaal riddles, Birbal &amp; Tenali Rama wit, and epics — with read-aloud audio and adjustable text size for kids &amp; elders.
+        <p id="pageSubhead" class="text-sm sm:text-base text-[#fff1df]/82 leading-relaxed">
+          Timeless Panchatantra fables, interactive Vikram &amp; Betaal riddles, Birbal &amp; Tenali Rama wit, and epics — in both हिन्दी and English, with Indian Female &amp; Male narration.
         </p>
+
+        <!-- Primary Language Toggle -->
+        <div class="pt-1 flex justify-center">
+          <div class="inline-flex items-center rounded-full glass-chip p-1 text-xs" role="group" aria-label="Story language">
+            <button id="topLangEn" type="button" class="px-4 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">English</button>
+            <button id="topLangHi" type="button" class="px-4 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">हिन्दी</button>
+          </div>
+        </div>
       </section>
 
       <!-- Filter & Search Bar -->
@@ -177,7 +185,7 @@
     <!-- Footer -->
     <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#fff1df]/50">
       <span>www.indicbharat.com/stories</span>
-      <span>Tap any story to read or listen aloud</span>
+      <span>Tap any story to read or listen in हिन्दी or English</span>
     </footer>
   </div>
 
@@ -198,12 +206,12 @@
             <span id="readerReadTime" class="text-[#fff1df]/65">3 min read</span>
           </div>
           <h2 id="readerTitle" class="font-display text-xl sm:text-2xl font-bold text-[#fffaf2] mt-1 leading-snug"></h2>
-          <p id="readerDevanagari" class="text-xs text-[#ffd9a0]/85 mt-0.5"></p>
+          <p id="readerSubtitle" class="text-xs text-[#ffd9a0]/85 mt-0.5"></p>
         </div>
         <button id="closeReaderBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0 cursor-pointer" aria-label="Close reader">✕</button>
       </div>
 
-      <!-- Reader Toolbar: Indian Female/Male Narration, Font Size, Bookmark, Share -->
+      <!-- Reader Toolbar: Language, Indian Female/Male Narration, Font Size, Bookmark, Share -->
       <div class="px-5 sm:px-7 py-3 border-b border-white/10 bg-black/25 space-y-2.5 shrink-0">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -214,10 +222,19 @@
             <button id="stopSpeakBtn" type="button" class="hidden px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer">
               Stop
             </button>
+
+            <!-- Language Toggle inside Reader -->
+            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Story language">
+              <button id="readerLangEn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer">EN</button>
+              <button id="readerLangHi" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer">हिन्दी</button>
+            </div>
+
+            <!-- Indian Female / Male Narrator Toggle -->
             <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Narrator voice">
               <button id="voiceFemaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="true" title="Indian Female narrator">Female</button>
               <button id="voiceMaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="false" title="Indian Male narrator">Male</button>
             </div>
+
             <select id="speechRate" aria-label="Narration speed" class="px-2.5 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
               <option value="0.85">0.85x Calm</option>
               <option value="1" selected>1.0x Normal</option>
@@ -252,7 +269,7 @@
       <div id="readerScroll" class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-6">
         <article id="readerBody" class="story-prose text-[#fff6ea]/92"></article>
 
-        <!-- Interactive Vikram & Betaal Riddle Box (shown only for riddle stories) -->
+        <!-- Interactive Vikram & Betaal Riddle Box -->
         <section id="riddleBox" class="hidden rounded-2xl p-5 bg-[#d94e1f]/12 border border-[#f5b942]/35 space-y-4">
           <div class="space-y-1">
             <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Betaal's Riddle · बेताल का प्रश्न</p>
@@ -260,7 +277,7 @@
           </div>
           <div id="riddleOptions" class="grid grid-cols-1 gap-2"></div>
           <div id="riddleVerdict" class="hidden rounded-xl p-4 bg-black/35 border border-[#f5b942]/25 space-y-1.5">
-            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]">King Vikramaditya's Verdict</p>
+            <p id="riddleVerdictLabel" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]">King Vikramaditya's Verdict</p>
             <p id="riddleAnswerText" class="text-sm text-[#fff1df]/90 leading-relaxed"></p>
           </div>
         </section>
@@ -285,294 +302,43 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-xs font-semibold glass-panel text-[#fffaf2]" role="status" aria-live="polite"></div>
 
+  <script src="stories-data.js"></script>
   <script>
     (function () {
-      const CATEGORIES = [
-        { id: "all", label: "All Tales" },
-        { id: "panchatantra", label: "Panchatantra" },
-        { id: "vikram-betaal", label: "Vikram & Betaal" },
-        { id: "folk", label: "Folk Tales" },
-        { id: "epics", label: "Indian Epics" },
-        { id: "saved", label: "Saved ♥" }
-      ];
+      const STORIES = window.INDIC_STORIES || [];
 
-      const STORIES = [
-        {
-          id: "monkey-and-crocodile",
-          title: "The Monkey and the Crocodile",
-          devanagari: "बन्दर और मगरमच्छ",
-          category: "panchatantra",
-          categoryLabel: "Panchatantra",
-          readTime: "3 min",
-          vibe: "Kids & Family",
-          excerpt: "A sweet jamun tree, a treacherous river crossing, and the quick wit that turned danger into escape.",
-          subhashita: "बुद्धिर्यस्य बलं तस्य — Intelligence is true strength.",
-          moral: "In moments of sudden danger, panic clouds the mind, while calm presence of mind finds a path home.",
-          paragraphs: [
-            "On the bank of a wide, shimmering river grew a tall jamun tree heavy with sweet purple fruit. In its cool branches lived a cheerful monkey named Raktamukha. One warm afternoon, a tired crocodile swam to the shade beneath the tree. Seeing his hunger, the monkey tossed down a handful of ripe jamuns.",
-            "The crocodile had never tasted anything so sweet. Soon he visited every day, and the two became close companions, trading stories of the river and the forest. The monkey always sent extra berries for the crocodile's wife.",
-            "At home, the crocodile's wife tasted the nectar-sweet fruit and grew greedy. 'If the fruit he eats is this delicious,' she whispered, 'imagine how sweet the monkey's heart must be! Bring him to me.' Though reluctant, the crocodile gave in to her insistence.",
-            "The next day he invited the monkey for a feast across the river. Perched happily on his friend's back, the monkey noticed they were drifting toward deep, swirling water. Unable to hold back his guilt, the crocodile confessed his wife's wish.",
-            "The monkey's heart skipped, yet his voice stayed calm and warm. 'Oh, my dear friend! Why didn't you tell me earlier? We monkeys always keep our hearts safely tucked in the hollow of the jamun tree so they stay fresh! Turn around quickly and I will fetch it for your wife.'",
-            "Overjoyed, the crocodile swam straight back to the riverbank. The moment they touched shore, the monkey leaped high into the topmost branch. 'A heart never leaves the body, my foolish friend,' he called down gently. 'You traded a lifetime of sweet fruit for a moment of greed.' And from that day on, the monkey shared his jamuns only with those who kept their word."
-          ]
-        },
-        {
-          id: "clever-rabbit-and-lion",
-          title: "The Clever Rabbit and the Lion",
-          devanagari: "चतुर खरगोश और शेर",
-          category: "panchatantra",
-          categoryLabel: "Panchatantra",
-          readTime: "3 min",
-          vibe: "Kids & Elders",
-          excerpt: "When a proud lion terrorizes the jungle, the smallest creature in the forest uses a quiet well to end his reign.",
-          subhashita: "उपायेन हि यच्छक्यं न तच्छक्यं पराक्रमैः — What wit achieves, brute force cannot.",
-          moral: "Pride blinds the mighty; even the smallest voice armed with clarity can outthink arrogance.",
-          paragraphs: [
-            "Long ago, a fierce lion named Bhasuraka ruled a lush forest with sheer terror. Every day he hunted far more than he could eat. Desperate, the animals gathered and made a solemn pact: each morning one animal would walk willingly to his den so the rest could live in peace.",
-            "Weeks passed until the lot fell upon a tiny, bright-eyed rabbit. Unwilling to give up without thinking, the rabbit strolled slowly through the meadow, stopping to nibble clover and peer into a deep stone well filled with still, mirror-like water. By the time he reached the lion's cave, the sun was high.",
-            "Bhasuraka roared so loudly the leaves trembled. 'You are both tiny and late! I will devour the whole forest tonight!'",
-            "The rabbit bowed low with theatrical fear. 'Mercy, O King! Five rabbits set out for your breakfast, but on the road another huge lion stopped us, ate my four companions, and boasted that he is the true monarch of this jungle! He sent me only to challenge you.'",
-            "Blinded by rage, Bhasuraka demanded to see this rival immediately. The rabbit led him to the ancient stone well and whispered, 'Look inside his fortress, Your Majesty.'",
-            "Bhasuraka peered over the rim and saw a fierce lion glaring back from the dark water. He let out a thunderous roar—and the well echoed it back twice as loud. Furious, the lion leaped straight down to attack his own reflection, and the forest breathed freely once more."
-          ]
-        },
-        {
-          id: "four-friends-of-forest",
-          title: "The Four Friends of the Forest",
-          devanagari: "चार मित्र",
-          category: "panchatantra",
-          categoryLabel: "Panchatantra",
-          readTime: "3 min",
-          vibe: "Kids & Family",
-          excerpt: "A crow, a mouse, a slow turtle, and a swift deer prove that true friendship multiplies everyone's strengths.",
-          subhashita: "संघे शक्तिः कलौ युगे — In unity lies unstoppable strength.",
-          moral: "Every friend brings a different gift—speed, patience, vision, or quiet skill—and together no trap can hold them.",
-          paragraphs: [
-            "Beside a quiet lake lived three unlikely companions: Laghupatanaka the sharp-eyed crow, Hiranyaka the resourceful mouse, and Mantharaka the gentle turtle. One afternoon a frightened deer named Chitranga dashed into their clearing, escaping a hunter's chase. They welcomed him warmly, and the three became four.",
-            "One evening, Chitranga did not return at sunset. The crow soared above the canopy and soon spotted the deer tangled in a hunter's net near the stream. Without losing a heartbeat, the crow flew back, carried the tiny mouse gently on his back, and dropped him beside the net.",
-            "While the mouse's sharp teeth worked swiftly through the knotted ropes, the slow turtle arrived, worried for his friend. Just as the last cord snapped, heavy footsteps crunched on the dry leaves—the hunter was returning! The deer bounded into the bushes, the crow took flight, and the mouse slipped into a burrow, but the slow turtle was caught and tied into the hunter's sack.",
-            "Refusing to abandon their slowest friend, the remaining three hatched a plan. The deer ran ahead and lay down by a pond, pretending to be injured, while the crow perched softly on his antlers as if keeping watch. Seeing a bigger prize, the hunter set down his sack and hurried toward the deer.",
-            "In seconds, the mouse darted out and chewed the sack open, freeing the turtle to slide safely into the reeds. When the hunter neared the deer, Chitranga sprang up and vanished into the twilight trees. Returning to an empty sack, the bewildered hunter went home empty-handed, while the four friends celebrated under the rising moon."
-          ]
-        },
-        {
-          id: "vikram-four-scholars-lion",
-          title: "The Four Scholars and the Lion",
-          devanagari: "चार विद्वान और शेर",
-          category: "vikram-betaal",
-          categoryLabel: "Vikram & Betaal",
-          readTime: "3 min",
-          vibe: "Interactive Riddle",
-          excerpt: "Three learned brothers bring a dead lion back to life using sacred mantras—who bears the blame when it awakens?",
-          subhashita: "विद्या ददाति विनयं, विवेकश्च रक्षति — Knowledge without wisdom is perilous.",
-          moral: "True scholarship is not merely knowing how to do something, but having the wisdom to know whether it should be done.",
-          riddle: {
-            question: "Betaal laughs from King Vikram's shoulder: 'Tell me, O wise King—who among the four brothers was truly to blame for the lion's return? If you know and stay silent, your head shall shatter!'",
-            options: [
-              { text: "The first brother, who assembled the bones", correct: false },
-              { text: "The second brother, who added flesh and hide", correct: false },
-              { text: "The third brother, who breathed life into the lion without heed", correct: true },
-              { text: "The fourth brother, who climbed the tree instead of stopping them", correct: false }
-            ],
-            verdict: "King Vikramaditya replied calmly: 'The third brother is to blame. Assembling bones and hide created only a lifeless form that harmed no one. The third brother held the final power of life—and ignored the fourth brother's warning out of sheer pride. Knowledge without common sense is the root of ruin.' Hearing the wise answer, Betaal smiled and flew back to the banyan tree."
-          },
-          paragraphs: [
-            "On a moonless night, King Vikramaditya walked silently through the forest with the clever spirit Betaal draped over his shoulder. To pass the dark miles, Betaal began a tale of four Brahmin brothers who set off to earn fortune in the capital.",
-            "Three of the brothers had mastered every scripture and arcane science, yet lacked ordinary common sense. The fourth brother, Subuddhi, had no grand degrees—only a calm, practical mind. As they crossed a dense jungle, they stumbled upon the scattered white bones of a dead beast.",
-            "'Let us test our learning!' cried the eldest. Chanting a rare mantra, he knit the bones into the towering skeleton of a lion. The second brother stepped forward proudly and clothed the frame in muscle, sinew, and golden hide.",
-            "The third brother raised his hands to summon breath into the beast. 'Stop!' shouted Subuddhi. 'That is a full-grown lion! If you give it life, it will devour us all!'",
-            "'Silence, unlettered fool!' scoffed the third brother. 'You are merely jealous of our brilliance.' Seeing they would not listen, Subuddhi asked for one moment, scrambled swiftly up a tall sal tree, and held tight.",
-            "The third brother completed his chant. The lion blinked open its amber eyes, stretched its mighty paws, and roared—and in a flash, the three proud scholars met their end, leaving only Subuddhi alive in the branches above."
-          ]
-        },
-        {
-          id: "vikram-three-suitors",
-          title: "The Princess and the Three Suitors",
-          devanagari: "राजकुमारी और तीन वर",
-          category: "vikram-betaal",
-          categoryLabel: "Vikram & Betaal",
-          readTime: "3 min",
-          vibe: "Interactive Riddle",
-          excerpt: "Three extraordinary young men each play a vital role in saving a princess from a demon—who has the right to marry her?",
-          subhashita: "धर्मो रक्षति रक्षितः — Righteous duty guides every subtle choice.",
-          moral: "Every contribution has its own honor, yet the person who risks their own life in action bears the deepest bond.",
-          riddle: {
-            question: "Betaal asks: 'One found where she was hidden, one built the flying chariot, and one fought the demon. O Vikram, who truly deserved the princess's hand?'",
-            options: [
-              { text: "The astrologer who located her with his vision", correct: false },
-              { text: "The craftsman who built the flying chariot", correct: false },
-              { text: "The warrior who risked his life to defeat the demon", correct: true },
-              { text: "None of them—they should divide the kingdom instead", correct: false }
-            ],
-            verdict: "King Vikramaditya answered without hesitation: 'The warrior alone deserves her hand. The astrologer and the craftsman used their remarkable skills safely from afar, like a wise advisor and a master builder—they deserve royal honor and wealth. Only the warrior stepped into mortal danger to rescue her directly.' Pleased yet mischievous, Betaal slipped free and soared back to the tree."
-          },
-          paragraphs: [
-            "In the kingdom of Ujjain lived a radiant and learned princess named Mandaravati. Three remarkable youths came seeking her hand—each the finest in the land at his craft. The first was a master astrologer who could see events miles away; the second was an ingenious artisan who could craft a wooden chariot that flew through the clouds; the third was a fearless archer and swordsman.",
-            "Before her father could choose among them, tragedy struck: a shadowy forest demon carried the princess away to a peak beyond the misty mountains. The palace fell into grief.",
-            "Immediately, the three suitors joined forces. The astrologer closed his eyes, calculated the stars, and pinpointed the exact mountain cavern where the princess was held.",
-            "Within a single night, the master craftsman shaped a swift winged chariot from seasoned cedarwood that could carry all three across the sky.",
-            "When they landed before the cavern, the warrior stepped forward alone, drew his bow, and battled the fearsome demon until it was vanquished, bringing the princess safely aboard the chariot and home to Ujjain.",
-            "Back at court, all three claimed her hand equally, arguing that without any one of them, the rescue would have failed."
-          ]
-        },
-        {
-          id: "vikram-true-sacrifice",
-          title: "The King, the Sage, and the Promise",
-          devanagari: "राजा का वचन",
-          category: "vikram-betaal",
-          categoryLabel: "Vikram & Betaal",
-          readTime: "3 min",
-          vibe: "Interactive Riddle",
-          excerpt: "A loyal guard sacrifices his own pride to save his king's honor—Betaal asks whose nobility shone brightest.",
-          subhashita: "सत्यमेव जयते — Truth and selfless duty endure above gold.",
-          moral: "True greatness is measured not by the crown one wears, but by what one is willing to give when no one is watching.",
-          riddle: {
-            question: "Betaal whispers: 'The guard gave up his family's comfort, the queen gave up her jewels, and the king gave up his throne to keep his word. Whose virtue was greatest?'",
-            options: [
-              { text: "The king, because he gave up a whole kingdom", correct: false },
-              { text: "The guard, because he had the least to spare yet gave without being asked", correct: true },
-              { text: "The sage, because he tested them all", correct: false },
-              { text: "The queen, because she never complained", correct: false }
-            ],
-            verdict: "Vikramaditya spoke steadily: 'The guard's devotion was greatest. A king is bound by dharma to keep his royal word—that is his duty. The guard had no obligation to step forward, held almost nothing to lose, and offered his all purely out of loyalty.' And with a ringing laugh, Betaal vanished into the night."
-          },
-          paragraphs: [
-            "King Shudraka was known across Bharata for never breaking a promise. One monsoon evening, a humble palace guard named Viravara stood watch at the outer gate through thunder and driving rain, asking for nothing more than his modest daily wage.",
-            "Deep in the night, the king heard a weeping voice beyond the courtyard walls. Sending Viravara to investigate, the king followed secretly behind. At the edge of the lake sat the goddess of the kingdom's fortune, warning that a great calamity would strike the throne before dawn unless a selfless offering of true devotion was made.",
-            "Hearing this, the king prepared to renounce his crown and wealth on the spot so his subjects would be spared. His queen quietly placed her royal ornaments beside him without a single tear.",
-            "Yet before the king could speak, the humble guard Viravara stepped forward, bowed to the earth, and offered his own life's savings and years of service in earnest prayer for the city's peace—asking only that his family be remembered kindly.",
-            "Moved by the sight of a king willing to surrender his throne and a humble guard willing to give his little all without being asked, the goddess smiled and lifted the shadow from the kingdom, blessing both palace and cottage alike."
-          ]
-        },
-        {
-          id: "birbals-khichdi",
-          title: "Birbal's Khichdi",
-          devanagari: "बीरबल की खिचड़ी",
-          category: "folk",
-          categoryLabel: "Folk Tales",
-          readTime: "3 min",
-          vibe: "All Ages",
-          excerpt: "A shivering poor man wins a winter challenge, a stubborn court denies his reward, and Birbal cooks a pot ten feet above the fire.",
-          subhashita: "न्यायस्य मूलं करुणा — Compassion is the heart of justice.",
-          moral: "A gentle, vivid demonstration teaches far better than an angry argument.",
-          paragraphs: [
-            "One biting January morning in Agra, Emperor Akbar dipped his fingers into the icy Yamuna and wondered aloud if anyone could stand in the freezing river all night. Hearing of a royal reward of a thousand gold coins, a poor washerman named Deenadayal stepped forward, determined to feed his family.",
-            "All night he stood waist-deep in the freezing river, trembling beneath the stars. To keep his courage alive, he fixed his eyes on a single tiny oil lamp glowing from a distant palace window a mile away. At dawn, shivering but triumphant, he appeared at court.",
-            "When Akbar asked how he survived the cold, the honest man replied, 'I kept my gaze on a distant lamp in Your Majesty's palace.' A jealous courtier immediately cried, 'Then he took warmth from the palace lamp! He broke the rules and deserves no reward!' To everyone's dismay, the emperor agreed and sent the poor man away empty-handed.",
-            "The next day, Birbal did not arrive at court. A messenger sent to his home returned puzzled: 'Your Majesty, Birbal says he is cooking khichdi and will come as soon as it is ready.' Hours passed, and finally Akbar rode over himself to see what was taking so long.",
-            "In Birbal's courtyard, a small fire crackled on the ground—while a clay pot of rice and lentils hung suspended on bamboo poles ten feet high in the air! Akbar burst out laughing. 'Birbal, have you lost your wits? How can a tiny fire on the ground cook a pot ten feet above it?'",
-            "Birbal folded his hands with a gentle smile. 'In the very same way, Your Majesty, that a tiny palace lamp a mile away warmed a poor man standing in an icy river.' Akbar's laughter softened into understanding. That afternoon, Deenadayal was summoned back to court and gifted his thousand gold coins with full royal honor."
-          ]
-        },
-        {
-          id: "tenali-rama-painted-horse",
-          title: "Tenali Rama and the Invisible Painting",
-          devanagari: "तेनाली रामा और अनोखा चित्र",
-          category: "folk",
-          categoryLabel: "Folk Tales",
-          readTime: "3 min",
-          vibe: "Kids & Family",
-          excerpt: "When a boastful painter dazzles the king with flattery, Tenali Rama presents a canvas that leaves the whole court laughing.",
-          subhashita: "हास्येन सत्यं सुगमम् — Warm humor reveals truth without wounding.",
-          moral: "Imagination is wonderful, yet honest eyes should never be afraid to call an empty canvas empty.",
-          paragraphs: [
-            "At the magnificent court of Vijayanagara, a travelling artist once presented Emperor Krishnadevaraya with a painting of two men standing side by side, though only one side of their faces was visible. When the king asked where the other side was, the artist bowed smoothly: 'Your Majesty must use his royal imagination to see what lies beyond the canvas!'",
-            "Charmed by the clever reply, the king rewarded the artist with a pouch of gold. Tenali Rama, watching quietly from his seat, remarked with a twinkle in his eye that anyone could paint like that—in fact, he could paint something even more magnificent in a month.",
-            "Amused, the king accepted the wager. One month later, Tenali Rama marched into the grand hall carrying a huge framed canvas draped in silk. With a dramatic flourish, he unveiled it.",
-            "The entire court gasped—and then blinked in confusion. The canvas was completely blank, save for three tiny curved black strokes at the bottom right corner and a small patch of green grass at the left!",
-            "'What is this, Rama?' asked the emperor, trying not to laugh. 'Where is your masterpiece?'",
-            "'Your Majesty, it is a magnificent royal stallion grazing on lush green grass!' replied Tenali Rama solemnly. 'Where is the horse?' asked the king. 'Ah!' said Rama, pointing to the three black lines. 'You must use your imagination—he just ate the rest of the grass and trotted off the edge of the canvas; that is the tip of his tail!' Roaring with laughter, Krishnadevaraya admitted Rama had taught him a joyful lesson in seeing through flattery."
-          ]
-        },
-        {
-          id: "salt-merchant-donkey",
-          title: "The Salt Merchant and His Donkey",
-          devanagari: "नमक का व्यापारी और गधा",
-          category: "folk",
-          categoryLabel: "Folk Tales",
-          readTime: "2 min",
-          vibe: "Kids",
-          excerpt: "A clever donkey discovers a watery shortcut to lighten his load—until his merchant loads cotton instead of salt.",
-          subhashita: "छलं न चिरं तिष्ठति — Shortcuts built on tricks never last.",
-          moral: "Clever tricks may feel easy once or twice, but honest effort is always lighter in the long run.",
-          paragraphs: [
-            "A kind merchant lived near the coast and carried sacks of sea salt to the village market on the back of his sturdy donkey. Every morning they crossed a shallow, sparkling stream.",
-            "One day, the donkey accidentally slipped on a smooth pebble and tumbled into the water. When he scrambled back up, he was astonished—the sacks on his back felt wonderfully light! Much of the salt had dissolved in the stream.",
-            "Delighted by his discovery, the donkey began pretending to stumble at the exact same spot every single morning. Each time, half the salt melted away, and the donkey trotted merrily into town while the poor merchant puzzled over his shrinking earnings.",
-            "Soon the merchant noticed the mischievous gleam in the donkey's eye before every crossing. The next morning, instead of salt, he packed the donkey's saddlebags with huge, fluffy bundles of dry cotton.",
-            "At the middle of the stream, the donkey cheerfully flopped into the water as usual. When he tried to stand up, his eyes went wide—the cotton had soaked up gallons of water and become ten times heavier! Trudging slowly up the hill under the drenched load, the donkey decided then and there that honest walking was much easier than clever tumbling."
-          ]
-        },
-        {
-          id: "hanuman-leap-ocean",
-          title: "Hanuman's Leap Across the Ocean",
-          devanagari: "हनुमान जी की छलांग",
-          category: "epics",
-          categoryLabel: "Indian Epics",
-          readTime: "3 min",
-          vibe: "All Ages",
-          excerpt: "Standing before a boundless ocean, Hanuman sits quietly until wise Jambavan reminds him of the limitless strength sleeping within.",
-          subhashita: "का चुप साधि रहा बलवाना — Why sit silent when boundless strength lives within you?",
-          moral: "Often we do not lack ability—we only need a wise friend to remind us of the courage already inside us.",
-          paragraphs: [
-            "At the southern edge of Bharata, the Vanara search party stood gazing at a hundred-yojana stretch of roaring blue ocean. Beyond the horizon lay Lanka, where Mata Sita awaited news of Shri Ram. One by one, mighty warriors measured their strength—Angada could leap across, yet doubted he could return; others could clear only half the sea. Despair settled over the shore.",
-            "Sitting quietly apart from the crowd was Hanuman, hands folded in humility, unaware of his own boundless might due to a childhood blessing of the sages that kept his powers hidden until needed.",
-            "Old, wise Jambavan walked over and spoke softly into the wind. 'O son of Vayu, why do you sit silent like an ordinary traveler? You who once leaped toward the rising sun as a child—you were born for Shri Ram's work! Rise, and remember who you are.'",
-            "With Jambavan's words, something luminous awakened inside Hanuman. He stood tall, bowed to the sun, the wind, and Shri Ram, and climbed Mount Mahendra. As he breathed in, his form grew vast as a golden mountain, shaking loose blossoms from the trees.",
-            "With a joyous cry of 'Jai Shri Ram!' Hanuman sprang into the sky. Over cresting waves, past hidden trials of Mount Mainaka and Surasa, he flew like a golden comet—proving that when devotion and self-belief unite, even an ocean becomes a single step."
-          ]
-        },
-        {
-          id: "krishna-and-sudama",
-          title: "Krishna and Sudama's Handful of Rice",
-          devanagari: "कृष्ण और सुदामा",
-          category: "epics",
-          categoryLabel: "Indian Epics",
-          readTime: "3 min",
-          vibe: "Elders & Family",
-          excerpt: "Ashamed of his humble gift of puffed rice, Sudama arrives at the golden gates of Dwarka—and discovers what true friendship looks like.",
-          subhashita: "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति — A tiny gift offered with love outweighs every treasure.",
-          moral: "True friendship sees neither status nor wealth; it honors the love tucked inside the simplest offering.",
-          paragraphs: [
-            "Years after their childhood days together at Sage Sandipani's gurukul, Shri Krishna ruled golden Dwarka while his dearest friend Sudama lived in a modest thatched hut, rich in contentment yet struggling to feed his family.",
-            "Gently encouraged by his wife Susheela, Sudama finally set off on foot to visit Krishna—not to beg, she promised, simply to see his old friend's face. Ashamed to go empty-handed, he tied a small bundle of flattened puffed rice (poha) into the corner of his worn cloth.",
-            "When the palace guards announced that a barefoot Brahmin named Sudama stood at the gate, Krishna sprang from his throne without even pausing for his sandals. Running across the courtyard, the Lord of Dwarka embraced his dusty childhood friend with tears of joy, seated him on the royal couch, and washed his tired feet with warm water.",
-            "Embarrassed by his tiny cloth bundle amid gold and silk, Sudama tried to hide the poha behind his back. Krishna laughed tenderly and untied it himself. 'You brought my favorite snack from our gurukul days!' With sheer delight he ate one handful, then a second—and Rukmini softly caught his hand before the third, smiling that two handfuls had already gifted Sudama the prosperity of both worlds.",
-            "Sudama stayed in joyful conversation and never once asked for a single coin. Yet when he walked back to his village, his crumbling hut had transformed into a warm, sunlit home—reminding every generation that love offered without expectation is answered beyond measure."
-          ]
-        },
-        {
-          id: "nachiketa-three-boons",
-          title: "Nachiketa and the Three Boons",
-          devanagari: "नचिकेता के तीन वरदान",
-          category: "epics",
-          categoryLabel: "Indian Epics",
-          readTime: "3 min",
-          vibe: "Elders & Youth",
-          excerpt: "A fearless young boy waits three days at Yama's gate and chooses timeless wisdom over kingdoms, gold, and long life.",
-          subhashita: "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत — Arise, awake, and stop not until the highest truth is known.",
-          moral: "Pleasure fades quickly, while courage, clarity, and wisdom stay with us forever.",
-          paragraphs: [
-            "In the ancient Katha Upanishad, young Nachiketa watched his father perform a grand ritual of charity, yet noticed he was giving away only old, frail cows. Concerned for his father's honor, the earnest boy asked, 'Father, to whom will you give me?' Tired and annoyed, his father blurted out in haste, 'I give you to Yama, the Lord of Death!'",
-            "True to his word, Nachiketa journeyed fearlessly to Yama's silent hall. Yama was away, so the boy waited patiently without food or water for three days and three nights. Upon returning, Yama was deeply moved by the boy's quiet dignity and offered him three boons to make amends.",
-            "For his first boon, Nachiketa asked that his father's anger vanish and that he greet his son with warmth and peace upon his return. Yama granted it gladly. For his second boon, Nachiketa asked to learn the sacred fire of harmony that brings joy to all beings. Yama taught him so clearly that the fire was named after Nachiketa himself.",
-            "For his third boon, Nachiketa asked the deepest question of all: 'Tell me what endures beyond the passing of the body—what is the secret of the eternal Self?'",
-            "Yama tested the boy, offering him centuries of life, vast kingdoms, chariots, music, and gold instead. Nachiketa bowed politely and declined every one: 'All pleasures wear away by tomorrow, O Yama. Grant me only the truth that never fades.'",
-            "Overjoyed to find a seeker who chose the good (Shreyas) over the merely pleasant (Preyas), Yama smiled and shared with young Nachiketa the timeless light of the Upanishads."
-          ]
-        }
+      const CATEGORIES = [
+        { id: "all", label: "All Tales", labelHi: "सभी कथाएँ" },
+        { id: "panchatantra", label: "Panchatantra", labelHi: "पंचतंत्र" },
+        { id: "vikram-betaal", label: "Vikram & Betaal", labelHi: "विक्रम-बेताल" },
+        { id: "folk", label: "Folk Tales", labelHi: "लोक कथा" },
+        { id: "epics", label: "Indian Epics", labelHi: "महाकाव्य" },
+        { id: "saved", label: "Saved ♥", labelHi: "पसंदीदा ♥" }
       ];
 
       const STORAGE_SAVED = "indicbharat_stories_saved_v1";
       const STORAGE_READ = "indicbharat_stories_read_v1";
       const STORAGE_FONT = "indicbharat_stories_font_v1";
+      const STORAGE_VOICE = "indicbharat_stories_voice_v1";
+      const STORAGE_LANG = "indicbharat_stories_lang_v1";
+
+      function loadJSON(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      }
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
 
       let activeCategory = "all";
       let searchQuery = "";
       let savedIds = loadJSON(STORAGE_SAVED, []);
       let readIds = loadJSON(STORAGE_READ, []);
       let fontScale = loadJSON(STORAGE_FONT, 1.06);
+      let narratorVoice = loadJSON(STORAGE_VOICE, "female");
+      if (narratorVoice !== "female" && narratorVoice !== "male") narratorVoice = "female";
+      let storyLang = loadJSON(STORAGE_LANG, "en");
+      if (storyLang !== "en" && storyLang !== "hi") storyLang = "en";
+
       let currentStoryIndex = 0;
       let isSpeaking = false;
 
@@ -583,13 +349,18 @@
       const readProgressLabel = document.getElementById("readProgressLabel");
       const surpriseBtn = document.getElementById("surpriseBtn");
 
+      const topLangEn = document.getElementById("topLangEn");
+      const topLangHi = document.getElementById("topLangHi");
+      const readerLangEn = document.getElementById("readerLangEn");
+      const readerLangHi = document.getElementById("readerLangHi");
+
       const readerModal = document.getElementById("readerModal");
       const readerProgress = document.getElementById("readerProgress");
       const readerScroll = document.getElementById("readerScroll");
       const readerCategory = document.getElementById("readerCategory");
       const readerReadTime = document.getElementById("readerReadTime");
       const readerTitle = document.getElementById("readerTitle");
-      const readerDevanagari = document.getElementById("readerDevanagari");
+      const readerSubtitle = document.getElementById("readerSubtitle");
       const readerBody = document.getElementById("readerBody");
       const readerSubhashita = document.getElementById("readerSubhashita");
       const readerMoral = document.getElementById("readerMoral");
@@ -597,6 +368,7 @@
       const riddleQuestion = document.getElementById("riddleQuestion");
       const riddleOptions = document.getElementById("riddleOptions");
       const riddleVerdict = document.getElementById("riddleVerdict");
+      const riddleVerdictLabel = document.getElementById("riddleVerdictLabel");
       const riddleAnswerText = document.getElementById("riddleAnswerText");
 
       const speakBtn = document.getElementById("speakBtn");
@@ -604,22 +376,21 @@
       const speakLabel = document.getElementById("speakLabel");
       const stopSpeakBtn = document.getElementById("stopSpeakBtn");
       const speechRate = document.getElementById("speechRate");
+      const voiceFemaleBtn = document.getElementById("voiceFemaleBtn");
+      const voiceMaleBtn = document.getElementById("voiceMaleBtn");
+      const audioBar = document.getElementById("audioBar");
+      const audioCur = document.getElementById("audioCur");
+      const audioDur = document.getElementById("audioDur");
+      const audioSeek = document.getElementById("audioSeek");
       const bookmarkBtn = document.getElementById("bookmarkBtn");
       const markReadBtn = document.getElementById("markReadBtn");
       const shareStoryBtn = document.getElementById("shareStoryBtn");
       const toastEl = document.getElementById("toast");
 
-      function loadJSON(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
-      function saveJSON(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-      }
+      const storyAudio = new Audio();
+      storyAudio.preload = "metadata";
+      let audioLoadedKey = "";
+      let audioSeeking = false;
 
       let toastTimer = null;
       function showToast(msg) {
@@ -627,6 +398,42 @@
         toastEl.classList.remove("hidden");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2400);
+      }
+
+      function fmtSec(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+      }
+
+      function renderLangToggles() {
+        const isHi = storyLang === "hi";
+        [
+          [topLangEn, !isHi],
+          [topLangHi, isHi],
+          [readerLangEn, !isHi],
+          [readerLangHi, isHi]
+        ].forEach(([btn, active]) => {
+          btn.style.backgroundColor = active ? "#d94e1f" : "transparent";
+          btn.style.color = active ? "#fffaf2" : "rgba(255,245,232,0.75)";
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        document.getElementById("pageHeading").textContent = isHi ? "कथा · भारतीय कहानियाँ" : "Indic Stories";
+        document.getElementById("pageSubhead").textContent = isHi
+          ? "पंचतंत्र, विक्रम और बेताल की रोचक पहेलियाँ, बीरबल व तेनाली रामा की लोक कथाएँ और महाकाव्य — हिन्दी व अंग्रेज़ी में पढ़ें या सुनें।"
+          : "Timeless Panchatantra fables, interactive Vikram & Betaal riddles, Birbal & Tenali Rama wit, and epics — in both हिन्दी and English, with Indian Female & Male narration.";
+        storySearchEl.placeholder = isHi ? "कहानी खोजें..." : "Search tales or morals...";
+        surpriseBtn.textContent = isHi ? "कोई भी कथा चुनें" : "Surprise Me";
+      }
+
+      function renderVoiceToggle() {
+        const isF = narratorVoice === "female";
+        voiceFemaleBtn.style.backgroundColor = isF ? "#d94e1f" : "transparent";
+        voiceFemaleBtn.style.color = isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceFemaleBtn.setAttribute("aria-pressed", String(isF));
+        voiceMaleBtn.style.backgroundColor = !isF ? "#d94e1f" : "transparent";
+        voiceMaleBtn.style.color = !isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceMaleBtn.setAttribute("aria-pressed", String(!isF));
       }
 
       function getFilteredStories() {
@@ -638,7 +445,7 @@
           }
           if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase();
-            const hay = (s.title + " " + s.devanagari + " " + s.excerpt + " " + s.moral + " " + s.categoryLabel).toLowerCase();
+            const hay = (s.title + " " + s.devanagari + " " + s.excerpt + " " + s.excerptHi + " " + s.moral + " " + s.moralHi + " " + s.categoryLabel + " " + s.categoryLabelHi).toLowerCase();
             return hay.includes(q);
           }
           return true;
@@ -646,6 +453,7 @@
       }
 
       function renderTabs() {
+        const isHi = storyLang === "hi";
         categoryTabsEl.innerHTML = "";
         CATEGORIES.forEach(cat => {
           const btn = document.createElement("button");
@@ -655,7 +463,8 @@
           btn.setAttribute("aria-selected", String(isActive));
           btn.className = "glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer " + (isActive ? "glass-chip-active" : "text-[#fffaf2]/85");
           const count = cat.id === "saved" ? savedIds.length : (cat.id === "all" ? STORIES.length : STORIES.filter(s => s.category === cat.id).length);
-          btn.textContent = cat.id === "saved" ? `${cat.label} (${count})` : cat.label;
+          const lbl = isHi ? cat.labelHi : cat.label;
+          btn.textContent = cat.id === "saved" ? `${lbl} (${count})` : lbl;
           btn.addEventListener("click", () => {
             activeCategory = cat.id;
             renderTabs();
@@ -666,17 +475,22 @@
       }
 
       function renderGrid() {
+        const isHi = storyLang === "hi";
         const list = getFilteredStories();
-        storyCountLabel.textContent = `Showing ${list.length} ${list.length === 1 ? "tale" : "tales"}`;
-        readProgressLabel.textContent = `${readIds.length} of ${STORIES.length} read`;
+        storyCountLabel.textContent = isHi
+          ? `${list.length} कथाएँ उपलब्ध`
+          : `Showing ${list.length} ${list.length === 1 ? "tale" : "tales"}`;
+        readProgressLabel.textContent = isHi
+          ? `${readIds.length} / ${STORIES.length} पढ़ी गईं`
+          : `${readIds.length} of ${STORIES.length} read`;
         storyGridEl.innerHTML = "";
 
         if (!list.length) {
           const empty = document.createElement("div");
           empty.className = "col-span-full glass-card rounded-3xl p-8 text-center space-y-3";
           empty.innerHTML = `
-            <p class="font-display text-xl text-[#fffaf2]">No stories match that filter yet</p>
-            <p class="text-xs text-[#fff1df]/70">${activeCategory === "saved" ? "Tap ♡ Save inside any story to build your personal reading list." : "Try clearing your search or switching categories."}</p>
+            <p class="font-display text-xl text-[#fffaf2]">${isHi ? "कोई कहानी नहीं मिली" : "No stories match that filter yet"}</p>
+            <p class="text-xs text-[#fff1df]/70">${activeCategory === "saved" ? (isHi ? "किसी भी कहानी में ♡ Save दबाकर अपनी पसंदीदा सूची बनाएँ।" : "Tap ♡ Save inside any story to build your personal reading list.") : (isHi ? "कृपया दूसरी श्रेणी चुनें।" : "Try clearing your search or switching categories.")}</p>
           `;
           storyGridEl.appendChild(empty);
           return;
@@ -691,10 +505,17 @@
           card.setAttribute("role", "button");
           card.setAttribute("aria-label", `Read ${story.title}`);
 
+          const mainTitle = isHi ? story.devanagari : story.title;
+          const subTitle = isHi ? story.title : story.devanagari;
+          const excerpt = isHi ? story.excerptHi : story.excerpt;
+          const catLbl = isHi ? story.categoryLabelHi : story.categoryLabel;
+          const vibeLbl = isHi ? story.vibeHi : story.vibe;
+          const ctaLbl = isHi ? "पढ़ें / सुनें →" : "Read / Listen →";
+
           card.innerHTML = `
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2.5 py-0.5 rounded-full bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/30 font-semibold">${story.categoryLabel}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/30 font-semibold">${catLbl}</span>
                 <div class="flex items-center gap-2 text-[#fff1df]/60">
                   <span>${story.readTime}</span>
                   ${isRead ? '<span class="text-[#86efac] font-semibold" title="Read">✓</span>' : ""}
@@ -702,14 +523,14 @@
                 </div>
               </div>
               <div>
-                <h2 class="font-display text-xl font-bold text-[#fffaf2] leading-snug">${story.title}</h2>
-                <p class="text-xs text-[#f5b942]/90 mt-0.5">${story.devanagari}</p>
+                <h2 class="font-display text-xl font-bold text-[#fffaf2] leading-snug">${mainTitle}</h2>
+                <p class="text-xs text-[#f5b942]/90 mt-0.5">${subTitle}</p>
               </div>
-              <p class="text-sm text-[#fff1df]/78 leading-relaxed">${story.excerpt}</p>
+              <p class="text-sm text-[#fff1df]/78 leading-relaxed">${excerpt}</p>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
-              <span class="text-[#fff1df]/60">${story.vibe}</span>
-              <span class="font-semibold text-[#ffd9a0]">Read / Listen →</span>
+              <span class="text-[#fff1df]/60">${vibeLbl}</span>
+              <span class="font-semibold text-[#ffd9a0]">${ctaLbl}</span>
             </div>
           `;
 
@@ -729,35 +550,10 @@
         readerBody.style.fontSize = `${fontScale}rem`;
       }
 
-      const STORAGE_VOICE = "indicbharat_stories_voice_v1";
-      let narratorVoice = loadJSON(STORAGE_VOICE, "female");
-      if (narratorVoice !== "female" && narratorVoice !== "male") narratorVoice = "female";
-
-      const voiceFemaleBtn = document.getElementById("voiceFemaleBtn");
-      const voiceMaleBtn = document.getElementById("voiceMaleBtn");
-      const audioBar = document.getElementById("audioBar");
-      const audioCur = document.getElementById("audioCur");
-      const audioDur = document.getElementById("audioDur");
-      const audioSeek = document.getElementById("audioSeek");
-
-      const storyAudio = new Audio();
-      storyAudio.preload = "metadata";
-      let audioLoadedKey = "";
-      let audioSeeking = false;
-
-      function fmtSec(sec) {
-        sec = Math.max(0, Math.floor(sec || 0));
-        return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
-      }
-
-      function renderVoiceToggle() {
-        const isF = narratorVoice === "female";
-        voiceFemaleBtn.style.backgroundColor = isF ? "#d94e1f" : "transparent";
-        voiceFemaleBtn.style.color = isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
-        voiceFemaleBtn.setAttribute("aria-pressed", String(isF));
-        voiceMaleBtn.style.backgroundColor = !isF ? "#d94e1f" : "transparent";
-        voiceMaleBtn.style.color = !isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
-        voiceMaleBtn.setAttribute("aria-pressed", String(!isF));
+      function audioPathFor(story) {
+        return storyLang === "hi"
+          ? `../assets/audio/stories/${story.id}-hi-${narratorVoice}.mp3`
+          : `../assets/audio/stories/${story.id}-${narratorVoice}.mp3`;
       }
 
       function stopSpeech() {
@@ -766,7 +562,7 @@
         audioLoadedKey = "";
         isSpeaking = false;
         speakIcon.textContent = "▶";
-        speakLabel.textContent = "Listen";
+        speakLabel.textContent = storyLang === "hi" ? "सुनें" : "Listen";
         stopSpeakBtn.classList.add("hidden");
         audioBar.classList.add("hidden");
         audioCur.textContent = "0:00";
@@ -775,7 +571,7 @@
       }
 
       function startSpeech(story, seekRatio) {
-        const key = `${story.id}-${narratorVoice}`;
+        const key = `${story.id}-${storyLang}-${narratorVoice}`;
         const rate = parseFloat(speechRate.value) || 1;
 
         if (audioLoadedKey === key && seekRatio === undefined) {
@@ -784,23 +580,23 @@
             storyAudio.play().catch(() => showToast("Tap Listen again to start audio"));
             isSpeaking = true;
             speakIcon.textContent = "⏸";
-            speakLabel.textContent = "Pause";
+            speakLabel.textContent = storyLang === "hi" ? "रोकें" : "Pause";
           } else {
             storyAudio.pause();
             isSpeaking = false;
             speakIcon.textContent = "▶";
-            speakLabel.textContent = "Resume";
+            speakLabel.textContent = storyLang === "hi" ? "जारी रखें" : "Resume";
           }
           return;
         }
 
         audioLoadedKey = key;
-        storyAudio.src = `../assets/audio/stories/${story.id}-${narratorVoice}.mp3`;
+        storyAudio.src = audioPathFor(story);
         storyAudio.playbackRate = rate;
         audioBar.classList.remove("hidden");
         stopSpeakBtn.classList.remove("hidden");
         speakIcon.textContent = "⏸";
-        speakLabel.textContent = "Loading...";
+        speakLabel.textContent = storyLang === "hi" ? "लोड हो रहा..." : "Loading...";
 
         const playNow = () => {
           if (typeof seekRatio === "number" && storyAudio.duration > 0) {
@@ -810,12 +606,12 @@
           storyAudio.play().then(() => {
             isSpeaking = true;
             speakIcon.textContent = "⏸";
-            speakLabel.textContent = "Pause";
+            speakLabel.textContent = storyLang === "hi" ? "रोकें" : "Pause";
           }).catch(() => {
             isSpeaking = false;
             speakIcon.textContent = "▶";
-            speakLabel.textContent = "Listen";
-            showToast("Tap Listen to play narration");
+            speakLabel.textContent = storyLang === "hi" ? "सुनें" : "Listen";
+            showToast(storyLang === "hi" ? "सुनने के लिए फिर दबाएँ" : "Tap Listen to play narration");
           });
         };
 
@@ -839,11 +635,11 @@
       storyAudio.addEventListener("ended", () => {
         isSpeaking = false;
         speakIcon.textContent = "▶";
-        speakLabel.textContent = "Listen Again";
+        speakLabel.textContent = storyLang === "hi" ? "फिर सुनें" : "Listen Again";
       });
 
       storyAudio.addEventListener("error", () => {
-        showToast("Audio unavailable right now — please try again");
+        showToast(storyLang === "hi" ? "ऑडियो अभी उपलब्ध नहीं है" : "Audio unavailable right now — please try again");
         stopSpeech();
       });
 
@@ -863,7 +659,9 @@
         narratorVoice = gender;
         saveJSON(STORAGE_VOICE, gender);
         renderVoiceToggle();
-        showToast(gender === "female" ? "Indian Female narrator selected" : "Indian Male narrator selected");
+        showToast(gender === "female"
+          ? (storyLang === "hi" ? "हिन्दी महिला स्वर चुना गया" : "Indian Female narrator selected")
+          : (storyLang === "hi" ? "हिन्दी पुरुष स्वर चुना गया" : "Indian Male narrator selected"));
         if (wasPlaying) {
           startSpeech(STORIES[currentStoryIndex], ratio);
         } else if (wasActive) {
@@ -871,9 +669,26 @@
         }
       }
 
-      voiceFemaleBtn.addEventListener("click", () => switchNarratorVoice("female"));
-      voiceMaleBtn.addEventListener("click", () => switchNarratorVoice("male"));
-      renderVoiceToggle();
+      function switchStoryLang(lang) {
+        if (storyLang === lang) return;
+        const modalOpen = !readerModal.classList.contains("hidden");
+        const wasPlaying = modalOpen && !storyAudio.paused;
+        const ratio = (modalOpen && storyAudio.duration > 0) ? (storyAudio.currentTime / storyAudio.duration) : 0;
+        storyLang = lang;
+        saveJSON(STORAGE_LANG, lang);
+        renderLangToggles();
+        renderTabs();
+        renderGrid();
+        if (modalOpen) {
+          renderReaderContent(STORIES[currentStoryIndex]);
+          if (wasPlaying) {
+            startSpeech(STORIES[currentStoryIndex], ratio);
+          } else {
+            stopSpeech();
+          }
+        }
+        showToast(lang === "hi" ? "भाषा: हिन्दी" : "Language: English");
+      }
 
       function updateReaderButtons(story) {
         const isSaved = savedIds.includes(story.id);
@@ -886,35 +701,33 @@
         markReadBtn.classList.toggle("bg-[#d94e1f]/30", isRead);
       }
 
-      function openStory(storyId) {
-        const idx = STORIES.findIndex(s => s.id === storyId);
-        if (idx === -1) return;
-        stopSpeech();
-        currentStoryIndex = idx;
-        const story = STORIES[idx];
+      function renderReaderContent(story) {
+        const isHi = storyLang === "hi";
+        readerCategory.textContent = isHi ? story.categoryLabelHi : story.categoryLabel;
+        readerReadTime.textContent = isHi ? `${story.readTime}` : `${story.readTime} read`;
+        readerTitle.textContent = isHi ? story.devanagari : story.title;
+        readerSubtitle.textContent = isHi ? story.title : story.devanagari;
 
-        readerCategory.textContent = story.categoryLabel;
-        readerReadTime.textContent = `${story.readTime} read`;
-        readerTitle.textContent = story.title;
-        readerDevanagari.textContent = story.devanagari;
-        readerBody.innerHTML = story.paragraphs.map(p => `<p>${p}</p>`).join("");
+        const paras = isHi ? story.paragraphsHi : story.paragraphs;
+        readerBody.classList.toggle("is-en", !isHi);
+        readerBody.innerHTML = paras.map(p => `<p>${p}</p>`).join("");
         readerSubhashita.textContent = story.subhashita;
-        readerMoral.textContent = story.moral;
+        readerMoral.textContent = isHi ? story.moralHi : story.moral;
         applyFontSize();
         updateReaderButtons(story);
 
-        // Render interactive Vikram & Betaal riddle if present
         if (story.riddle) {
           riddleBox.classList.remove("hidden");
-          riddleQuestion.textContent = story.riddle.question;
+          riddleQuestion.textContent = isHi ? story.riddle.questionHi : story.riddle.question;
           riddleVerdict.classList.add("hidden");
-          riddleAnswerText.textContent = story.riddle.verdict;
+          riddleVerdictLabel.textContent = isHi ? "राजा विक्रमादित्य का उत्तर" : "King Vikramaditya's Verdict";
+          riddleAnswerText.textContent = isHi ? story.riddle.verdictHi : story.riddle.verdict;
           riddleOptions.innerHTML = "";
           story.riddle.options.forEach(opt => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "w-full text-left px-4 py-2.5 rounded-xl text-sm bg-white/10 hover:bg-white/20 border border-white/15 text-[#fffaf2] transition-colors cursor-pointer";
-            btn.textContent = opt.text;
+            btn.textContent = isHi ? opt.textHi : opt.text;
             btn.addEventListener("click", () => {
               Array.from(riddleOptions.children).forEach((el, i) => {
                 const isRight = story.riddle.options[i].correct;
@@ -927,14 +740,24 @@
                 }
               });
               riddleVerdict.classList.remove("hidden");
-              showToast(opt.correct ? "Spot on — just like King Vikramaditya!" : "Good guess! Read Vikram's verdict below.");
+              showToast(opt.correct
+                ? (isHi ? "बिल्कुल सही — राजा विक्रमादित्य की तरह!" : "Spot on — just like King Vikramaditya!")
+                : (isHi ? "अच्छा प्रयास! नीचे राजा विक्रमादित्य का उत्तर पढ़ें।" : "Good guess! Read Vikram's verdict below."));
             });
             riddleOptions.appendChild(btn);
           });
         } else {
           riddleBox.classList.add("hidden");
         }
+      }
 
+      function openStory(storyId) {
+        const idx = STORIES.findIndex(s => s.id === storyId);
+        if (idx === -1) return;
+        stopSpeech();
+        currentStoryIndex = idx;
+        const story = STORIES[idx];
+        renderReaderContent(story);
         readerModal.classList.remove("hidden");
         readerScroll.scrollTop = 0;
         readerProgress.style.width = "0%";
@@ -971,6 +794,13 @@
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && !readerModal.classList.contains("hidden")) closeReader();
       });
+
+      topLangEn.addEventListener("click", () => switchStoryLang("en"));
+      topLangHi.addEventListener("click", () => switchStoryLang("hi"));
+      readerLangEn.addEventListener("click", () => switchStoryLang("en"));
+      readerLangHi.addEventListener("click", () => switchStoryLang("hi"));
+      voiceFemaleBtn.addEventListener("click", () => switchNarratorVoice("female"));
+      voiceMaleBtn.addEventListener("click", () => switchNarratorVoice("male"));
 
       speakBtn.addEventListener("click", () => startSpeech(STORIES[currentStoryIndex]));
       stopSpeakBtn.addEventListener("click", stopSpeech);
@@ -1053,10 +883,11 @@
         openStory(pick.id);
       });
 
+      renderLangToggles();
+      renderVoiceToggle();
       renderTabs();
       renderGrid();
 
-      // Open story directly if URL has a hash
       if (window.location.hash) {
         const target = window.location.hash.replace("#", "");
         if (STORIES.some(s => s.id === target)) openStory(target);
