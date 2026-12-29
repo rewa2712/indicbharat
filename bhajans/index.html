@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>संगत · SANGAT — Bhajan Radio | Indic Bharat</title>
+  <meta name="description" content="Open and press play. Curated Bhajan playlists for Remix & Clubbing, Dancing & Kirtan, Elders & Peaceful listening, and Kids & Bal Bhajans — part of Indic Bharat." />
+  <link rel="canonical" href="https://www.indicbharat.com/bhajans/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23c84218'/%3E%3Cpath d='M18 8c-2.4 3.6-3.5 6.8-3.5 9.8 0 3 1.5 5.2 3.5 6.4 2-1.2 3.5-3.4 3.5-6.4 0-3-1.1-6.2-3.5-9.8z' fill='%23fffbf7'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicPlaylist",
+    "name": "SANGAT (संगत) — Bhajan Playlists (Remix, Dancing, Elders & Kids)",
+    "numTracks": 28,
+    "description": "Curated Hindi & Sanskrit Bhajans organized into four easy playlists: Remix & Clubbing, Dancing & Kirtan, Elders & Peaceful Classics, and Kids & Bal Bhajans."
+  }
+  </script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})();"></script>
+  <style>
+    :root {
+      --saffron: #d94e1f;
+      --saffron-hover: #be4117;
+      --marigold: #f5b942;
+      --ink: #fffaf2;
+      --ink-muted: rgba(255, 245, 232, 0.72);
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      background-color: #120b08;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: #120b08;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-scrim {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(20, 12, 8, 0.28) 0%, rgba(16, 10, 7, 0.62) 56%, rgba(14, 8, 5, 0.88) 100%),
+        linear-gradient(180deg, rgba(16, 10, 7, 0.56) 0%, rgba(16, 10, 7, 0.22) 38%, rgba(14, 8, 5, 0.82) 100%);
+    }
+
+    .glass-pill {
+      background: rgba(22, 14, 10, 0.68);
+      border: 1px solid rgba(255, 236, 210, 0.18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-chip {
+      background: rgba(22, 14, 10, 0.54);
+      border: 1px solid rgba(255, 236, 210, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .glass-chip:hover {
+      background: rgba(38, 24, 17, 0.74);
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+    .glass-chip-active {
+      background: #d94e1f;
+      border-color: #d94e1f;
+      color: #fffaf2;
+    }
+    .glass-chip-active:hover {
+      background: #be4117;
+      border-color: #be4117;
+    }
+
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #fffaf2;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .btn-saffron:hover { background-color: var(--saffron-hover); }
+    .btn-saffron:active { transform: scale(0.96); }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(circle at center, #1a120e 0px, #1a120e 2px, #2b1e18 3px, #1a120e 4px);
+      border: 1.5px solid rgba(245, 185, 66, 0.38);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+    }
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: vinylSpin 8s linear infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    input[type="range"].seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 240, 220, 0.22);
+      cursor: pointer;
+      outline: none;
+    }
+    input[type="range"].seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--marigold);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"].seek-bar::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 999px;
+      background: var(--marigold);
+    }
+
+    .yt-hidden-wrap {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      width: 240px;
+      height: 135px;
+      opacity: 0.01;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .yt-visible-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(330px, calc(100vw - 32px));
+      z-index: 45;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #140d09;
+      border: 1px solid rgba(255, 236, 210, 0.22);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    .sheet-backdrop {
+      background: rgba(12, 7, 4, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .sheet-panel {
+      background: rgba(24, 15, 11, 0.96);
+      border: 1px solid rgba(255, 236, 210, 0.16);
+      box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.8);
+    }
+
+    .cast-overlay {
+      background: #120b08;
+      color: #fffaf2;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Full-Bleed Rooftop Baithak Background -->
+  <img src="../assets/hero-baithak.jpg" alt="Hand-painted golden-hour Indian rooftop bhajan circle with marigold garlands, fairy lights, dholak, guitar, and brass diyas" class="fixed inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" />
+  <div class="stage-scrim fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Full-Bleed Rooftop Baithak Radio Stage (100dvh) -->
+  <section class="relative z-10 min-h-[100dvh] flex flex-col justify-between overflow-hidden">
+
+    <!-- Minimal Floating Top Bar -->
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs text-[#fff4e4]/90 min-w-0">
+        <a href="../" class="glass-chip px-2.5 py-1 rounded-full text-[11px] font-medium text-[#fffaf2] no-underline shrink-0" title="Back to Indic Bharat">← Indic Bharat</a>
+        <span id="liveClock" class="font-mono-num shrink-0 hidden sm:inline">--:--</span>
+        <span class="text-white/30 hidden sm:inline" aria-hidden="true">·</span>
+        <span class="hidden md:inline-flex items-center gap-1.5 truncate">
+          <span class="w-2 h-2 rounded-full bg-[#f5b942] shrink-0" aria-hidden="true"></span>
+          <span class="truncate">Sober Bhajan Club</span>
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-2 shrink-0" aria-label="Quick actions">
+        <button id="topLyricsBtn" type="button" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]">
+          Lyrics
+        </button>
+        <button id="topPlaylistBtn" type="button" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]">
+          Playlists
+        </button>
+      </nav>
+    </header>
+
+    <!-- Centerpiece + 4 Playlist Chips + Single Floating Radio Pill -->
+    <main class="relative z-20 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-8 text-center">
+      <div class="space-y-2 mb-6 sm:mb-7">
+        <h1 class="text-5xl sm:text-7xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+          संगत
+        </h1>
+        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#f5b942]">
+          Sangat · Bhajan Club
+        </p>
+        <p id="vibeQuote" class="font-display italic text-sm sm:text-base text-[#fff1df]/85 max-w-md mx-auto pt-1">
+          Sober nights. Full-volume bhakti.
+        </p>
+      </div>
+
+      <!-- Simple 4-Playlist Selector Strip -->
+      <div id="stationStrip" class="flex flex-wrap items-center justify-center gap-2 mb-5 max-w-xl" role="tablist" aria-label="Choose bhajan playlist"></div>
+
+      <!-- THE ONE Floating Glassmorphic Player Pill -->
+      <div id="radioPill" class="glass-pill w-full max-w-xl rounded-3xl p-4 sm:p-5 text-left space-y-3.5" aria-label="Bhajan Radio player">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
+          <!-- Vinyl Disc + Track Title -->
+          <div class="flex items-center gap-3.5 min-w-0 sm:flex-1">
+            <div id="vinylDisc" class="vinyl-disc w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shrink-0">
+              <div class="w-4 h-4 rounded-full bg-[#d94e1f] flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#120b08]"></span>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div id="trackTitle" class="font-display text-lg sm:text-xl font-bold text-[#fffaf2] leading-tight truncate">Achyutam Keshavam</div>
+              <div id="trackArtist" class="text-xs text-[#fff1df]/75 truncate mt-0.5">Backstage Siblings · Remix</div>
+            </div>
+          </div>
+
+          <!-- Clean 3-Button Transport -->
+          <div class="flex items-center justify-center sm:justify-end gap-2 shrink-0">
+            <button id="prevBtn" type="button" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm transition-colors" aria-label="Previous bhajan" title="Previous">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+            </button>
+            <button id="playBtn" type="button" class="btn-saffron w-12 h-12 rounded-full inline-flex items-center justify-center shadow-lg" aria-label="Play or pause bhajan" title="Play / Pause">
+              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+              <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button id="nextBtn" type="button" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm transition-colors" aria-label="Next bhajan" title="Next">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress / Seek Row -->
+        <div class="flex items-center gap-2.5 text-xs font-mono-num text-[#fff1df]/75">
+          <span id="timeCur" class="w-9 shrink-0">0:00</span>
+          <input id="seekSlider" type="range" min="0" max="100" value="0" class="seek-bar flex-1" aria-label="Seek song position" />
+          <span id="timeDur" class="w-9 shrink-0 text-right">0:00</span>
+        </div>
+
+        <!-- 4 Simple Footer Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10 text-xs">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <button id="pillLyricsBtn" type="button" class="text-[#fffaf2]/90 hover:text-[#f5b942] font-medium transition-colors">Lyrics</button>
+            <button id="pillPlaylistBtn" type="button" class="text-[#fffaf2]/90 hover:text-[#f5b942] font-medium transition-colors"><span id="pillPlaylistLabel">Remix</span> (<span id="playlistCount" class="font-mono-num">6</span>)</button>
+            <button id="pillVideoBtn" type="button" class="text-[#fffaf2]/90 hover:text-[#f5b942] font-medium transition-colors" aria-pressed="false">Video</button>
+          </div>
+          <a id="pillYoutubeLink" href="https://www.youtube.com/watch?v=Gms0Fjb_i9o" target="_blank" rel="noopener noreferrer" class="text-[#f5b942] hover:underline font-semibold">YouTube ↗</a>
+        </div>
+      </div>
+
+      <p id="statusHint" class="text-xs text-[#fff1df]/65 mt-4 min-h-[18px]">Press Play to start the bhajan</p>
+    </main>
+
+    <!-- Subtle Scroll Cue -->
+    <div class="relative z-20 pb-5 text-center text-xs text-[#fff1df]/50">
+      <a href="#about" class="hover:text-[#fffaf2]/80 transition-colors">About &amp; House Rules ↓</a>
+    </div>
+  </section>
+
+  <!-- Minimal Below-the-Fold About & House Rules -->
+  <section id="about" class="relative z-20 bg-[#140d09]/92 border-t border-white/10 py-14 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-2xl mx-auto space-y-8 text-center sm:text-left">
+      <div class="space-y-2.5">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Bhajans For Every Generation</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#fffaf2]">One home, four playlists. Just press play.</h2>
+        <p class="text-sm text-[#fff1df]/75 leading-relaxed">
+          Pick <strong>Remix</strong> for Gen-Z bhajan clubbing, <strong>Dancing</strong> for full-room claps &amp; kirtan, <strong>Elders</strong> for peaceful timeless classics, or <strong>Kids</strong> for fun Hanuman &amp; Little Krishna bhajans. Audio plays through YouTube's embedded player — nothing is hosted here.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#fff1df]/85 border-t border-white/10 pt-6">
+        <li class="flex items-center gap-2.5"><span class="text-[#f5b942] font-mono-num text-xs">01</span> Chai over cocktails</li>
+        <li class="flex items-center gap-2.5"><span class="text-[#f5b942] font-mono-num text-xs">02</span> Sneakers off at the door</li>
+        <li class="flex items-center gap-2.5"><span class="text-[#f5b942] font-mono-num text-xs">03</span> Skip the reels, sing the chorus</li>
+        <li class="flex items-center gap-2.5"><span class="text-[#f5b942] font-mono-num text-xs">04</span> Everyone claps along</li>
+        <li class="flex items-center gap-2.5 sm:col-span-2"><span class="text-[#f5b942] font-mono-num text-xs">05</span> Leave lighter than you arrived</li>
+      </ul>
+
+      <footer class="pt-4 border-t border-white/10 text-xs text-[#fff1df]/50 flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-[#fffaf2]/80">SANGAT (संगत)</strong> — Sober bhajan nights</span>
+        <span>Audio streams via YouTube</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Floating YouTube Player Container -->
+  <div id="ytPlayerWrap" class="yt-hidden-wrap" aria-label="YouTube Bhajan Player">
+    <div id="ytDrawerHeader" class="hidden flex items-center justify-between px-3 py-2 bg-[#1c130e] text-[#fffaf2] text-xs">
+      <span class="font-semibold truncate">YouTube Video</span>
+      <button id="closeVideoBtn" type="button" class="text-[#f5b942] hover:underline font-semibold">Hide</button>
+    </div>
+    <div id="ytPlayerMount" class="w-full aspect-video bg-black"></div>
+  </div>
+
+  <!-- Slide-Over Sheet 1: Sing-Along Lyrics -->
+  <div id="lyricsSheet" class="hidden fixed inset-0 z-50 sheet-backdrop flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lyricsTitle">
+    <div class="sheet-panel w-full sm:max-w-xl max-h-[88dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="lyricsTitle" class="font-display text-xl sm:text-2xl font-bold text-[#fffaf2] truncate">Achyutam Keshavam</h2>
+          <p id="lyricsDevanagari" class="text-xs text-[#f5b942] mt-0.5 truncate">अच्युतं केशवम्</p>
+        </div>
+        <button id="closeLyricsBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0" aria-label="Close lyrics">✕</button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="inline-flex rounded-full p-0.5 bg-white/10 text-xs" role="group" aria-label="Lyrics language">
+          <button id="langHinglish" type="button" class="px-3 py-1 rounded-full font-medium transition-colors">Hinglish</button>
+          <button id="langHindi" type="button" class="px-3 py-1 rounded-full font-medium transition-colors">हिन्दी</button>
+        </div>
+        <button id="castModeBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#fffaf2] transition-colors">
+          Big Screen
+        </button>
+      </div>
+
+      <div id="lyricsBody" class="flex-1 overflow-y-auto px-5 py-4 space-y-5"></div>
+
+      <div class="px-5 py-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+        <button id="lyricsPrevBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium">← Prev Song</button>
+        <button id="lyricsPlayBtn" type="button" class="btn-saffron px-5 py-2 rounded-full font-semibold">Play</button>
+        <button id="lyricsNextBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium">Next Song →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Sheet 2: Playlists & Add Song -->
+  <div id="playlistSheet" class="hidden fixed inset-0 z-50 sheet-backdrop flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="playlistHeading">
+    <div class="sheet-panel w-full sm:max-w-lg max-h-[88dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="playlistHeading" class="font-display text-xl font-bold text-[#fffaf2]">Bhajan Playlists</h2>
+          <p id="playlistSubhead" class="text-xs text-[#fff1df]/65 mt-0.5">Choose a mood or tap any bhajan to play</p>
+        </div>
+        <button id="closePlaylistBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0" aria-label="Close playlist">✕</button>
+      </div>
+
+      <!-- Playlist Filter Strip inside Sheet -->
+      <div id="sheetPlaylistTabs" class="px-4 py-2.5 border-b border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Filter playlist category"></div>
+
+      <div id="playlistBody" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></div>
+
+      <form id="addSongForm" class="px-5 py-4 border-t border-white/10 space-y-2.5 bg-black/20">
+        <div class="text-xs font-semibold text-[#f5b942]">Add a Bhajan from YouTube</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="addSongTitle" type="text" required maxlength="60" placeholder="Song name" class="w-full px-3 py-2 rounded-xl text-xs bg-white/10 border border-white/15 text-[#fffaf2] placeholder:text-white/45 focus:outline-none focus:border-[#f5b942]" />
+          <input id="addSongUrl" type="text" required maxlength="180" placeholder="Paste YouTube link" class="w-full px-3 py-2 rounded-xl text-xs font-mono-num bg-white/10 border border-white/15 text-[#fffaf2] placeholder:text-white/45 focus:outline-none focus:border-[#f5b942]" />
+          <select id="addSongPlaylist" aria-label="Select playlist" class="w-full px-3 py-2 rounded-xl text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
+            <option value="remix">Remix</option>
+            <option value="dancing">Dancing</option>
+            <option value="elders">Elders</option>
+            <option value="kids">Kids</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full btn-saffron py-2 rounded-xl text-xs font-semibold">Add &amp; Play</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen Big Screen Lyrics (TV / Projector Mode) -->
+  <div id="castOverlay" class="hidden fixed inset-0 z-[60] cast-overlay flex flex-col justify-between p-5 sm:p-10" role="dialog" aria-modal="true" aria-label="Big Screen Lyrics">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div class="min-w-0">
+        <div class="text-xs uppercase tracking-[0.2em] text-[#f5b942] font-semibold">Big Screen Sing-Along</div>
+        <div id="castSongTitle" class="font-display text-xl sm:text-3xl font-bold truncate mt-0.5">Achyutam Keshavam</div>
+      </div>
+      <button id="closeCastBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#fffaf2] shrink-0">Close</button>
+    </div>
+
+    <div class="flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-8 px-2">
+      <div id="castCue" class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#f5b942] mb-5">CHORUS</div>
+      <div id="castLines" class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-snug text-[#fffaf2] whitespace-pre-line"></div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs">
+      <span id="castStep" class="font-mono-num text-[#fff1df]/65">1 / 4</span>
+      <div class="flex items-center gap-2">
+        <button id="castPrevBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 font-semibold text-[#fffaf2]">← Prev</button>
+        <button id="castNextBtn" type="button" class="btn-saffron px-4 py-2 rounded-full font-semibold">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-xs font-semibold glass-pill text-[#fffaf2]" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PLAYLISTS = [
+        { id: "remix", label: "Remix", fullLabel: "Bhajan Remix & Clubbing", quote: "Sober nights. Full-volume bhakti." },
+        { id: "dancing", label: "Dancing", fullLabel: "Dancing & Kirtan", quote: "Hands up, claps loud, full-room joy." },
+        { id: "elders", label: "Elders", fullLabel: "Elders & Peaceful Classics", quote: "Timeless voices, calm evening sukoon." },
+        { id: "kids", label: "Kids", fullLabel: "Kids & Bal Bhajans", quote: "Fun stories & sing-along rhymes for little ones." }
+      ];
+
+      var CURATED_SONGS = [
+        /* ---------------- 1. BHAJAN REMIX & CLUBBING ---------------- */
+        {
+          id: "achyutam-remix",
+          playlist: "remix",
+          title: "Achyutam Keshavam (Clubbing)",
+          devanagari: "अच्युतं केशवम् — भजन क्लबिंग",
+          artist: "Backstage Siblings · Alka Yagnik",
+          vibe: "Sober nights. Full-volume bhakti.",
+          youtubeIds: ["Gms0Fjb_i9o", "5-Xoh7jKVo8", "pzzPowh241o"],
+          verses: [
+            { cue: "CHORUS · EVERYONE", hinglish: "Achyutam Keshavam Krishna Damodaram,\nRama Narayanam Janaki Vallabham.", hindi: "अच्युतं केशवं कृष्ण दामोदरं,\nराम नारायणं जानकी वल्लभम्।" },
+            { cue: "LEAD", hinglish: "Kaun kehte hain Bhagwan aate nahi,\nTum Meera ke jaise bulate nahi.", hindi: "कौन कहते हैं भगवान आते नहीं,\nतुम मीरा के जैसे बुलाते नहीं।" },
+            { cue: "CALL & RESPONSE", hinglish: "Kaun kehte hain Bhagwan khaate nahi,\nBer Shabri ke jaise khilate nahi.", hindi: "कौन कहते हैं भगवान खाते नहीं,\nबेर शबरी के जैसे खिलाते नहीं।" }
+          ]
+        },
+        {
+          id: "har-har-shambhu-remix",
+          playlist: "remix",
+          title: "Har Har Shambhu (Remix)",
+          devanagari: "हर हर शंभू — रीमिक्स",
+          artist: "Abhilipsa Panda & Jeetu Sharma",
+          vibe: "Drop the bass, raise the chant.",
+          youtubeIds: ["d_Q7xBZeyOE", "aRoMeNr1mMQ", "XQJSfZkiv-k"],
+          verses: [
+            { cue: "CHORUS · DROP", hinglish: "Har Har Shambhu, Shambhu Shambhu,\nShiva Mahadeva Shambhu!", hindi: "हर हर शंभू, शंभू शंभू,\nशिव महादेवा शंभू!" },
+            { cue: "VERSE", hinglish: "Karpura Gauram Karunavataram,\nSamsara Saram Bhujagendra Haram.", hindi: "कर्पूरगौरं करुणावतारं,\nसंसारसारं भुजगेन्द्रहारम्।" }
+          ]
+        },
+        {
+          id: "hanuman-chalisa-lofi",
+          playlist: "remix",
+          title: "Hanuman Chalisa (Lo-Fi Mix)",
+          devanagari: "हनुमान चालीसा — लो-फाई",
+          artist: "Shankar Mahadevan · Rasraj Ji",
+          vibe: "Late-night chill meets pure strength.",
+          youtubeIds: ["v1qHd4QHOfE", "UnV5XgKKIpU", "BLlTFapgvOo"],
+          verses: [
+            { cue: "OPENING DOHA", hinglish: "Shri Guru Charan Saroj Raj, Nij Man Mukur Sudhaari,\nBaranau Raghuvar Bimal Jasu, Jo Daayaku Phal Chaari.", hindi: "श्री गुरु चरन सरोज रज, निज मन मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
+            { cue: "CHORUS", hinglish: "Jai Hanuman Gyan Gun Sagar,\nJai Kapis Tihun Lok Ujagar.\nRam Doot Atulit Bal Dhama,\nAnjani Putra Pavan Sut Nama.", hindi: "जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥\nराम दूत अतुलित बल धामा।\nअंजनि पुत्र पवनसुत नामा॥" }
+          ]
+        },
+        {
+          id: "namo-namo",
+          playlist: "remix",
+          title: "Namo Namo Ji Shankara",
+          devanagari: "नमो नमो जी शंकरा",
+          artist: "Amit Trivedi · Kedarnath",
+          vibe: "Modern acoustic-beat anthem.",
+          youtubeIds: ["dx4Teh-nv3A", "HFX6AZ5bDDo", "gNdJnlGoQJs"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Namo Namo Ji Shankara, Bholenath Shankara,\nJai Triloknath Shambhu Hey Shivay Shankara.", hindi: "नमो नमो जी शंकरा, भोलेनाथ शंकरा,\nजय त्रिलोकनाथ शंभू हे शिवाय शंकरा।" },
+            { cue: "EVERYONE", hinglish: "Namo Namo Ji Shankara, Bholenath Shankara,\nRudradev Hey Maheshwara!", hindi: "नमो नमो जी शंकरा, भोलेनाथ शंकरा,\nरुद्रदेव हे महेश्वरा!" }
+          ]
+        },
+        {
+          id: "ram-siya-ram",
+          playlist: "remix",
+          title: "Ram Siya Ram",
+          devanagari: "राम सिया राम",
+          artist: "Sachet & Parampara Tandon",
+          vibe: "Warm cinematic chorus for the whole room.",
+          youtubeIds: ["Tl4bQBfOtbg", "GXWfue9VhTY", "u_HxDGOv_gM"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Mangal Bhavan Amangal Haari,\nDrabahu Su Dashrath Ajir Bihari.\nRam Siya Ram, Siya Ram Jai Jai Ram.", hindi: "मंगल भवन अमंगल हारी,\nद्रबहु सुदसरथ अजिर बिहारी।\nराम सिया राम, सिया राम जय जय राम।" }
+          ]
+        },
+        {
+          id: "shiv-tandav",
+          playlist: "remix",
+          title: "Shiv Tandav Stotram",
+          devanagari: "शिव तांडव स्तोत्रम्",
+          artist: "Shankar Mahadevan & Uma Mohan",
+          vibe: "Pure goosebumps when the damaru drops.",
+          youtubeIds: ["S980-z1qx3g", "0xmyEp2uCfE", "hEW6JtGWr14"],
+          verses: [
+            { cue: "INTRO", hinglish: "Jata-tavi-galaj-jala-pravaha-pavitasthale,\nGale-avalambya lambitam bhujanga-tunga-malikam.", hindi: "जटाटवीगलज्जलप्रवाहपावितस्थले,\nगलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्।" },
+            { cue: "DROP", hinglish: "Damad-damad-damad-damanninada-vadda-marvayam,\nChakara chand-tandavam tanotu nah shivah shivam.", hindi: "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं,\nचकार चण्डताण्डवं तनोतु नः शिवः शिवम्।" }
+          ]
+        },
+
+        /* ---------------- 2. DANCING & KIRTAN ---------------- */
+        {
+          id: "radhe-radhe-barsane",
+          playlist: "dancing",
+          title: "Radhe Radhe Barsane Wali",
+          devanagari: "राधे राधे बरसाने वाली राधे",
+          artist: "84 Kos Yatra · Vipul Music",
+          vibe: "Hands up, claps loud, full-room joy.",
+          youtubeIds: ["4rURry0UFB8", "gjpdxOs8Vu0", "W_CDMxrrlCY"],
+          verses: [
+            { cue: "CHORUS · DANCE", hinglish: "Radhe Radhe Barsane Wali Radhe,\nRadhe Radhe Barsane Wali Radhe!", hindi: "राधे राधे बरसाने वाली राधे,\nराधे राधे बरसाने वाली राधे!" },
+            { cue: "CALL & RESPONSE", hinglish: "Brij mein dhoom machi hai bhaari,\nDekho naach rahe Banwari.", hindi: "बृज में धूम मची है भारी,\nदेखो नाच रहे बनवारी।" }
+          ]
+        },
+        {
+          id: "deva-shree-ganesha",
+          playlist: "dancing",
+          title: "Deva Shree Ganesha",
+          devanagari: "देवा श्री गणेशा",
+          artist: "Ajay-Atul · Agneepath",
+          vibe: "Dhol-tasha energy to get everyone on their feet.",
+          youtubeIds: ["RYqJ5w-GrfM", "gOt4QFTQpBU", "KYUURuT4W5Y"],
+          verses: [
+            { cue: "CHORUS · FULL ENERGY", hinglish: "Deva Shree Ganesha, Deva Shree Ganesha!\nJwala si jalti hai aankhon mein jiske bhi,\nDil mein tera naam hai!", hindi: "देवा श्री गणेशा, देवा श्री गणेशा!\nज्वाला सी जलती है आँखों में जिसके भी,\nदिल में तेरा नाम है!" }
+          ]
+        },
+        {
+          id: "mera-aapki-kripa",
+          playlist: "dancing",
+          title: "Mera Aapki Kripa Se",
+          devanagari: "मेरा आपकी कृपा से सब काम हो रहा है",
+          artist: "Vinod Agarwal · Jaya Kishori",
+          vibe: "Joyful clap-along crowd favorite.",
+          youtubeIds: ["H0TyoW01m1o", "rr7k9jvssTM", "sb1HENOMjHY"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Mera aapki kripa se sab kaam ho raha hai,\nKarte ho tum Kanhaiya, mera naam ho raha hai.", hindi: "मेरा आपकी कृपा से सब काम हो रहा है,\nकरते हो तुम कन्हैया, मेरा नाम हो रहा है।" },
+            { cue: "CLAP ALONG", hinglish: "Patwaar ke bina hi meri naav chal rahi hai,\nHairaan hai zamaana, manzil bhi mil rahi hai.", hindi: "पतवार के बिना ही मेरी नाव चल रही है,\nहैरान है ज़माना, मंज़िल भी मिल रही है।" }
+          ]
+        },
+        {
+          id: "kishori-kuch-aisa",
+          playlist: "dancing",
+          title: "Kishori Kuch Aisa Intezam Ho Jaye",
+          devanagari: "किशोरी कुछ ऐसा इंतज़ाम हो जाए",
+          artist: "Jaya Kishori · Gaurav Krishna",
+          vibe: "Swaying circle & smiling faces.",
+          youtubeIds: ["oYO3Zyupf1k", "MsUvmcM7ZBI", "D2hILZuhwZI"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Kishori kuch aisa intezam ho jaye,\nZubaan pe Radha Radha Radha naam ho jaye.", hindi: "किशोरी कुछ ऐसा इंतज़ाम हो जाए,\nज़ुबां पे राधा राधा राधा नाम हो जाए।" }
+          ]
+        },
+        {
+          id: "chalo-bulawa-aaya",
+          playlist: "dancing",
+          title: "Chalo Bulawa Aaya Hai",
+          devanagari: "चलो बुलावा आया है",
+          artist: "Narendra Chanchal & Asha Bhosle",
+          vibe: "Classic Mata Rani beat that wakes up the floor.",
+          youtubeIds: ["ANyQiYlEkmk", "UIvpNrP4WQs", "cz8i6XbGnC8"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Chalo bulawa aaya hai, Mata ne bulaya hai!\nPrem se bolo — Jai Mata Di!\nSaare bolo — Jai Mata Di!", hindi: "चलो बुलावा आया है, माता ने बुलाया है!\nप्रेम से बोलो — जय माता दी!\nसारे बोलो — जय माता दी!" }
+          ]
+        },
+        {
+          id: "bolo-bolo-sab-mil",
+          playlist: "dancing",
+          title: "Bolo Bolo Sab Mil Bolo",
+          devanagari: "बोलो बोलो सब मिल बोलो ॐ नमः शिवाय",
+          artist: "Shiv Kirtan Circle",
+          vibe: "Fast rising kirtan for standing circles.",
+          youtubeIds: ["tWoI4KgDzS8", "4bu32mVT7mc", "w6wURvpU7Xw"],
+          verses: [
+            { cue: "CALL & RESPONSE", hinglish: "Bolo bolo sab mil bolo Om Namah Shivaya,\nOm Namah Shivaya, Om Namah Shivaya!", hindi: "बोलो बोलो सब मिल बोलो ॐ नमः शिवाय,\nॐ नमः शिवाय, ॐ नमः शिवाय!" },
+            { cue: "FAST CLAPS", hinglish: "Joota jata mein Gangadhari, trishoola dhari damaru bajaye,\nDama dama dama dama damaru bajaye!", hindi: "जूट जटा में गंगाधारी, त्रिशूलधारी डमरू बजाए,\nडम डम डम डम डमरू बजाए!" }
+          ]
+        },
+        {
+          id: "govind-bolo",
+          playlist: "dancing",
+          title: "Govind Bolo Hari Gopal Bolo",
+          devanagari: "गोविंद बोलो हरि गोपाल बोलो",
+          artist: "Classic Krishna Kirtan",
+          vibe: "Easy rhythm anyone can dance & clap to.",
+          youtubeIds: ["obppCkYGqI8", "D_5BQKitO1U", "YrVnguz3K7s"],
+          verses: [
+            { cue: "CALL", hinglish: "Govind bolo Hari Gopal bolo,\nRadha Raman Hari Govind bolo!", hindi: "गोविंद बोलो हरि गोपाल बोलो,\nराधा रमण हरि गोविंद बोलो!" }
+          ]
+        },
+
+        /* ---------------- 3. ELDERS & PEACEFUL CLASSICS ---------------- */
+        {
+          id: "payoji-maine",
+          playlist: "elders",
+          title: "Payoji Maine Ram Ratan",
+          devanagari: "पायो जी मैंने राम रतन धन पायो",
+          artist: "Anup Jalota · Lata Mangeshkar",
+          vibe: "Timeless voices, calm evening sukoon.",
+          youtubeIds: ["IxO4uErNGfI", "eVzyOEhTBy8", "mv0Pf0pCcCU"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Payoji maine Ram ratan dhan payo,\nPayoji maine Ram ratan dhan payo.", hindi: "पायो जी मैंने राम रतन धन पायो,\nपायो जी मैंने राम रतन धन पायो।" },
+            { cue: "VERSE", hinglish: "Vastu amolik di mere Satguru,\nKripa kari apnaayo.", hindi: "वस्तु अमोलिक दी मेरे सतगुरु,\nकृपा करि अपनायो।" }
+          ]
+        },
+        {
+          id: "hey-ram-jagjit",
+          playlist: "elders",
+          title: "Hey Ram Hey Ram",
+          devanagari: "हे राम हे राम",
+          artist: "Jagjit Singh",
+          vibe: "Deep, soothing dhun for peaceful evenings.",
+          youtubeIds: ["Hy55Ij78amM", "O6rrsYHp1lg", "M3PsXWnRywU"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Hey Ram, Hey Ram,\nJag mein sachu tera naam.\nTu hi mata, tu hi pita hai,\nTu hi to hai Radha ka Shyam.", hindi: "हे राम, हे राम,\nजग में साँचो तेरो नाम।\nतू ही माता, तू ही पिता है,\nतू ही तो है राधा का श्याम।" }
+          ]
+        },
+        {
+          id: "aisi-lagi-lagan",
+          playlist: "elders",
+          title: "Aisi Lagi Lagan",
+          devanagari: "ऐसी लागी लगन",
+          artist: "Anup Jalota",
+          vibe: "Meera Bai's soulful classic with chai.",
+          youtubeIds: ["qKIvNveGE8U", "xvjtyvcNnTc", "4FwVitiSOe4"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Aisi laagi lagan, Meera ho gayi magan,\nWoh to gali gali Hari gun gaane lagi.", hindi: "ऐसी लागी लगन, मीरा हो गई मगन,\nवो तो गली गली हरि गुण गाने लगी।" }
+          ]
+        },
+        {
+          id: "hanuman-chalisa-original",
+          playlist: "elders",
+          title: "Shree Hanuman Chalisa (Original)",
+          devanagari: "श्री हनुमान चालीसा",
+          artist: "Hariharan & Gulshan Kumar",
+          vibe: "The timeless original every home knows by heart.",
+          youtubeIds: ["AETFvQonfV8", "LUx8wlA_dk8", "PlgIlN5gmQw"],
+          verses: [
+            { cue: "OPENING DOHA", hinglish: "Shri Guru Charan Saroj Raj, Nij Man Mukur Sudhaari,\nBaranau Raghuvar Bimal Jasu, Jo Daayaku Phal Chaari.", hindi: "श्री गुरु चरन सरोज रज, निज मन मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
+            { cue: "CHORUS", hinglish: "Jai Hanuman Gyan Gun Sagar,\nJai Kapis Tihun Lok Ujagar.", hindi: "जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥" }
+          ]
+        },
+        {
+          id: "shree-krishna-govind",
+          playlist: "elders",
+          title: "Shree Krishna Govind Hare Murari",
+          devanagari: "श्री कृष्ण गोविंद हरे मुरारी",
+          artist: "Ravindra Jain · Swasti Mehul",
+          vibe: "Gentle, comforting morning & evening prayer.",
+          youtubeIds: ["KA7UEiIelYA", "YutkSde3F3k", "rGaU0_v64OE"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Shree Krishna Govind Hare Murari,\nHey Nath Narayan Vasudeva.", hindi: "श्री कृष्ण गोविंद हरे मुरारी,\nहे नाथ नारायण वासुदेवा।" }
+          ]
+        },
+        {
+          id: "vaishnav-jan-to",
+          playlist: "elders",
+          title: "Vaishnav Jan To",
+          devanagari: "वैष्णव जन तो तेने कहिए",
+          artist: "Lata Mangeshkar · Narsinh Mehta",
+          vibe: "Quiet wisdom and compassion.",
+          youtubeIds: ["xipue67yfPQ", "ri7IPwgqE34", "5-OTLlB-DxE"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Vaishnav jan to tene kahiye je,\nPeed paraayi jaane re.", hindi: "वैष्णव जन तो तेने कहिए जे,\nपीड़ पराई जाणे रे।" }
+          ]
+        },
+        {
+          id: "raghupati-raghav",
+          playlist: "elders",
+          title: "Raghupati Raghav Raja Ram",
+          devanagari: "रघुपति राघव राजा राम",
+          artist: "Hari Om Sharan",
+          vibe: "Peaceful unity dhun for all ages.",
+          youtubeIds: ["D8awFx_qgQw", "Gtfufkz68KM", "nlTjtcyDgzI"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Raghupati Raghav Raja Ram,\nPatit Paavan Sita Ram.\nIshwar Allah tero naam,\nSabko sanmati de Bhagwan.", hindi: "रघुपति राघव राजा राम,\nपतित पावन सीताराम।\nईश्वर अल्ला तेरो नाम,\nसबको सन्मति दे भगवान।" }
+          ]
+        },
+        {
+          id: "om-jai-jagdish",
+          playlist: "elders",
+          title: "Om Jai Jagdish Hare",
+          devanagari: "ॐ जय जगदीश हरे",
+          artist: "Anuradha Paudwal",
+          vibe: "Evening diya & family aarti.",
+          youtubeIds: ["NE3SWh9_vR4", "3ucCEjXS9n8", "8bhRtllX75Q"],
+          verses: [
+            { cue: "AARTI", hinglish: "Om Jai Jagdish Hare, Swami Jai Jagdish Hare,\nBhakt jano ke sankat, kshan mein door kare.", hindi: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे,\nभक्त जनों के संकट, क्षण में दूर करे।" }
+          ]
+        },
+
+        /* ---------------- 4. KIDS & BAL BHAJANS ---------------- */
+        {
+          id: "aasman-ko-chukar",
+          playlist: "kids",
+          title: "Aasman Ko Chukar Dekha",
+          devanagari: "आसमान को छू कर देखा",
+          artist: "Daler Mehndi · Return of Hanuman",
+          vibe: "Super-fun Bal Hanuman anthem kids adore!",
+          youtubeIds: ["Abk7L9zmbG4", "uHz2ng84hFE", "Jc_j4VQFV3s"],
+          verses: [
+            { cue: "CHORUS · KIDS", hinglish: "Aasman ko chukar dekha, taaron ki kar li sawaari,\nChaand par bhi naache hum, ki toofano se yaari!", hindi: "आसमान को छू कर देखा, तारों की कर ली सवारी,\nचाँद पर भी नाचे हम, की तूफानों से यारी!" }
+          ]
+        },
+        {
+          id: "choti-choti-gaiya",
+          playlist: "kids",
+          title: "Choti Choti Gaiya Chote Chote Gwal",
+          devanagari: "छोटी छोटी गैया छोटे छोटे ग्वाल",
+          artist: "Little Krishna Bal Leela",
+          vibe: "Sweet, easy rhyme for little ones to sing.",
+          youtubeIds: ["56eNuoOVNQM", "dD651ALK8PU", "HfI5tK58pI4"],
+          verses: [
+            { cue: "CHORUS · KIDS", hinglish: "Choti choti gaiya, chote chote gwal,\nChoto so mero Madan Gopal!", hindi: "छोटी छोटी गैया, छोटे छोटे ग्वाल,\nछोटो सो मेरो मदन गोपाल!" },
+            { cue: "VERSE", hinglish: "Aage aage gaiya, peeche peeche gwal,\nBeech mein mero Madan Gopal.", hindi: "आगे आगे गैया, पीछे पीछे ग्वाल,\nबीच में मेरो मदन गोपाल।" }
+          ]
+        },
+        {
+          id: "yashomati-maiya",
+          playlist: "kids",
+          title: "Yashomati Maiya Se Bole Nandlala",
+          devanagari: "यशोमती मैया से बोले नंदलाला",
+          artist: "Lata Mangeshkar & Manna Dey",
+          vibe: "Playful story of little Kanha & Maiya.",
+          youtubeIds: ["8e7e0RArZq8", "9EDRLKt1vik", "RIYVVqu2XY4"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Yashomati maiya se bole Nandlala,\nRadha kyun gori, main kyun kaala?", hindi: "यशोमती मैया से बोले नंदलाला,\nराधा क्यों गोरी, मैं क्यों काला?" }
+          ]
+        },
+        {
+          id: "bada-natkhat-hai",
+          playlist: "kids",
+          title: "Bada Natkhat Hai Re Krishna",
+          devanagari: "बड़ा नटखट है रे कृष्ण कन्हैया",
+          artist: "Lata Mangeshkar",
+          vibe: "Playful mischievous Little Krishna classic.",
+          youtubeIds: ["UnIeS_oxfuM", "g8siENrpCiA", "qLu5Nw6WKCI"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Bada natkhat hai re Krishna Kanhaiya,\nKa kare Yashoda maiya!", hindi: "बड़ा नटखट है रे कृष्ण कन्हैया,\nका करे यशोदा मैया!" }
+          ]
+        },
+        {
+          id: "jai-ganesh-deva",
+          playlist: "kids",
+          title: "Jai Ganesh Deva Aarti",
+          devanagari: "जय गणेश जय गणेश देवा",
+          artist: "Anuradha Paudwal",
+          vibe: "Simple, cheerful Ganesh aarti every child loves.",
+          youtubeIds: ["Yuex2EnsGiY", "mI83z5Se86s", "OCSoEm8h5iM"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Jai Ganesh, Jai Ganesh, Jai Ganesh Deva,\nMata jaki Parvati, pita Mahadeva.\nLaddooan ka bhog lage, sant kare seva!", hindi: "जय गणेश, जय गणेश, जय गणेश देवा,\nमाता जाकी पार्वती, पिता महादेवा।\nलड्डुअन का भोग लगे, संत करें सेवा!" }
+          ]
+        },
+        {
+          id: "itni-shakti",
+          playlist: "kids",
+          title: "Itni Shakti Hame Dena Data",
+          devanagari: "इतनी शक्ति हमें देना दाता",
+          artist: "Morning School Prayer",
+          vibe: "Beloved prayer for kindness & courage.",
+          youtubeIds: ["L9sqs4kJfO8", "dorYNqCxh3Y", "plb1tRnBIs0"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Itni shakti hame dena data,\nMan ka vishwas kamzor ho na.\nHum chalein nek raste pe humse,\nBhool kar bhi koi bhool ho na.", hindi: "इतनी शक्ति हमें देना दाता,\nमन का विश्वास कमज़ोर हो ना।\nहम चलें नेक रस्ते पे हमसे,\nभूल कर भी कोई भूल हो ना।" }
+          ]
+        },
+        {
+          id: "tumhi-ho-mata",
+          playlist: "kids",
+          title: "Tumhi Ho Mata Pita Tumhi Ho",
+          devanagari: "तुम्ही हो माता पिता तुम्ही हो",
+          artist: "Lata Mangeshkar · Morning Prayer",
+          vibe: "Gentle bedtime & morning family prayer.",
+          youtubeIds: ["NIBQ0X24wUY", "4Ihmzg8T1h0", "ddGhtm69ug4"],
+          verses: [
+            { cue: "CHORUS", hinglish: "Tumhi ho mata, pita tumhi ho,\nTumhi ho bandhu, sakha tumhi ho.", hindi: "तुम्ही हो माता, पिता तुम्ही हो,\nतुम्ही हो बंधु, सखा तुम्ही हो।" }
+          ]
+        }
+      ];
+
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) { return fallback; }
+      }
+      function safeSet(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function parseYoutubeId(input) {
+        if (!input) return null;
+        var raw = String(input).trim();
+        if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+        var patterns = [
+          /[?&]v=([A-Za-z0-9_-]{11})/,
+          /youtu\.be\/([A-Za-z0-9_-]{11})/,
+          /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/,
+          /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/
+        ];
+        for (var i = 0; i < patterns.length; i++) {
+          var m = raw.match(patterns[i]);
+          if (m && m[1]) return m[1];
+        }
+        return null;
+      }
+
+      function esc(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+      }
+
+      var customSongs = safeGet("sangat_custom_songs_v2", []);
+      var allSongs = CURATED_SONGS.concat(Array.isArray(customSongs) ? customSongs : []);
+
+      var state = {
+        activePlaylist: "remix",
+        sheetFilter: "remix",
+        songId: CURATED_SONGS[0].id,
+        playing: false,
+        lang: safeGet("sangat_lang", "hinglish"),
+        videoOpen: false,
+        castIdx: 0,
+        attemptIdx: 0,
+        duration: 0,
+        seeking: false
+      };
+
+      var ytPlayer = null;
+      var ytReady = false;
+      var ytApiLoaded = false;
+      var ytLoadedVid = null;
+      var ytPendingVid = null;
+      var ytAutoPlay = false;
+      var progressTimer = null;
+      var watchdogTimer = null;
+      var toastTimer = null;
+
+      function getPlaylistMeta(pid) {
+        return PLAYLISTS.find(function (p) { return p.id === pid; }) || PLAYLISTS[0];
+      }
+
+      function getPlaylistSongs(pid) {
+        if (pid === "all") return allSongs;
+        return allSongs.filter(function (s) { return s.playlist === pid; });
+      }
+
+      function currentSong() {
+        return allSongs.find(function (s) { return s.id === state.songId; }) || getPlaylistSongs(state.activePlaylist)[0] || allSongs[0];
+      }
+
+      function activeVid(song, attempt) {
+        var ids = (song && song.youtubeIds) ? song.youtubeIds : [];
+        return ids.length ? ids[Math.min(attempt || 0, ids.length - 1)] : null;
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { el.classList.add("hidden"); }, 2600);
+      }
+
+      function setHint(msg) {
+        document.getElementById("statusHint").textContent = msg;
+      }
+
+      function updateClock() {
+        try {
+          var t = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+          document.getElementById("liveClock").textContent = t;
+        } catch (e) {}
+      }
+
+      function renderStationStrip() {
+        var strip = document.getElementById("stationStrip");
+        strip.innerHTML = PLAYLISTS.map(function (pl) {
+          var active = state.activePlaylist === pl.id;
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-pl="' + pl.id + '" ' +
+            'class="station-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ' +
+            (active ? "glass-chip-active" : "glass-chip text-[#fffaf2]") + '">' +
+            esc(pl.label) + '</button>';
+        }).join("");
+
+        Array.prototype.forEach.call(strip.querySelectorAll(".station-btn"), function (btn) {
+          btn.addEventListener("click", function () {
+            switchPlaylist(btn.getAttribute("data-pl"), state.playing);
+          });
+        });
+      }
+
+      function switchPlaylist(plId, autoPlay) {
+        state.activePlaylist = plId;
+        state.sheetFilter = plId;
+        var list = getPlaylistSongs(plId);
+        if (list.length) {
+          selectSongById(list[0].id, autoPlay);
+        } else {
+          updatePlayerUI();
+        }
+        var meta = getPlaylistMeta(plId);
+        document.getElementById("addSongPlaylist").value = plId;
+        if (!autoPlay) setHint(meta.fullLabel + " — press Play");
+      }
+
+      function updatePlayerUI() {
+        var song = currentSong();
+        var plMeta = getPlaylistMeta(state.activePlaylist);
+        var plSongs = getPlaylistSongs(state.activePlaylist);
+        var vid = activeVid(song, 0);
+
+        document.getElementById("trackTitle").textContent = song.title;
+        document.getElementById("trackArtist").textContent = (song.artist || "Added by you") + " · " + plMeta.label;
+        document.getElementById("vibeQuote").textContent = song.vibe || plMeta.quote;
+        document.getElementById("pillPlaylistLabel").textContent = plMeta.label;
+        document.getElementById("playlistCount").textContent = String(plSongs.length);
+        document.getElementById("pillYoutubeLink").href = vid
+          ? "https://www.youtube.com/watch?v=" + encodeURIComponent(vid)
+          : "https://www.youtube.com/results?search_query=" + encodeURIComponent(song.title + " bhajan");
+
+        document.getElementById("playIcon").classList.toggle("hidden", state.playing);
+        document.getElementById("pauseIcon").classList.toggle("hidden", !state.playing);
+        document.getElementById("vinylDisc").classList.toggle("vinyl-spin", state.playing);
+        document.getElementById("lyricsPlayBtn").textContent = state.playing ? "Pause" : "Play";
+
+        renderStationStrip();
+        renderLyrics();
+        renderPlaylistSheet();
+        renderCast();
+      }
+
+      function updateProgress(cur, dur) {
+        document.getElementById("timeCur").textContent = fmtTime(cur);
+        document.getElementById("timeDur").textContent = fmtTime(dur);
+        if (!state.seeking) {
+          document.getElementById("seekSlider").value = String(dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0);
+        }
+      }
+
+      function setVideoDrawer(open) {
+        state.videoOpen = open;
+        var wrap = document.getElementById("ytPlayerWrap");
+        var hdr = document.getElementById("ytDrawerHeader");
+        wrap.classList.toggle("yt-hidden-wrap", !open);
+        wrap.classList.toggle("yt-visible-wrap", open);
+        hdr.classList.toggle("hidden", !open);
+        document.getElementById("pillVideoBtn").setAttribute("aria-pressed", String(open));
+        document.getElementById("pillVideoBtn").style.color = open ? "#f5b942" : "";
+      }
+
+      function clearWatchdog() {
+        window.clearTimeout(watchdogTimer);
+        watchdogTimer = null;
+      }
+
+      function armWatchdog() {
+        clearWatchdog();
+        watchdogTimer = window.setTimeout(function () {
+          if (!state.playing) return;
+          var ps = -1;
+          try { if (ytPlayer && ytReady && ytPlayer.getPlayerState) ps = ytPlayer.getPlayerState(); } catch (e) {}
+          if (ps !== 1 && ps !== 3) {
+            setVideoDrawer(true);
+            setHint("Tap Play inside the Video box to start sound");
+            showToast("Tap ▶ inside the YouTube box");
+          }
+        }, 2800);
+      }
+
+      function startProgressLoop() {
+        window.clearInterval(progressTimer);
+        progressTimer = window.setInterval(function () {
+          if (!ytPlayer || !ytReady) return;
+          try {
+            var cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+            var dur = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+            state.duration = dur || 0;
+            updateProgress(cur, dur);
+          } catch (e) {}
+        }, 450);
+      }
+
+      function handleYtError() {
+        var song = currentSong();
+        var ids = song.youtubeIds || [];
+        if (state.attemptIdx + 1 < ids.length) {
+          state.attemptIdx++;
+          var nextVid = ids[state.attemptIdx];
+          setHint("Trying another version...");
+          if (ytPlayer && ytReady) {
+            ytLoadedVid = nextVid;
+            ytPlayer.loadVideoById(nextVid);
+          }
+          return;
+        }
+        state.playing = false;
+        clearWatchdog();
+        updatePlayerUI();
+        setHint("Couldn't load here — tap YouTube ↗ to listen");
+        showToast("Tap YouTube ↗ to open this bhajan");
+      }
+
+      function mountPlayer(initialVid) {
+        if (ytPlayer) return;
+        ytLoadedVid = initialVid;
+        var vars = { autoplay: 0, controls: 1, modestbranding: 1, rel: 0, playsinline: 1, enablejsapi: 1 };
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          vars.origin = window.location.origin;
+        }
+        ytPlayer = new window.YT.Player("ytPlayerMount", {
+          height: "100%",
+          width: "100%",
+          videoId: initialVid,
+          playerVars: vars,
+          events: {
+            onReady: function () {
+              ytReady = true;
+              try { ytPlayer.setVolume(90); } catch (e) {}
+              if (ytAutoPlay && ytPendingVid) {
+                var t = ytPendingVid;
+                ytPendingVid = null;
+                ytAutoPlay = false;
+                if (ytLoadedVid === t) ytPlayer.playVideo();
+                else { ytLoadedVid = t; ytPlayer.loadVideoById(t); }
+                armWatchdog();
+              } else {
+                setHint("Ready — press Play");
+              }
+              startProgressLoop();
+            },
+            onStateChange: function (e) {
+              var PS = window.YT.PlayerState;
+              if (e.data === PS.PLAYING) {
+                clearWatchdog();
+                state.playing = true;
+                setHint("Now playing · " + currentSong().title);
+                updatePlayerUI();
+                startProgressLoop();
+              } else if (e.data === PS.PAUSED) {
+                clearWatchdog();
+                state.playing = false;
+                setHint("Paused");
+                updatePlayerUI();
+              } else if (e.data === PS.ENDED) {
+                stepSong(1, true);
+              }
+            },
+            onError: handleYtError
+          }
+        });
+      }
+
+      function preloadYt() {
+        var vid = activeVid(currentSong(), 0) || "Gms0Fjb_i9o";
+        if (ytPlayer || ytApiLoaded) return;
+        if (window.YT && window.YT.Player) {
+          mountPlayer(vid);
+          return;
+        }
+        ytApiLoaded = true;
+        var prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prev === "function") prev();
+          mountPlayer(ytPendingVid || vid);
+        };
+        var s = document.createElement("script");
+        s.src = "https://www.youtube.com/iframe_api";
+        s.async = true;
+        s.onerror = function () {
+          setHint("YouTube blocked here — tap YouTube ↗");
+        };
+        document.head.appendChild(s);
+      }
+
+      function playCurrent() {
+        var song = currentSong();
+        var vid = activeVid(song, state.attemptIdx);
+        if (!vid) {
+          showToast("Tap YouTube ↗ to listen");
+          return;
+        }
+        state.playing = true;
+        setHint("Loading " + song.title + "...");
+        updatePlayerUI();
+
+        if (ytReady && ytPlayer) {
+          try {
+            if (ytLoadedVid === vid) ytPlayer.playVideo();
+            else { ytLoadedVid = vid; ytPlayer.loadVideoById(vid); }
+            ytPendingVid = null;
+            ytAutoPlay = false;
+            armWatchdog();
+          } catch (e) { handleYtError(); }
+          return;
+        }
+        ytPendingVid = vid;
+        ytAutoPlay = true;
+        preloadYt();
+        armWatchdog();
+      }
+
+      function pauseCurrent() {
+        clearWatchdog();
+        ytAutoPlay = false;
+        state.playing = false;
+        try { if (ytPlayer && ytReady && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch (e) {}
+        setHint("Paused");
+        updatePlayerUI();
+      }
+
+      function togglePlay() {
+        if (state.playing) pauseCurrent();
+        else playCurrent();
+      }
+
+      function selectSongById(songId, autoPlay) {
+        var found = allSongs.find(function (s) { return s.id === songId; });
+        if (!found) return;
+        state.songId = found.id;
+        state.activePlaylist = found.playlist;
+        state.attemptIdx = 0;
+        state.castIdx = 0;
+        updateProgress(0, 0);
+        if (autoPlay) playCurrent();
+        else {
+          if (ytReady && ytPlayer && ytPlayer.cueVideoById) {
+            var v = activeVid(found, 0);
+            if (v) { ytLoadedVid = v; try { ytPlayer.cueVideoById(v); } catch (e) {} }
+          }
+          updatePlayerUI();
+        }
+      }
+
+      function stepSong(delta, forcePlay) {
+        var list = getPlaylistSongs(state.activePlaylist);
+        if (!list.length) return;
+        var curIdx = list.findIndex(function (s) { return s.id === state.songId; });
+        if (curIdx < 0) curIdx = 0;
+        var next = list[(curIdx + delta + list.length) % list.length];
+        selectSongById(next.id, forcePlay || state.playing);
+      }
+
+      /* ---------------------------------------------------------------
+         Lyrics, Playlists & Big Screen Sheets
+      --------------------------------------------------------------- */
+      function renderLyrics() {
+        var song = currentSong();
+        document.getElementById("lyricsTitle").textContent = song.title;
+        document.getElementById("lyricsDevanagari").textContent = song.devanagari || "";
+
+        var isH = state.lang === "hindi";
+        document.getElementById("langHinglish").style.backgroundColor = !isH ? "#d94e1f" : "transparent";
+        document.getElementById("langHinglish").style.color = !isH ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        document.getElementById("langHindi").style.backgroundColor = isH ? "#d94e1f" : "transparent";
+        document.getElementById("langHindi").style.color = isH ? "#fffaf2" : "rgba(255,245,232,0.75)";
+
+        var verses = song.verses && song.verses.length ? song.verses : [{ cue: "OPEN SING-ALONG", hinglish: song.title, hindi: song.title }];
+        document.getElementById("lyricsBody").innerHTML = verses.map(function (v) {
+          return '<div class="space-y-1.5">' +
+            '<div class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]">' + esc(v.cue) + '</div>' +
+            '<p class="font-display text-lg sm:text-xl leading-relaxed text-[#fffaf2] whitespace-pre-line">' + esc(isH ? v.hindi : v.hinglish) + '</p>' +
+          '</div>';
+        }).join("");
+      }
+
+      function renderPlaylistSheet() {
+        var tabs = [{ id: "all", label: "All (" + allSongs.length + ")" }].concat(
+          PLAYLISTS.map(function (p) {
+            return { id: p.id, label: p.label + " (" + getPlaylistSongs(p.id).length + ")" };
+          })
+        );
+        var tabBar = document.getElementById("sheetPlaylistTabs");
+        tabBar.innerHTML = tabs.map(function (t) {
+          var active = state.sheetFilter === t.id;
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-filter="' + t.id + '" ' +
+            'class="sheet-tab-btn shrink-0 px-3 py-1 rounded-full text-xs font-semibold transition-colors ' +
+            (active ? "bg-[#d94e1f] text-[#fffaf2]" : "bg-white/10 text-white/75 hover:bg-white/20") + '">' +
+            esc(t.label) + '</button>';
+        }).join("");
+
+        Array.prototype.forEach.call(tabBar.querySelectorAll(".sheet-tab-btn"), function (btn) {
+          btn.addEventListener("click", function () {
+            state.sheetFilter = btn.getAttribute("data-filter");
+            renderPlaylistSheet();
+          });
+        });
+
+        var list = getPlaylistSongs(state.sheetFilter);
+        var sub = state.sheetFilter === "all"
+          ? "All " + allSongs.length + " bhajans across every playlist"
+          : getPlaylistMeta(state.sheetFilter).fullLabel;
+        document.getElementById("playlistSubhead").textContent = sub;
+
+        document.getElementById("playlistBody").innerHTML = list.map(function (s, i) {
+          var active = s.id === state.songId;
+          var plLabel = getPlaylistMeta(s.playlist).label;
+          return '<button type="button" data-song-id="' + esc(s.id) + '" class="song-row w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ' +
+            (active ? "bg-[#d94e1f]/20 border border-[#d94e1f]/50" : "hover:bg-white/10 border border-transparent") + '">' +
+            '<span class="font-mono-num text-xs w-6 shrink-0 ' + (active ? "text-[#f5b942] font-bold" : "text-white/45") + '">' + String(i + 1).padStart(2, "0") + '</span>' +
+            '<span class="min-w-0 flex-1">' +
+              '<span class="block text-sm font-semibold text-[#fffaf2] truncate">' + esc(s.title) + '</span>' +
+              '<span class="block text-xs text-white/60 truncate">' + esc(s.artist || "Added by you") + (state.sheetFilter === "all" ? " · " + esc(plLabel) : "") + '</span>' +
+            '</span>' +
+            (active && state.playing ? '<span class="text-xs font-semibold text-[#f5b942] shrink-0">Playing</span>' : '') +
+          '</button>';
+        }).join("");
+
+        Array.prototype.forEach.call(document.querySelectorAll(".song-row"), function (btn) {
+          btn.addEventListener("click", function () {
+            selectSongById(btn.getAttribute("data-song-id"), true);
+            closeSheet("playlistSheet");
+          });
+        });
+      }
+
+      function renderCast() {
+        var song = currentSong();
+        var verses = song.verses && song.verses.length ? song.verses : [{ cue: "SING ALONG", hinglish: song.title, hindi: song.title }];
+        var v = verses[state.castIdx % verses.length];
+        document.getElementById("castSongTitle").textContent = song.title;
+        document.getElementById("castCue").textContent = v.cue;
+        document.getElementById("castLines").textContent = state.lang === "hindi" ? v.hindi : v.hinglish;
+        document.getElementById("castStep").textContent = (state.castIdx % verses.length + 1) + " / " + verses.length;
+      }
+
+      function openSheet(id) {
+        if (id === "playlistSheet") {
+          state.sheetFilter = state.activePlaylist;
+          renderPlaylistSheet();
+        }
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeSheet(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+
+      /* ---------------------------------------------------------------
+         Event Bindings
+      --------------------------------------------------------------- */
+      document.getElementById("playBtn").addEventListener("click", togglePlay);
+      document.getElementById("lyricsPlayBtn").addEventListener("click", togglePlay);
+      document.getElementById("prevBtn").addEventListener("click", function () { stepSong(-1, false); });
+      document.getElementById("nextBtn").addEventListener("click", function () { stepSong(1, false); });
+      document.getElementById("lyricsPrevBtn").addEventListener("click", function () { stepSong(-1, false); });
+      document.getElementById("lyricsNextBtn").addEventListener("click", function () { stepSong(1, false); });
+
+      document.getElementById("pillVideoBtn").addEventListener("click", function () { setVideoDrawer(!state.videoOpen); });
+      document.getElementById("closeVideoBtn").addEventListener("click", function () { setVideoDrawer(false); });
+
+      document.getElementById("seekSlider").addEventListener("input", function () { state.seeking = true; });
+      document.getElementById("seekSlider").addEventListener("change", function (e) {
+        state.seeking = false;
+        if (ytPlayer && ytReady && state.duration > 0 && ytPlayer.seekTo) {
+          ytPlayer.seekTo((Number(e.target.value) / 100) * state.duration, true);
+        }
+      });
+
+      ["topLyricsBtn", "pillLyricsBtn"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", function () { openSheet("lyricsSheet"); });
+      });
+      ["topPlaylistBtn", "pillPlaylistBtn"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", function () { openSheet("playlistSheet"); });
+      });
+      document.getElementById("closeLyricsBtn").addEventListener("click", function () { closeSheet("lyricsSheet"); });
+      document.getElementById("closePlaylistBtn").addEventListener("click", function () { closeSheet("playlistSheet"); });
+
+      ["lyricsSheet", "playlistSheet"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", function (e) {
+          if (e.target === this) closeSheet(id);
+        });
+      });
+
+      document.getElementById("langHinglish").addEventListener("click", function () {
+        state.lang = "hinglish"; safeSet("sangat_lang", "hinglish"); renderLyrics(); renderCast();
+      });
+      document.getElementById("langHindi").addEventListener("click", function () {
+        state.lang = "hindi"; safeSet("sangat_lang", "hindi"); renderLyrics(); renderCast();
+      });
+
+      document.getElementById("castModeBtn").addEventListener("click", function () {
+        closeSheet("lyricsSheet");
+        openSheet("castOverlay");
+        renderCast();
+      });
+      document.getElementById("closeCastBtn").addEventListener("click", function () { closeSheet("castOverlay"); });
+      document.getElementById("castPrevBtn").addEventListener("click", function () {
+        var len = (currentSong().verses || [1]).length;
+        state.castIdx = (state.castIdx - 1 + len) % len;
+        renderCast();
+      });
+      document.getElementById("castNextBtn").addEventListener("click", function () {
+        var len = (currentSong().verses || [1]).length;
+        state.castIdx = (state.castIdx + 1) % len;
+        renderCast();
+      });
+
+      document.getElementById("addSongForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = document.getElementById("addSongTitle").value.trim();
+        var rawUrl = document.getElementById("addSongUrl").value.trim();
+        var plId = document.getElementById("addSongPlaylist").value || "remix";
+        var vid = parseYoutubeId(rawUrl);
+        if (!title || !vid) {
+          showToast("Please paste a valid YouTube link");
+          return;
+        }
+        var item = {
+          id: "custom-" + Date.now(),
+          playlist: plId,
+          title: title,
+          devanagari: "संगत · Added by you",
+          artist: "Added from YouTube",
+          vibe: getPlaylistMeta(plId).quote,
+          youtubeIds: [vid],
+          verses: [{ cue: "SING ALONG", hinglish: title, hindi: title }]
+        };
+        allSongs.push(item);
+        customSongs.push(item);
+        safeSet("sangat_custom_songs_v2", customSongs);
+        e.target.reset();
+        document.getElementById("addSongPlaylist").value = plId;
+        selectSongById(item.id, true);
+        closeSheet("playlistSheet");
+        showToast("Added \"" + title + "\" to " + getPlaylistMeta(plId).label);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.key === "Escape") {
+          closeSheet("castOverlay");
+          closeSheet("lyricsSheet");
+          closeSheet("playlistSheet");
+        } else if (e.key === " ") {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.key === "ArrowRight") {
+          if (!document.getElementById("castOverlay").classList.contains("hidden")) {
+            var len = (currentSong().verses || [1]).length;
+            state.castIdx = (state.castIdx + 1) % len;
+            renderCast();
+          } else stepSong(1, false);
+        } else if (e.key === "ArrowLeft") {
+          if (!document.getElementById("castOverlay").classList.contains("hidden")) {
+            var l2 = (currentSong().verses || [1]).length;
+            state.castIdx = (state.castIdx - 1 + l2) % l2;
+            renderCast();
+          } else stepSong(-1, false);
+        }
+      });
+
+      updateClock();
+      window.setInterval(updateClock, 30000);
+      updatePlayerUI();
+      preloadYt();
+    })();
+  </script>
+</body>
+</html>

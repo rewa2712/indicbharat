@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games · खेल — Indic Bharat</title>
+  <meta name="description" content="Desi trivia, mythology quizzes, and family Antakshari games — coming soon to Indic Bharat." />
+  <link rel="canonical" href="https://www.indicbharat.com/games/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23c84218'/%3E%3Cpath d='M18 8c-2.4 3.6-3.5 6.8-3.5 9.8 0 3 1.5 5.2 3.5 6.4 2-1.2 3.5-3.4 3.5-6.4 0-3-1.1-6.2-3.5-9.8z' fill='%23fffbf7'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})();"></script>
+  <style>
+    html, body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", Roboto, sans-serif;
+      color: #fffaf2;
+      background-color: #120b08;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+    .stage-scrim {
+      background: radial-gradient(circle at 50% 40%, rgba(20, 12, 8, 0.45) 0%, rgba(14, 8, 5, 0.9) 100%);
+    }
+    .glass-card {
+      background: rgba(22, 14, 10, 0.72);
+      border: 1px solid rgba(255, 236, 210, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .glass-chip {
+      background: rgba(22, 14, 10, 0.56);
+      border: 1px solid rgba(255, 236, 210, 0.18);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body>
+  <img src="../assets/indic-bharat-hero.jpg" alt="Twilight Indian courtyard backdrop" class="fixed inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" />
+  <div class="stage-scrim fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative z-10 min-h-[100dvh] flex flex-col justify-between">
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
+      <a href="../" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2] no-underline hover:border-[#f5b942]/50">
+        ← Indic Bharat
+      </a>
+      <a href="../bhajans/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#ffd9a0] no-underline hover:border-[#f5b942]/50">
+        Open Bhajans →
+      </a>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+      <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/35">
+          Coming Soon
+        </span>
+        <div class="space-y-2">
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#fffaf2]">खेल · Indic Games</h1>
+          <p class="text-sm sm:text-base text-[#fff1df]/80 leading-relaxed">
+            Playful India trivia, mythology &amp; festival quizzes, Hindi/Sanskrit word games, and family Antakshari for your next gathering.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-[#fff1df]/75">
+          <span class="px-3 py-1 rounded-full bg-white/10">India Trivia</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">Mythology Quiz</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">Antakshari</span>
+          <span class="px-3 py-1 rounded-full bg-white/10">Word Puzzles</span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a href="../bhajans/" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-[#d94e1f] hover:bg-[#be4117] text-sm font-semibold text-[#fffaf2] no-underline">
+            Listen to Bhajans Now
+          </a>
+          <a href="../" class="w-full sm:w-auto glass-chip px-5 py-2.5 rounded-2xl text-sm font-medium text-[#fffaf2] no-underline">
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-5 text-center text-xs text-[#fff1df]/50">
+      www.indicbharat.com/games
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>भारत · Indic Bharat — Songs, Stories &amp; Games of India</title>
+  <meta name="description" content="Indic Bharat — A calm, modern home for Indian culture: Bhajan radio for every generation, timeless stories, and desi games." />
+  <link rel="canonical" href="https://www.indicbharat.com/" />
+  <meta property="og:title" content="Indic Bharat — Songs, Stories &amp; Games of India" />
+  <meta property="og:description" content="A warm, simple Indian culture hub — start with SANGAT Bhajan Club (Remix, Dancing, Elders &amp; Kids), with Stories and Games coming next." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.indicbharat.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23c84218'/%3E%3Cpath d='M18 8c-2.4 3.6-3.5 6.8-3.5 9.8 0 3 1.5 5.2 3.5 6.4 2-1.2 3.5-3.4 3.5-6.4 0-3-1.1-6.2-3.5-9.8z' fill='%23fffbf7'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})();"></script>
+  <style>
+    :root {
+      --saffron: #d94e1f;
+      --saffron-hover: #be4117;
+      --marigold: #f5b942;
+      --ink: #fffaf2;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: #120b08;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .stage-scrim {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(20, 12, 8, 0.32) 0%, rgba(16, 10, 7, 0.68) 58%, rgba(14, 8, 5, 0.9) 100%),
+        linear-gradient(180deg, rgba(16, 10, 7, 0.6) 0%, rgba(16, 10, 7, 0.28) 38%, rgba(14, 8, 5, 0.88) 100%);
+    }
+
+    .glass-card {
+      background: rgba(22, 14, 10, 0.68);
+      border: 1px solid rgba(255, 236, 210, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.65);
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 185, 66, 0.45);
+      background: rgba(28, 18, 12, 0.78);
+    }
+
+    .glass-chip {
+      background: rgba(22, 14, 10, 0.54);
+      border: 1px solid rgba(255, 236, 210, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .glass-chip:hover {
+      background: rgba(38, 24, 17, 0.74);
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #fffaf2;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .btn-saffron:hover { background-color: var(--saffron-hover); }
+    .btn-saffron:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <!-- Full-Bleed Twilight Indian Courtyard Artwork -->
+  <img src="assets/indic-bharat-hero.jpg" alt="Hand-painted twilight Indian sandstone courtyard with glowing earthen diyas, marigold garlands, banyan tree, and temple spires" class="fixed inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" />
+  <div class="stage-scrim fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Single-Screen Hub Stage -->
+  <div class="relative z-10 min-h-[100dvh] flex flex-col justify-between">
+
+    <!-- Minimal Floating Top Bar -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
+      <a href="./" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-[#fffaf2] no-underline">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#d94e1f] ring-4 ring-[#d94e1f]/25 shrink-0" aria-hidden="true"></span>
+        <span>Indic Bharat</span>
+      </a>
+
+      <nav class="flex items-center gap-2 shrink-0" aria-label="Primary sections">
+        <a href="bhajans/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2] no-underline">Bhajans</a>
+        <a href="stories/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]/85 no-underline">Stories</a>
+        <a href="games/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]/85 no-underline">Games</a>
+      </nav>
+    </header>
+
+    <!-- Centerpiece Hero + 3 Clean Section Cards -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-12">
+      <div class="text-center space-y-2.5 max-w-xl mx-auto mb-8 sm:mb-10">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#f5b942]">
+          भारत · Culture, Sound &amp; Play
+        </p>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+          Indic Bharat
+        </h1>
+        <p class="font-display italic text-base sm:text-lg text-[#fff1df]/85">
+          Simple, joyful corners of India — for Gen-Z, elders, and kids alike.
+        </p>
+      </div>
+
+      <!-- 3 Clean Section Cards -->
+      <section class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" aria-label="Explore Indic Bharat">
+
+        <!-- 1. Bhajans & Songs (LIVE) -->
+        <a id="cardBhajans" href="bhajans/" class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 text-left no-underline border-[#f5b942]/35">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/35">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#f5b942]"></span>
+                Live Now
+              </span>
+              <span class="text-xs text-[#fff1df]/60">28 Songs</span>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-[#fffaf2]">Bhajans &amp; Songs</h2>
+              <p class="text-xs uppercase tracking-[0.18em] text-[#f5b942] mt-1">संगत · Sangat Radio</p>
+            </div>
+            <p class="text-sm text-[#fff1df]/78 leading-relaxed">
+              Open and press play. Four curated playlists — Remix, Dancing, Elders, and Kids — with sing-along lyrics.
+            </p>
+          </div>
+          <span class="btn-saffron w-full py-2.5 px-4 rounded-2xl text-sm font-semibold text-center inline-flex items-center justify-center gap-2">
+            Open Bhajan Club
+            <span aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <!-- 2. Stories (COMING SOON) -->
+        <a id="cardStories" href="stories/" class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 text-left no-underline">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-[#fff1df]/80 border border-white/15">
+                Coming Soon
+              </span>
+              <span class="text-xs text-[#fff1df]/50">Read &amp; Share</span>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-[#fffaf2]">Stories</h2>
+              <p class="text-xs uppercase tracking-[0.18em] text-[#fff1df]/60 mt-1">कथा · Katha</p>
+            </div>
+            <p class="text-sm text-[#fff1df]/75 leading-relaxed">
+              Short bedtime &amp; chai-time tales from Panchatantra, Vikram-Betaal, regional folklore, and Indian epics.
+            </p>
+          </div>
+          <span class="glass-chip w-full py-2.5 px-4 rounded-2xl text-sm font-medium text-[#fffaf2]/90 text-center">
+            Preview Stories →
+          </span>
+        </a>
+
+        <!-- 3. Games (COMING SOON) -->
+        <a id="cardGames" href="games/" class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 text-left no-underline">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-[#fff1df]/80 border border-white/15">
+                Coming Soon
+              </span>
+              <span class="text-xs text-[#fff1df]/50">Play Together</span>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-[#fffaf2]">Games</h2>
+              <p class="text-xs uppercase tracking-[0.18em] text-[#fff1df]/60 mt-1">खेल · Khel</p>
+            </div>
+            <p class="text-sm text-[#fff1df]/75 leading-relaxed">
+              Lighthearted India trivia, mythology quizzes, word puzzles, and family Antakshari for gatherings.
+            </p>
+          </div>
+          <span class="glass-chip w-full py-2.5 px-4 rounded-2xl text-sm font-medium text-[#fffaf2]/90 text-center">
+            Preview Games →
+          </span>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-5 pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#fff1df]/55">
+      <span>www.indicbharat.com</span>
+      <span>Built for every generation of Bharat</span>
+    </footer>
+  </div>
+</body>
+</html>
