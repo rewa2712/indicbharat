@@ -203,35 +203,48 @@
         <button id="closeReaderBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0 cursor-pointer" aria-label="Close reader">✕</button>
       </div>
 
-      <!-- Reader Toolbar: Audio Read-Aloud, Font Size, Bookmark, Share -->
-      <div class="px-5 sm:px-7 py-3 border-b border-white/10 bg-black/25 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-        <div class="flex items-center gap-2">
-          <button id="speakBtn" type="button" class="btn-saffron px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <span id="speakIcon" aria-hidden="true">🔊</span>
-            <span id="speakLabel">Read Aloud</span>
-          </button>
-          <button id="stopSpeakBtn" type="button" class="hidden px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer">
-            Stop
-          </button>
-          <select id="speechRate" aria-label="Narration speed" class="px-2.5 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
-            <option value="0.85">0.85x Calm</option>
-            <option value="1" selected>1.0x Normal</option>
-            <option value="1.15">1.15x Brisk</option>
-          </select>
+      <!-- Reader Toolbar: Indian Female/Male Narration, Font Size, Bookmark, Share -->
+      <div class="px-5 sm:px-7 py-3 border-b border-white/10 bg-black/25 space-y-2.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="speakBtn" type="button" class="btn-saffron px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+              <span id="speakIcon" aria-hidden="true">▶</span>
+              <span id="speakLabel">Listen</span>
+            </button>
+            <button id="stopSpeakBtn" type="button" class="hidden px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer">
+              Stop
+            </button>
+            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Narrator voice">
+              <button id="voiceFemaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="true" title="Indian Female narrator">Female</button>
+              <button id="voiceMaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="false" title="Indian Male narrator">Male</button>
+            </div>
+            <select id="speechRate" aria-label="Narration speed" class="px-2.5 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
+              <option value="0.85">0.85x Calm</option>
+              <option value="1" selected>1.0x Normal</option>
+              <option value="1.15">1.15x Brisk</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Text size">
+              <button id="fontDownBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] cursor-pointer" title="Smaller text">A-</button>
+              <button id="fontResetBtn" type="button" class="px-2 py-1 rounded-full hover:bg-white/15 text-[#fff1df]/75 cursor-pointer" title="Default text">A</button>
+              <button id="fontUpBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] font-semibold cursor-pointer" title="Larger text">A+</button>
+            </div>
+            <button id="bookmarkBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" aria-pressed="false" title="Save story">
+              ♡ Save
+            </button>
+            <button id="shareStoryBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" title="Copy story link">
+              Share
+            </button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Text size">
-            <button id="fontDownBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] cursor-pointer" title="Smaller text">A-</button>
-            <button id="fontResetBtn" type="button" class="px-2 py-1 rounded-full hover:bg-white/15 text-[#fff1df]/75 cursor-pointer" title="Default text">A</button>
-            <button id="fontUpBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] font-semibold cursor-pointer" title="Larger text">A+</button>
-          </div>
-          <button id="bookmarkBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" aria-pressed="false" title="Save story">
-            ♡ Save
-          </button>
-          <button id="shareStoryBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" title="Copy story link">
-            Share
-          </button>
+        <!-- Audio Scrubber Row (shown while playing/paused) -->
+        <div id="audioBar" class="hidden flex items-center gap-2.5 text-[11px] font-mono text-[#fff1df]/75 pt-0.5">
+          <span id="audioCur" class="w-9 shrink-0">0:00</span>
+          <input id="audioSeek" type="range" min="0" max="100" value="0" aria-label="Seek narration position" class="flex-1 accent-[#f5b942] cursor-pointer h-1.5" />
+          <span id="audioDur" class="w-9 shrink-0 text-right">0:00</span>
         </div>
       </div>
 
@@ -716,46 +729,151 @@
         readerBody.style.fontSize = `${fontScale}rem`;
       }
 
-      function stopSpeech() {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
-        isSpeaking = false;
-        speakIcon.textContent = "🔊";
-        speakLabel.textContent = "Read Aloud";
-        stopSpeakBtn.classList.add("hidden");
+      const STORAGE_VOICE = "indicbharat_stories_voice_v1";
+      let narratorVoice = loadJSON(STORAGE_VOICE, "female");
+      if (narratorVoice !== "female" && narratorVoice !== "male") narratorVoice = "female";
+
+      const voiceFemaleBtn = document.getElementById("voiceFemaleBtn");
+      const voiceMaleBtn = document.getElementById("voiceMaleBtn");
+      const audioBar = document.getElementById("audioBar");
+      const audioCur = document.getElementById("audioCur");
+      const audioDur = document.getElementById("audioDur");
+      const audioSeek = document.getElementById("audioSeek");
+
+      const storyAudio = new Audio();
+      storyAudio.preload = "metadata";
+      let audioLoadedKey = "";
+      let audioSeeking = false;
+
+      function fmtSec(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
       }
 
-      function startSpeech(story) {
-        if (!("speechSynthesis" in window)) {
-          showToast("Read-aloud is not supported in this browser");
-          return;
-        }
-        if (isSpeaking) {
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-            speakLabel.textContent = "Pause";
+      function renderVoiceToggle() {
+        const isF = narratorVoice === "female";
+        voiceFemaleBtn.style.backgroundColor = isF ? "#d94e1f" : "transparent";
+        voiceFemaleBtn.style.color = isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceFemaleBtn.setAttribute("aria-pressed", String(isF));
+        voiceMaleBtn.style.backgroundColor = !isF ? "#d94e1f" : "transparent";
+        voiceMaleBtn.style.color = !isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceMaleBtn.setAttribute("aria-pressed", String(!isF));
+      }
+
+      function stopSpeech() {
+        storyAudio.pause();
+        storyAudio.currentTime = 0;
+        audioLoadedKey = "";
+        isSpeaking = false;
+        speakIcon.textContent = "▶";
+        speakLabel.textContent = "Listen";
+        stopSpeakBtn.classList.add("hidden");
+        audioBar.classList.add("hidden");
+        audioCur.textContent = "0:00";
+        audioDur.textContent = "0:00";
+        audioSeek.value = "0";
+      }
+
+      function startSpeech(story, seekRatio) {
+        const key = `${story.id}-${narratorVoice}`;
+        const rate = parseFloat(speechRate.value) || 1;
+
+        if (audioLoadedKey === key && seekRatio === undefined) {
+          if (storyAudio.paused) {
+            storyAudio.playbackRate = rate;
+            storyAudio.play().catch(() => showToast("Tap Listen again to start audio"));
+            isSpeaking = true;
             speakIcon.textContent = "⏸";
+            speakLabel.textContent = "Pause";
           } else {
-            window.speechSynthesis.pause();
-            speakLabel.textContent = "Resume";
+            storyAudio.pause();
+            isSpeaking = false;
             speakIcon.textContent = "▶";
+            speakLabel.textContent = "Resume";
           }
           return;
         }
-        window.speechSynthesis.cancel();
-        const fullText = `${story.title}. ${story.paragraphs.join(" ")} Moral of the story: ${story.moral}`;
-        const utter = new SpeechSynthesisUtterance(fullText);
-        utter.rate = parseFloat(speechRate.value) || 1;
-        utter.lang = "en-IN";
-        utter.onend = () => stopSpeech();
-        utter.onerror = () => stopSpeech();
-        isSpeaking = true;
-        speakIcon.textContent = "⏸";
-        speakLabel.textContent = "Pause";
+
+        audioLoadedKey = key;
+        storyAudio.src = `../assets/audio/stories/${story.id}-${narratorVoice}.mp3`;
+        storyAudio.playbackRate = rate;
+        audioBar.classList.remove("hidden");
         stopSpeakBtn.classList.remove("hidden");
-        window.speechSynthesis.speak(utter);
+        speakIcon.textContent = "⏸";
+        speakLabel.textContent = "Loading...";
+
+        const playNow = () => {
+          if (typeof seekRatio === "number" && storyAudio.duration > 0) {
+            storyAudio.currentTime = Math.min(storyAudio.duration - 0.5, Math.max(0, seekRatio * storyAudio.duration));
+          }
+          storyAudio.playbackRate = parseFloat(speechRate.value) || 1;
+          storyAudio.play().then(() => {
+            isSpeaking = true;
+            speakIcon.textContent = "⏸";
+            speakLabel.textContent = "Pause";
+          }).catch(() => {
+            isSpeaking = false;
+            speakIcon.textContent = "▶";
+            speakLabel.textContent = "Listen";
+            showToast("Tap Listen to play narration");
+          });
+        };
+
+        if (typeof seekRatio === "number") {
+          storyAudio.addEventListener("loadedmetadata", playNow, { once: true });
+          storyAudio.load();
+        } else {
+          playNow();
+        }
       }
+
+      storyAudio.addEventListener("timeupdate", () => {
+        if (!storyAudio.duration || isNaN(storyAudio.duration)) return;
+        audioCur.textContent = fmtSec(storyAudio.currentTime);
+        audioDur.textContent = fmtSec(storyAudio.duration);
+        if (!audioSeeking) {
+          audioSeek.value = String(Math.min(100, Math.round((storyAudio.currentTime / storyAudio.duration) * 100)));
+        }
+      });
+
+      storyAudio.addEventListener("ended", () => {
+        isSpeaking = false;
+        speakIcon.textContent = "▶";
+        speakLabel.textContent = "Listen Again";
+      });
+
+      storyAudio.addEventListener("error", () => {
+        showToast("Audio unavailable right now — please try again");
+        stopSpeech();
+      });
+
+      audioSeek.addEventListener("input", () => { audioSeeking = true; });
+      audioSeek.addEventListener("change", () => {
+        audioSeeking = false;
+        if (storyAudio.duration > 0) {
+          storyAudio.currentTime = (Number(audioSeek.value) / 100) * storyAudio.duration;
+        }
+      });
+
+      function switchNarratorVoice(gender) {
+        if (narratorVoice === gender) return;
+        const wasActive = audioLoadedKey !== "";
+        const wasPlaying = !storyAudio.paused;
+        const ratio = (wasActive && storyAudio.duration > 0) ? (storyAudio.currentTime / storyAudio.duration) : 0;
+        narratorVoice = gender;
+        saveJSON(STORAGE_VOICE, gender);
+        renderVoiceToggle();
+        showToast(gender === "female" ? "Indian Female narrator selected" : "Indian Male narrator selected");
+        if (wasPlaying) {
+          startSpeech(STORIES[currentStoryIndex], ratio);
+        } else if (wasActive) {
+          stopSpeech();
+        }
+      }
+
+      voiceFemaleBtn.addEventListener("click", () => switchNarratorVoice("female"));
+      voiceMaleBtn.addEventListener("click", () => switchNarratorVoice("male"));
+      renderVoiceToggle();
 
       function updateReaderButtons(story) {
         const isSaved = savedIds.includes(story.id);
@@ -857,10 +975,7 @@
       speakBtn.addEventListener("click", () => startSpeech(STORIES[currentStoryIndex]));
       stopSpeakBtn.addEventListener("click", stopSpeech);
       speechRate.addEventListener("change", () => {
-        if (isSpeaking) {
-          stopSpeech();
-          startSpeech(STORIES[currentStoryIndex]);
-        }
+        storyAudio.playbackRate = parseFloat(speechRate.value) || 1;
       });
 
       document.getElementById("fontDownBtn").addEventListener("click", () => {
