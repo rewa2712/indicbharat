@@ -1,15 +1,12 @@
 # Indic Bharat (`www.indicbharat.com`)
 
-A clean, modern Indian culture hub for every generation — organized into simple sections so new pages can be added anytime.
+A clean, modern Indian culture hub for every generation — built for Gen-Z, elders, and kids alike.
 
-## Site Structure
+## Live Sections
 
-- `/` (`index.html`) — **Indic Bharat Home Hub**
-- `/bhajans/` (`bhajans/index.html`) — **संगत · SANGAT Bhajan Club** (Live: 28 curated Bhajans across Remix, Dancing, Elders & Kids with YouTube audio playback and sing-along lyrics)
-- `/stories/` (`stories/index.html`) — **कथा · Indic Stories** (Coming soon)
-- `/games/` (`games/index.html`) — **खेल · Indic Games** (Coming soon)
-- `/assets/` — Shared illustrations (`indic-bharat-hero.jpg`, `hero-baithak.jpg`)
-
-## Custom Domain (`www.indicbharat.com`)
-
-Point `www` (`CNAME`) to `rewa2712.github.io` and `@` (`A` records) to GitHub Pages' IPs (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), then attach `www.indicbharat.com` in GitHub Pages settings.
+- `/` (`index.html`) — **Indic Bharat Home Hub** (Custom artwork cards for all 3 sections, Daily Sanskrit Shloka / सुभाषित, Upcoming Indian Festivals / पंचांग countdown, PWA installable)
+- `/bhajans/` (`bhajans/index.html`) — **संगत · SANGAT Bhajan Club** (28 curated Bhajans across Remix, Dancing, Elders & Kids with YouTube audio playback, sing-along Hinglish/Hindi lyrics, Big Screen Cast mode, Favorites ♥, and Sleep Timer 🌙)
+- `/stories/` (`stories/index.html`) — **कथा · Indic Stories** (12 timeless tales across Panchatantra, interactive Vikram & Betaal riddles, Birbal/Tenali Rama Folk Tales & Indian Epics with Web Speech read-aloud audio, adjustable elder-friendly text size, bookmarks, and Sanskrit morals)
+- `/games/` (`games/index.html`) — **खेल · Indic Games** (4 playable games: Bharat Trivia, Mythology & Epics Quiz, live Family Antakshari Host with letter spinner/timer/scoreboard, and शब्द · Shabd 5-letter Indic Wordle)
+- `/assets/` — Matching hand-painted twilight illustrations (`indic-bharat-hero.jpg`, `hero-baithak.jpg`, `stories-katha.jpg`, `games-khel.jpg`)
+- `/manifest.json` & `/sw.js` — Progressive Web App (PWA) installability & offline caching

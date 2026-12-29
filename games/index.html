@@ -3,81 +3,928 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Games · खेल — Indic Bharat</title>
-  <meta name="description" content="Desi trivia, mythology quizzes, and family Antakshari games — coming soon to Indic Bharat." />
+  <title>खेल · Indic Games — Bharat Trivia, Mythology Quiz, Antakshari &amp; Shabd | Indic Bharat</title>
+  <meta name="description" content="Play 4 joyful Indian games — Bharat Trivia, Mythology & Epics Quiz, Family Antakshari Host, and Shabd (5-letter Desi Word Puzzle) — built for every generation." />
   <link rel="canonical" href="https://www.indicbharat.com/games/" />
+  <meta property="og:title" content="खेल · Indic Games — Indic Bharat" />
+  <meta property="og:description" content="Bharat Trivia, Mythology Quiz, live Family Antakshari Host with letter spinner & scoreboard, and Shabd 5-letter Indic Wordle." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.indicbharat.com/games/" />
+  <meta name="theme-color" content="#120b08" />
+  <link rel="manifest" href="../manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23c84218'/%3E%3Cpath d='M18 8c-2.4 3.6-3.5 6.8-3.5 9.8 0 3 1.5 5.2 3.5 6.4 2-1.2 3.5-3.4 3.5-6.4 0-3-1.1-6.2-3.5-9.8z' fill='%23fffbf7'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})();"></script>
   <style>
+    :root {
+      --saffron: #d94e1f;
+      --saffron-hover: #be4117;
+      --marigold: #f5b942;
+      --ink: #fffaf2;
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", Roboto, sans-serif;
-      color: #fffaf2;
+      font-family: var(--font-sans);
+      color: var(--ink);
       background-color: #120b08;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    .font-display { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
-    .stage-scrim {
-      background: radial-gradient(circle at 50% 40%, rgba(20, 12, 8, 0.45) 0%, rgba(14, 8, 5, 0.9) 100%);
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.015em;
     }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-scrim {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(20, 12, 8, 0.38) 0%, rgba(15, 9, 6, 0.8) 60%, rgba(12, 7, 5, 0.95) 100%),
+        linear-gradient(180deg, rgba(16, 10, 7, 0.65) 0%, rgba(16, 10, 7, 0.45) 35%, rgba(12, 7, 5, 0.95) 100%);
+    }
+
     .glass-card {
-      background: rgba(22, 14, 10, 0.72);
+      background: rgba(22, 14, 10, 0.74);
       border: 1px solid rgba(255, 236, 210, 0.16);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.65);
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
     }
+
     .glass-chip {
-      background: rgba(22, 14, 10, 0.56);
+      background: rgba(22, 14, 10, 0.58);
       border: 1px solid rgba(255, 236, 210, 0.18);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
+    .glass-chip:hover {
+      background: rgba(38, 24, 17, 0.78);
+      border-color: rgba(245, 185, 66, 0.55);
+    }
+    .glass-chip-active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #fffaf2;
+    }
+    .glass-chip-active:hover {
+      background: var(--saffron-hover);
+      border-color: var(--saffron-hover);
+    }
+
+    .btn-saffron {
+      background-color: var(--saffron);
+      color: #fffaf2;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .btn-saffron:hover { background-color: var(--saffron-hover); }
+    .btn-saffron:active { transform: scale(0.97); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Shabd Wordle Tiles */
+    .shabd-tile {
+      width: 3.1rem;
+      height: 3.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      border: 1.5px solid rgba(255, 236, 210, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      transition: transform 150ms ease, background-color 220ms ease, border-color 220ms ease;
+    }
+    @media (min-width: 640px) {
+      .shabd-tile { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; }
+    }
+    .tile-filled { border-color: rgba(245, 185, 66, 0.6); transform: scale(1.03); }
+    .tile-correct { background: #15803d; border-color: #22c55e; color: #fff; }
+    .tile-present { background: #b45309; border-color: #f5b942; color: #fff; }
+    .tile-absent { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.14); color: rgba(255, 250, 242, 0.55); }
+
+    .kb-key {
+      min-width: 1.85rem;
+      height: 2.75rem;
+      padding: 0 0.45rem;
+      border-radius: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 236, 210, 0.14);
+      color: #fffaf2;
+      cursor: pointer;
+      transition: background-color 120ms ease, transform 100ms ease;
+    }
+    .kb-key:hover { background: rgba(255, 255, 255, 0.22); }
+    .kb-key:active { transform: scale(0.95); }
+    .kb-correct { background: #15803d !important; border-color: #22c55e !important; }
+    .kb-present { background: #b45309 !important; border-color: #f5b942 !important; }
+    .kb-absent { background: rgba(255, 255, 255, 0.05) !important; color: rgba(255, 250, 242, 0.35) !important; }
+
+    @keyframes pulsePop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: pulsePop 260ms ease-out; }
   </style>
 </head>
 <body>
-  <img src="../assets/indic-bharat-hero.jpg" alt="Twilight Indian courtyard backdrop" class="fixed inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" />
+  <!-- Full-Bleed Baithak Game Night Artwork -->
+  <img src="../assets/games-khel.jpg" alt="Hand-painted twilight Indian rooftop baithak with Pachisi board, wooden chess pieces, kulhad chai, and glowing earthen diyas" class="fixed inset-0 w-full h-full object-cover object-center z-0 pointer-events-none" />
   <div class="stage-scrim fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
 
-  <div class="relative z-10 min-h-[100dvh] flex flex-col justify-between">
-    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between gap-3">
-      <a href="../" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2] no-underline hover:border-[#f5b942]/50">
-        ← Indic Bharat
+  <div class="relative z-10 min-h-[100dvh] flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex items-center justify-between gap-3">
+      <a href="../" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-[#fffaf2] no-underline">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#d94e1f] ring-4 ring-[#d94e1f]/25 shrink-0" aria-hidden="true"></span>
+        <span>Indic Bharat</span>
       </a>
-      <a href="../bhajans/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#ffd9a0] no-underline hover:border-[#f5b942]/50">
-        Open Bhajans →
-      </a>
+
+      <nav class="flex items-center gap-2 shrink-0" aria-label="Primary sections">
+        <a href="../bhajans/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]/85 no-underline">Bhajans</a>
+        <a href="../stories/" class="glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium text-[#fffaf2]/85 no-underline">Stories</a>
+        <a href="./" aria-current="page" class="glass-chip glass-chip-active px-3.5 py-1.5 rounded-full text-xs font-semibold no-underline">Games</a>
+      </nav>
     </header>
 
-    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
-      <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center space-y-5">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/35">
-          Coming Soon
-        </span>
-        <div class="space-y-2">
-          <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#fffaf2]">खेल · Indic Games</h1>
-          <p class="text-sm sm:text-base text-[#fff1df]/80 leading-relaxed">
-            Playful India trivia, mythology &amp; festival quizzes, Hindi/Sanskrit word games, and family Antakshari for your next gathering.
-          </p>
+    <!-- Main Arcade Stage -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-6">
+      <!-- Intro -->
+      <section class="text-center max-w-2xl mx-auto space-y-2.5">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#f5b942]">
+          खेल · Play Together
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+          Indic Games
+        </h1>
+        <p class="text-sm sm:text-base text-[#fff1df]/82">
+          Four playable family &amp; solo games — test your India knowledge, spin letters for Antakshari, or crack today's 5-letter Indic word.
+        </p>
+      </section>
+
+      <!-- Game Selector Tabs -->
+      <nav id="gameTabs" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Choose a game">
+        <button id="tabTrivia" type="button" role="tab" data-game="trivia" class="glass-chip glass-chip-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer">
+          Bharat Trivia
+        </button>
+        <button id="tabMythology" type="button" role="tab" data-game="mythology" class="glass-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#fffaf2]/85 whitespace-nowrap cursor-pointer">
+          Mythology Quiz
+        </button>
+        <button id="tabAntakshari" type="button" role="tab" data-game="antakshari" class="glass-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#fffaf2]/85 whitespace-nowrap cursor-pointer">
+          Family Antakshari
+        </button>
+        <button id="tabShabd" type="button" role="tab" data-game="shabd" class="glass-chip px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#fffaf2]/85 whitespace-nowrap cursor-pointer">
+          शब्द · Shabd Wordle
+        </button>
+      </nav>
+
+      <!-- PANEL 1 & 2: QUIZ ENGINE (Bharat Trivia & Mythology Quiz) -->
+      <section id="panelQuiz" class="glass-card rounded-3xl p-5 sm:p-8 max-w-2xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <h2 id="quizHeading" class="font-display text-2xl font-bold text-[#fffaf2]">Bharat Trivia</h2>
+            <p id="quizSubhead" class="text-xs text-[#fff1df]/65 mt-0.5">10 shuffled questions · States, heritage, food &amp; festivals</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-mono-num">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[#ffd9a0]">Score: <strong id="quizScore">0</strong></span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[#fff1df]/80">Best: <strong id="quizBest">0</strong></span>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-[#fff1df]/75">
-          <span class="px-3 py-1 rounded-full bg-white/10">India Trivia</span>
-          <span class="px-3 py-1 rounded-full bg-white/10">Mythology Quiz</span>
-          <span class="px-3 py-1 rounded-full bg-white/10">Antakshari</span>
-          <span class="px-3 py-1 rounded-full bg-white/10">Word Puzzles</span>
+
+        <!-- Question Progress -->
+        <div id="quizActiveView" class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-[#fff1df]/65">
+            <span id="quizCounter" class="font-mono-num">Question 1 / 10</span>
+            <span id="quizStreak" class="text-[#f5b942] font-semibold"></span>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div id="quizBar" class="h-full bg-[#f5b942] transition-all duration-300" style="width: 10%"></div>
+          </div>
+
+          <p id="quizQuestion" class="font-display text-xl sm:text-2xl font-bold text-[#fffaf2] leading-snug"></p>
+
+          <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
+
+          <div id="quizFeedback" class="hidden rounded-2xl p-4 bg-black/35 border border-[#f5b942]/30 space-y-2">
+            <p id="quizFeedbackTitle" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]"></p>
+            <p id="quizFact" class="text-sm text-[#fff1df]/88 leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button id="quizRestartBtn" type="button" class="px-3.5 py-2 rounded-full text-xs bg-white/10 hover:bg-white/20 text-[#fff1df]/85 cursor-pointer">
+              New Round
+            </button>
+            <button id="quizNextBtn" type="button" class="hidden btn-saffron px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+              Next Question →
+            </button>
+          </div>
         </div>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <a href="../bhajans/" class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-[#d94e1f] hover:bg-[#be4117] text-sm font-semibold text-[#fffaf2] no-underline">
-            Listen to Bhajans Now
-          </a>
-          <a href="../" class="w-full sm:w-auto glass-chip px-5 py-2.5 rounded-2xl text-sm font-medium text-[#fffaf2] no-underline">
-            Back to Home
-          </a>
+
+        <!-- Quiz Complete Summary -->
+        <div id="quizEndView" class="hidden text-center py-6 space-y-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-[#f5b942] font-semibold">Round Complete</p>
+          <p id="quizFinalScore" class="font-display text-4xl sm:text-5xl font-bold text-[#fffaf2]"></p>
+          <p id="quizFinalMessage" class="text-sm text-[#fff1df]/82 max-w-md mx-auto"></p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="quizPlayAgainBtn" type="button" class="btn-saffron px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+              Play Another Round
+            </button>
+            <button id="quizSwitchBtn" type="button" class="glass-chip px-5 py-2.5 rounded-full text-sm font-medium text-[#fffaf2] cursor-pointer">
+              Try Mythology Quiz →
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- PANEL 3: FAMILY ANTAKSHARI HOST -->
+      <section id="panelAntakshari" class="hidden glass-card rounded-3xl p-5 sm:p-8 max-w-3xl mx-auto space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#fffaf2]">Family Antakshari Host</h2>
+            <p class="text-xs text-[#fff1df]/65 mt-0.5">Spin a starting letter, start the countdown, and track team scores for your baithak.</p>
+          </div>
+          <select id="antakshariDuration" aria-label="Round timer seconds" class="px-3 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
+            <option value="30">30s Rapid</option>
+            <option value="45" selected>45s Classic</option>
+            <option value="60">60s Relaxed</option>
+          </select>
+        </div>
+
+        <!-- Letter Spinner + Countdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div class="rounded-3xl p-6 bg-black/35 border border-[#f5b942]/30 text-center space-y-3">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5b942]">Sing from Letter · अक्षर</p>
+            <div id="antakshariLetter" class="font-display text-6xl sm:text-7xl font-bold text-[#fffaf2] leading-none py-2">
+              स · S
+            </div>
+            <p id="antakshariHint" class="text-xs text-[#ffd9a0]/85 min-h-[2.2rem] leading-relaxed">
+              Tap Spin Letter to pick a fresh Akshar for the next round!
+            </p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button id="spinLetterBtn" type="button" class="btn-saffron px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+                Spin Letter
+              </button>
+              <button id="showHintBtn" type="button" class="glass-chip px-4 py-2.5 rounded-full text-xs font-medium text-[#fffaf2] cursor-pointer">
+                Song Hint
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl p-6 bg-black/35 border border-white/15 text-center space-y-4">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#fff1df]/65">Round Timer</p>
+            <div id="antakshariTimer" class="font-mono-num text-5xl sm:text-6xl font-bold text-[#f5b942]">00:45</div>
+            <div class="flex items-center justify-center gap-2">
+              <button id="timerToggleBtn" type="button" class="btn-saffron px-5 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+                Start Timer
+              </button>
+              <button id="timerResetBtn" type="button" class="glass-chip px-4 py-2 rounded-full text-xs font-medium text-[#fffaf2] cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Scoreboard -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 bg-white/[0.06] border border-white/12 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <input id="teamAName" type="text" value="Team Diya" aria-label="Team 1 name" class="bg-transparent font-display text-lg font-bold text-[#fffaf2] focus:outline-none focus:border-b focus:border-[#f5b942] w-36" />
+              <div id="teamAScore" class="font-mono-num text-3xl font-bold text-[#f5b942] mt-1">0</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-team="A" data-delta="-5" class="score-btn w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">-5</button>
+              <button type="button" data-team="A" data-delta="10" class="score-btn btn-saffron px-3.5 h-9 rounded-full text-xs font-bold cursor-pointer">+10</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-white/[0.06] border border-white/12 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <input id="teamBName" type="text" value="Team Marigold" aria-label="Team 2 name" class="bg-transparent font-display text-lg font-bold text-[#fffaf2] focus:outline-none focus:border-b focus:border-[#f5b942] w-36" />
+              <div id="teamBScore" class="font-mono-num text-3xl font-bold text-[#f5b942] mt-1">0</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-team="B" data-delta="-5" class="score-btn w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">-5</button>
+              <button type="button" data-team="B" data-delta="10" class="score-btn btn-saffron px-3.5 h-9 rounded-full text-xs font-bold cursor-pointer">+10</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: SHABD (5-LETTER DESI WORDLE) -->
+      <section id="panelShabd" class="hidden glass-card rounded-3xl p-5 sm:p-8 max-w-xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#fffaf2]">शब्द · Shabd</h2>
+            <p id="shabdModeLabel" class="text-xs text-[#fff1df]/65 mt-0.5">Guess the 5-letter Indian culture word in 6 tries</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[#ffd9a0] font-mono-num">Streak: <strong id="shabdStreak">0</strong></span>
+            <button id="shabdHintBtn" type="button" class="glass-chip px-3 py-1 rounded-full text-xs font-medium text-[#fffaf2] cursor-pointer">Clue</button>
+          </div>
+        </div>
+
+        <p id="shabdClue" class="hidden text-center text-xs text-[#ffd9a0] bg-[#d94e1f]/20 border border-[#f5b942]/30 rounded-xl px-3.5 py-2"></p>
+
+        <!-- 6x5 Grid -->
+        <div id="shabdBoard" class="flex flex-col items-center gap-2 select-none" aria-label="Word puzzle grid"></div>
+
+        <!-- Status / End Actions -->
+        <div id="shabdEndBar" class="hidden text-center space-y-3 pt-1">
+          <p id="shabdResultMsg" class="text-sm font-semibold text-[#ffd9a0]"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="shabdShareBtn" type="button" class="btn-saffron px-5 py-2 rounded-full text-xs font-semibold cursor-pointer">Share Grid</button>
+            <button id="shabdNewWordBtn" type="button" class="glass-chip px-5 py-2 rounded-full text-xs font-medium text-[#fffaf2] cursor-pointer">Play Random Word</button>
+          </div>
+        </div>
+
+        <!-- On-Screen Keyboard -->
+        <div id="shabdKeyboard" class="flex flex-col items-center gap-1.5 pt-2 select-none" aria-label="On-screen keyboard"></div>
+      </section>
     </main>
 
-    <footer class="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-5 text-center text-xs text-[#fff1df]/50">
-      www.indicbharat.com/games
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#fff1df]/50">
+      <span>www.indicbharat.com/games</span>
+      <span>Built for family nights, elders, kids &amp; friends</span>
     </footer>
   </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-xs font-semibold glass-card text-[#fffaf2]" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2300);
+      }
+      function loadJSON(key, fallback) {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+      }
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      /* ===================== TAB SWITCHING ===================== */
+      let activeGame = "trivia";
+      const panelQuiz = document.getElementById("panelQuiz");
+      const panelAntakshari = document.getElementById("panelAntakshari");
+      const panelShabd = document.getElementById("panelShabd");
+
+      function switchGame(game) {
+        activeGame = game;
+        document.querySelectorAll("#gameTabs button").forEach(btn => {
+          const isMatch = btn.dataset.game === game;
+          btn.classList.toggle("glass-chip-active", isMatch);
+          btn.classList.toggle("font-semibold", isMatch);
+          btn.classList.toggle("text-[#fffaf2]/85", !isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+        panelQuiz.classList.toggle("hidden", !(game === "trivia" || game === "mythology"));
+        panelAntakshari.classList.toggle("hidden", game !== "antakshari");
+        panelShabd.classList.toggle("hidden", game !== "shabd");
+
+        if (game === "trivia" || game === "mythology") {
+          startQuiz(game);
+        }
+      }
+
+      document.querySelectorAll("#gameTabs button").forEach(btn => {
+        btn.addEventListener("click", () => switchGame(btn.dataset.game));
+      });
+
+      /* ===================== QUIZ DATA & ENGINE ===================== */
+      const TRIVIA_BANK = [
+        { q: "Which Indian city is famous as the 'Pink City'?", opts: ["Udaipur", "Jaipur", "Jodhpur", "Bikaner"], a: 1, fact: "Jaipur was painted terracotta pink in 1876 as a symbol of warmth and hospitality." },
+        { q: "Which classical dance form originated in Kerala and is known for vivid facial makeup?", opts: ["Bharatanatyam", "Kathak", "Kathakali", "Odissi"], a: 2, fact: "Kathakali combines intricate mudras, vibrant painted masks, and epic storytelling." },
+        { q: "Where is the world's highest post office located in India?", opts: ["Hikkim, Himachal Pradesh", "Leh, Ladakh", "Tawang, Arunachal Pradesh", "Gangtok, Sikkim"], a: 0, fact: "Hikkim Post Office in Spiti Valley sits at an elevation of 14,567 feet (4,440 m)." },
+        { q: "Which Indian mathematician gave the world formal rules for zero and negative numbers?", opts: ["Bhaskara II", "Brahmagupta", "Ramanujan", "Madhava"], a: 1, fact: "Brahmagupta's 628 CE treatise 'Brahmasphutasiddhanta' defined arithmetic operations with zero." },
+        { q: "Which harvest festival is celebrated in Tamil Nadu by boiling freshly harvested rice in clay pots?", opts: ["Baisakhi", "Bihu", "Pongal", "Onam"], a: 2, fact: "Pongal literally means 'to boil over', symbolizing abundance and gratitude to the Sun." },
+        { q: "Which river is known as the 'Dakshina Ganga' (Ganga of the South)?", opts: ["Kaveri", "Krishna", "Godavari", "Narmada"], a: 2, fact: "The Godavari is India's second-longest river after the Ganga, flowing 1,465 km." },
+        { q: "Which iconic Indian instrument did Pandit Ravi Shankar popularize worldwide?", opts: ["Sarod", "Tabla", "Sitar", "Santoor"], a: 2, fact: "Pandit Ravi Shankar brought Hindustani classical music and the sitar to global stages." },
+        { q: "In which state is the ancient Sun Temple of Konark located?", opts: ["Odisha", "Gujarat", "Rajasthan", "Madhya Pradesh"], a: 0, fact: "Built in the 13th century, the Konark Sun Temple is sculpted as a colossal stone chariot with 24 wheels." },
+        { q: "Which Indian sweet is made by soaking deep-fried khoya dumplings in rose-cardamom syrup?", opts: ["Rasgulla", "Gulab Jamun", "Jalebi", "Sandesh"], a: 1, fact: "'Gulab' comes from rose water, and 'Jamun' refers to the Indian berry its shape resembles." },
+        { q: "What is the name of India's lunar mission that made a historic south-pole landing in 2023?", opts: ["Mangalyaan", "Chandrayaan-3", "Aditya-L1", "Gaganyaan"], a: 1, fact: "Chandrayaan-3's Vikram lander and Pragyan rover touched down near the Moon's south pole in August 2023." },
+        { q: "Which spice, native to Kerala's Malabar coast, was once called 'Black Gold'?", opts: ["Cardamom", "Clove", "Black Pepper", "Turmeric"], a: 2, fact: "Malabar black pepper shaped centuries of ancient maritime trade across the Indian Ocean." },
+        { q: "Which ancient university in Bihar attracted scholars from across Asia?", opts: ["Takshashila", "Nalanda", "Vikramashila", "Vallabhi"], a: 1, fact: "Founded in the 5th century CE, Nalanda Mahavihara housed thousands of manuscripts and students." },
+        { q: "Which Indian state is home to the living root bridges of Cherrapunji and Nongriat?", opts: ["Assam", "Nagaland", "Meghalaya", "Mizoram"], a: 2, fact: "Khasi and Jaintia communities weave rubber fig roots over decades into sturdy living bridges." },
+        { q: "Which traditional Indian board game is the ancestor of modern Ludo?", opts: ["Shatranj", "Pachisi", "Pallanguzhi", "Moksha Patam"], a: 1, fact: "Pachisi—played with cowrie shells on a cross-shaped cloth—was beloved even at Mughal courts." },
+        { q: "Which city on the banks of the Ganga is considered one of the oldest continuously inhabited cities on Earth?", opts: ["Haridwar", "Prayagraj", "Varanasi", "Patna"], a: 2, fact: "Kashi (Varanasi) has been a vibrant center of music, philosophy, and devotion for millennia." }
+      ];
+
+      const MYTHOLOGY_BANK = [
+        { q: "Who composed the Sanskrit epic Ramayana?", opts: ["Sage Vyasa", "Sage Valmiki", "Tulsidas", "Kalidasa"], a: 1, fact: "Maharishi Valmiki is revered as the 'Adi Kavi' (First Poet) for composing the 24,000-verse Ramayana." },
+        { q: "What was the name of Arjuna's celestial bow in the Mahabharata?", opts: ["Pinaka", "Sharanga", "Gandiva", "Vijaya"], a: 2, fact: "Agni gifted the mighty Gandiva bow to Arjuna before the Khandava forest episode." },
+        { q: "Which mountain did Hanuman lift and carry to Lanka to bring the Sanjeevani herb?", opts: ["Meru", "Dronagiri", "Mandara", "Kailash"], a: 1, fact: "Unable to single out one herb in the dark, Hanuman carried the entire Dronagiri peak to save Lakshmana." },
+        { q: "Who served as the divine scribe who wrote down the Mahabharata as Sage Vyasa dictated?", opts: ["Lord Ganesha", "Narada Muni", "Lord Brahma", "Brihaspati"], a: 0, fact: "Ganesha even broke one of his own tusks to use as a pen so the dictation would never pause." },
+        { q: "Which avatar of Lord Vishnu appeared as a dwarf sage to humble King Mahabali?", opts: ["Matsya", "Kurma", "Vamana", "Narasimha"], a: 2, fact: "Vamana asked for just three paces of land, spanning earth and sky—celebrated every year during Onam." },
+        { q: "Who was the devoted king of eagles who tried to rescue Mata Sita from Ravana?", opts: ["Garuda", "Jatayu", "Sampati", "Kakabhushundi"], a: 1, fact: "Jatayu fought bravely to protect Sita and lived just long enough to tell Shri Ram which direction Ravana flew." },
+        { q: "What is the name of Lord Krishna's iconic conch shell blown at Kurukshetra?", opts: ["Devadatta", "Panchajanya", "Paundra", "Anantavijaya"], a: 1, fact: "Krishna's conch is Panchajanya, while Arjuna blew Devadatta at the opening of the Bhagavad Gita." },
+        { q: "How many chapters (Adhyayas) are in the Bhagavad Gita?", opts: ["12", "18", "24", "108"], a: 1, fact: "The Bhagavad Gita has 18 chapters and 700 verses, appearing within the Bhishma Parva of the Mahabharata." },
+        { q: "Which sage's hermitage did Rama and Lakshmana protect before visiting Janaka's court?", opts: ["Vashishta", "Vishwamitra", "Agastya", "Bharadwaja"], a: 1, fact: "Sage Vishwamitra taught Rama and Lakshmana celestial astras and guided them to Mithila." },
+        { q: "Who churned the Cosmic Ocean (Samudra Manthan) using Mount Mandara and the serpent Vasuki?", opts: ["Devas and Asuras together", "Only the Devas", "The Pandavas", "The Saptarishis"], a: 0, fact: "Devas and Asuras cooperated to churn the ocean, producing Amrita, Dhanvantari, Airavata, and Goddess Lakshmi." },
+        { q: "Which child devotee's unwavering faith led to the appearance of Lord Narasimha?", opts: ["Dhruva", "Prahlada", "Nachiketa", "Markandeya"], a: 1, fact: "Prahlada's devotion remained unshaken despite every trial, celebrated in the story of Holika Dahan." },
+        { q: "Who was the wise charioteer and royal advisor who narrated the Kurukshetra war to Dhritarashtra?", opts: ["Vidura", "Sanjaya", "Kripacharya", "Yuyutsu"], a: 1, fact: "Sage Vyasa granted Sanjaya divine sight (Divya Drishti) to witness and narrate the entire war." },
+        { q: "Which goddess is revered as the embodiment of wisdom, music, and the veena?", opts: ["Lakshmi", "Saraswati", "Parvati", "Gayatri"], a: 1, fact: "Mata Saraswati holds the Kacchapi veena and palm-leaf scriptures, honored especially on Vasant Panchami." },
+        { q: "What was the name of the golden deer sent to lure Shri Ram away from Panchavati?", opts: ["Subahu", "Maricha", "Khara", "Kumbhakarna"], a: 1, fact: "Maricha reluctantly took the form of a radiant golden deer at Ravana's command." },
+        { q: "Which star in the night sky is named after the steadfast young prince who meditated for Lord Vishnu?", opts: ["Agastya", "Dhruva (Pole Star)", "Rohini", "Arundhati"], a: 1, fact: "Dhruva Tara remains constant in the northern sky, symbolizing unwavering focus and devotion." }
+      ];
+
+      let quizType = "trivia";
+      let quizQuestions = [];
+      let quizIdx = 0;
+      let quizScoreVal = 0;
+      let quizStreakVal = 0;
+      let quizAnswered = false;
+
+      const quizHeading = document.getElementById("quizHeading");
+      const quizSubhead = document.getElementById("quizSubhead");
+      const quizScoreEl = document.getElementById("quizScore");
+      const quizBestEl = document.getElementById("quizBest");
+      const quizActiveView = document.getElementById("quizActiveView");
+      const quizEndView = document.getElementById("quizEndView");
+      const quizCounter = document.getElementById("quizCounter");
+      const quizStreakEl = document.getElementById("quizStreak");
+      const quizBar = document.getElementById("quizBar");
+      const quizQuestionEl = document.getElementById("quizQuestion");
+      const quizOptionsEl = document.getElementById("quizOptions");
+      const quizFeedback = document.getElementById("quizFeedback");
+      const quizFeedbackTitle = document.getElementById("quizFeedbackTitle");
+      const quizFact = document.getElementById("quizFact");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function bestKey(type) { return `indicbharat_quiz_best_${type}_v1`; }
+
+      function startQuiz(type) {
+        quizType = type;
+        const bank = type === "trivia" ? TRIVIA_BANK : MYTHOLOGY_BANK;
+        quizQuestions = shuffle(bank).slice(0, 10);
+        quizIdx = 0;
+        quizScoreVal = 0;
+        quizStreakVal = 0;
+        quizHeading.textContent = type === "trivia" ? "Bharat Trivia" : "Mythology & Epics Quiz";
+        quizSubhead.textContent = type === "trivia"
+          ? "10 shuffled questions · States, heritage, food & festivals"
+          : "10 shuffled questions · Ramayana, Mahabharata & Puranas";
+        quizBestEl.textContent = loadJSON(bestKey(type), 0);
+        quizScoreEl.textContent = "0";
+        quizActiveView.classList.remove("hidden");
+        quizEndView.classList.add("hidden");
+        document.getElementById("quizSwitchBtn").textContent = type === "trivia" ? "Try Mythology Quiz →" : "Try Bharat Trivia →";
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const item = quizQuestions[quizIdx];
+        quizAnswered = false;
+        quizCounter.textContent = `Question ${quizIdx + 1} / ${quizQuestions.length}`;
+        quizStreakEl.textContent = quizStreakVal >= 2 ? `🔥 ${quizStreakVal} streak` : "";
+        quizBar.style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+        quizQuestionEl.textContent = item.q;
+        quizFeedback.classList.add("hidden");
+        quizNextBtn.classList.add("hidden");
+        quizOptionsEl.innerHTML = "";
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left px-4 py-3 rounded-2xl text-sm sm:text-base bg-white/[0.07] hover:bg-white/15 border border-white/15 text-[#fffaf2] transition-colors cursor-pointer flex items-center gap-3";
+          btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-white/10 text-xs font-mono-num inline-flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span>${optText}</span>`;
+          btn.addEventListener("click", () => handleQuizAnswer(i, btn));
+          quizOptionsEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(choiceIdx, clickedBtn) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const item = quizQuestions[quizIdx];
+        const isCorrect = choiceIdx === item.a;
+
+        Array.from(quizOptionsEl.children).forEach((el, i) => {
+          el.disabled = true;
+          el.classList.remove("hover:bg-white/15");
+          if (i === item.a) {
+            el.classList.add("bg-emerald-700/45", "border-emerald-400/70");
+          } else if (el === clickedBtn && !isCorrect) {
+            el.classList.add("bg-red-800/45", "border-red-400/70");
+          }
+        });
+
+        if (isCorrect) {
+          quizStreakVal++;
+          const bonus = quizStreakVal >= 3 ? 5 : 0;
+          quizScoreVal += 10 + bonus;
+          quizScoreEl.textContent = quizScoreVal;
+          quizFeedbackTitle.textContent = bonus ? `Correct! +10 (+5 streak bonus)` : "Correct! +10";
+          quizStreakEl.textContent = quizStreakVal >= 2 ? `🔥 ${quizStreakVal} streak` : "";
+        } else {
+          quizStreakVal = 0;
+          quizStreakEl.textContent = "";
+          quizFeedbackTitle.textContent = `Answer: ${item.opts[item.a]}`;
+        }
+
+        quizFact.textContent = item.fact;
+        quizFeedback.classList.remove("hidden");
+        quizNextBtn.textContent = quizIdx === quizQuestions.length - 1 ? "See Final Score →" : "Next Question →";
+        quizNextBtn.classList.remove("hidden");
+      }
+
+      quizNextBtn.addEventListener("click", () => {
+        if (quizIdx < quizQuestions.length - 1) {
+          quizIdx++;
+          renderQuizQuestion();
+        } else {
+          const prevBest = loadJSON(bestKey(quizType), 0);
+          if (quizScoreVal > prevBest) {
+            saveJSON(bestKey(quizType), quizScoreVal);
+            quizBestEl.textContent = quizScoreVal;
+          }
+          quizActiveView.classList.add("hidden");
+          quizEndView.classList.remove("hidden");
+          document.getElementById("quizFinalScore").textContent = `${quizScoreVal} pts`;
+          document.getElementById("quizFinalMessage").textContent =
+            quizScoreVal >= 90 ? "Shabash! True Bharat scholar — you crushed this round!" :
+            quizScoreVal >= 60 ? "Bahut badhiya! Great score across the board." :
+            "Nice warm-up! Play another shuffled round to beat your best.";
+        }
+      });
+
+      document.getElementById("quizRestartBtn").addEventListener("click", () => startQuiz(quizType));
+      document.getElementById("quizPlayAgainBtn").addEventListener("click", () => startQuiz(quizType));
+      document.getElementById("quizSwitchBtn").addEventListener("click", () => switchGame(quizType === "trivia" ? "mythology" : "trivia"));
+
+      /* ===================== FAMILY ANTAKSHARI HOST ===================== */
+      const ANTAKSHARI_LETTERS = [
+        { display: "अ · A", hint: "Achyutam Keshavam / Aye Mere Watan Ke Logon / Ajeeb Dastaan Hai Yeh" },
+        { display: "क · K", hint: "Kabhi Ram Banke Kabhi Shyam Banke / Kal Ho Naa Ho / Kishori Kuch Aisa" },
+        { display: "ग · G", hint: "Gayatri Mantra / Gajanana Shri Ganaraya / Gulabi Aankhen" },
+        { display: "च · Ch", hint: "Chura Liya Hai Tumne / Chanda Hai Tu / Chalo Bulawa Aaya Hai" },
+        { display: "ज · J", hint: "Jai Ganesh Deva / Jai Jagdish Hare / Jeena Yahan Marna Yahan" },
+        { display: "त · T", hint: "Tumhi Ho Mata Pita Tumhi Ho / Tere Jaisa Yaar Kahan / Tujh Mein Rab Dikhta Hai" },
+        { display: "द · D", hint: "Dil Hai Chhota Sa / Dum Maro Dum / Deva Shree Ganesha" },
+        { display: "न · N", hint: "Namo Namo Ji Shankara / Neele Neele Ambar Par / Naina" },
+        { display: "प · P", hint: "Payoji Maine Ram Ratan / Pehla Nasha / Pal Pal Dil Ke Paas" },
+        { display: "ब · B", hint: "Bada Natkhat Hai Re Krishna Kanhaiya / Baharon Phool Barsao / Bolo Har Har" },
+        { display: "म · M", hint: "Mere Ghar Ram Aaye Hain / Mera Aapki Kripa Se / Mere Sapno Ki Rani" },
+        { display: "र · R", hint: "Raghupati Raghav Raja Ram / Ram Siya Ram / Roop Tera Mastana" },
+        { display: "ल · L", hint: "Lag Ja Gale / Likhe Jo Khat Tujhe / Leke Pehla Pehla Pyaar" },
+        { display: "व · V", hint: "Vaishnava Jan To / Vande Mataram / Woh Shaam Kuch Ajeeb Thi" },
+        { display: "श · Sh", hint: "Shri Ram Chandra Kripalu / Shiv Tandav Stotram / Shaam Mastani" },
+        { display: "स · S", hint: "Satyam Shivam Sundaram / Shri Krishna Govind Hare Murari / Suhana Safar" },
+        { display: "ह · H", hint: "Hanuman Chalisa / Hey Ram Hey Ram / Hum Honge Kaamyaab" }
+      ];
+
+      let currentAkshar = ANTAKSHARI_LETTERS[15];
+      let timerSeconds = 45;
+      let timerInterval = null;
+      let teamScores = { A: 0, B: 0 };
+
+      const antLetterEl = document.getElementById("antakshariLetter");
+      const antHintEl = document.getElementById("antakshariHint");
+      const antTimerEl = document.getElementById("antakshariTimer");
+      const antDurationEl = document.getElementById("antakshariDuration");
+      const timerToggleBtn = document.getElementById("timerToggleBtn");
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.14);
+            osc.stop(ctx.currentTime + idx * 0.14 + 0.5);
+          });
+        } catch (e) {}
+      }
+
+      function renderTimer() {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        antTimerEl.textContent = `${m}:${s}`;
+        antTimerEl.classList.toggle("text-red-400", timerSeconds <= 5);
+        antTimerEl.classList.toggle("text-[#f5b942]", timerSeconds > 5);
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggleBtn.textContent = "Start Timer";
+      }
+
+      function resetTimer() {
+        stopTimer();
+        timerSeconds = parseInt(antDurationEl.value, 10) || 45;
+        renderTimer();
+      }
+
+      timerToggleBtn.addEventListener("click", () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerSeconds <= 0) resetTimer();
+        timerToggleBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          renderTimer();
+          if (timerSeconds <= 0) {
+            stopTimer();
+            playChime();
+            showToast("Time's up! Next team's turn.");
+          }
+        }, 1000);
+      });
+
+      document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+      antDurationEl.addEventListener("change", resetTimer);
+
+      document.getElementById("spinLetterBtn").addEventListener("click", () => {
+        let spins = 0;
+        antHintEl.textContent = "Spinning...";
+        const spinInt = setInterval(() => {
+          const rand = ANTAKSHARI_LETTERS[Math.floor(Math.random() * ANTAKSHARI_LETTERS.length)];
+          antLetterEl.textContent = rand.display;
+          spins++;
+          if (spins >= 10) {
+            clearInterval(spinInt);
+            currentAkshar = rand;
+            antLetterEl.classList.remove("pop-in");
+            void antLetterEl.offsetWidth;
+            antLetterEl.classList.add("pop-in");
+            antHintEl.textContent = "Sing a song or bhajan starting with this letter! Tap 'Song Hint' if stuck.";
+            resetTimer();
+          }
+        }, 65);
+      });
+
+      document.getElementById("showHintBtn").addEventListener("click", () => {
+        antHintEl.textContent = `Ideas: ${currentAkshar.hint}`;
+      });
+
+      document.querySelectorAll(".score-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.team;
+          const d = parseInt(btn.dataset.delta, 10);
+          teamScores[t] = Math.max(0, teamScores[t] + d);
+          document.getElementById(t === "A" ? "teamAScore" : "teamBScore").textContent = teamScores[t];
+        });
+      });
+
+      /* ===================== SHABD (5-LETTER DESI WORDLE) ===================== */
+      const SHABD_WORDS = [
+        { word: "KARMA", clue: "Action and its ripple in Indian philosophy" },
+        { word: "LOTUS", clue: "India's national flower, sacred symbol of purity" },
+        { word: "TULSI", clue: "Sacred basil plant kept in Indian courtyards" },
+        { word: "VEDAS", clue: "Ancient foundational scriptures of Bharat" },
+        { word: "SHIVA", clue: "Adiyogi, Lord of Kailash and cosmic rhythm" },
+        { word: "ARJUN", clue: "Master archer of the Pandavas in the Mahabharata" },
+        { word: "GANGA", clue: "Sacred Himalayan river flowing to the Bay of Bengal" },
+        { word: "RADHA", clue: "Symbol of pure devotion in Vrindavan" },
+        { word: "PRANA", clue: "Vital life breath in yoga and Ayurveda" },
+        { word: "DHYAN", clue: "Deep meditation and calm awareness" },
+        { word: "MANGO", clue: "King of summer fruits in India (Aam)" },
+        { word: "HENNA", clue: "Festive mehndi leaf paste for weddings and Teej" },
+        { word: "SITAR", clue: "Classical plucked string instrument of North India" },
+        { word: "TABLA", clue: "Pair of classical hand drums keeping taal" },
+        { word: "VEENA", clue: "Ancient stringed instrument held by Mata Saraswati" },
+        { word: "KURTA", clue: "Timeless festive tunic worn across India" },
+        { word: "LASSI", clue: "Chilled yogurt drink popular in Punjab" },
+        { word: "HALWA", clue: "Warm cardamom-scented festive dessert" },
+        { word: "KHEER", clue: "Slow-simmered saffron rice pudding" },
+        { word: "AARTI", clue: "Evening lamp offering sung in devotion" },
+        { word: "RISHI", clue: "Ancient seer and sage of the Upanishads" },
+        { word: "MUDRA", clue: "Symbolic hand gesture in classical dance & yoga" },
+        { word: "YATRA", clue: "Sacred journey or pilgrimage" },
+        { word: "SWARA", clue: "Musical note in Indian classical ragas (Sa Re Ga Ma)" },
+        { word: "DHOTI", clue: "Traditional draped garment worn on auspicious occasions" },
+        { word: "JAGRA", clue: "Night-long devotional gathering of bhajans" },
+        { word: "BHAKT", clue: "A devoted soul immersed in love for the divine" },
+        { word: "SHLOK", clue: "Poetic Sanskrit couplet of timeless wisdom" }
+      ];
+
+      const SHABD_STREAK_KEY = "indicbharat_shabd_streak_v1";
+      let shabdTarget = null;
+      let shabdGuesses = [];
+      let shabdCurrent = "";
+      let shabdOver = false;
+      let shabdKeyStates = {};
+      let shabdStreak = loadJSON(SHABD_STREAK_KEY, 0);
+
+      const shabdBoard = document.getElementById("shabdBoard");
+      const shabdKeyboard = document.getElementById("shabdKeyboard");
+      const shabdClue = document.getElementById("shabdClue");
+      const shabdEndBar = document.getElementById("shabdEndBar");
+      const shabdResultMsg = document.getElementById("shabdResultMsg");
+      const shabdStreakEl = document.getElementById("shabdStreak");
+
+      function getDailyWord() {
+        const dayNum = Math.floor(Date.now() / 86400000);
+        return SHABD_WORDS[dayNum % SHABD_WORDS.length];
+      }
+
+      function initShabd(entry, isDaily) {
+        shabdTarget = entry;
+        shabdGuesses = [];
+        shabdCurrent = "";
+        shabdOver = false;
+        shabdKeyStates = {};
+        shabdClue.textContent = `Clue: ${entry.clue}`;
+        shabdClue.classList.add("hidden");
+        shabdEndBar.classList.add("hidden");
+        shabdStreakEl.textContent = shabdStreak;
+        document.getElementById("shabdModeLabel").textContent = isDaily
+          ? "Today's 5-letter Indic word · 6 tries"
+          : "Practice round · 5-letter Indic word";
+        renderShabdBoard();
+        renderShabdKeyboard();
+      }
+
+      function scoreGuess(guess, target) {
+        const res = Array(5).fill("absent");
+        const counts = {};
+        for (let i = 0; i < 5; i++) {
+          if (guess[i] === target[i]) {
+            res[i] = "correct";
+          } else {
+            counts[target[i]] = (counts[target[i]] || 0) + 1;
+          }
+        }
+        for (let i = 0; i < 5; i++) {
+          if (res[i] !== "correct" && counts[guess[i]] > 0) {
+            res[i] = "present";
+            counts[guess[i]]--;
+          }
+        }
+        return res;
+      }
+
+      function renderShabdBoard() {
+        shabdBoard.innerHTML = "";
+        for (let r = 0; r < 6; r++) {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-2";
+          const isSubmitted = r < shabdGuesses.length;
+          const word = isSubmitted ? shabdGuesses[r].word : (r === shabdGuesses.length ? shabdCurrent : "");
+          const states = isSubmitted ? shabdGuesses[r].states : [];
+          for (let c = 0; c < 5; c++) {
+            const tile = document.createElement("div");
+            const ch = word[c] || "";
+            let cls = "shabd-tile";
+            if (isSubmitted) cls += ` tile-${states[c]}`;
+            else if (ch) cls += " tile-filled";
+            tile.className = cls;
+            tile.textContent = ch;
+            row.appendChild(tile);
+          }
+          shabdBoard.appendChild(row);
+        }
+      }
+
+      function renderShabdKeyboard() {
+        const rows = [
+          ["Q","W","E","R","T","Y","U","I","O","P"],
+          ["A","S","D","F","G","H","J","K","L"],
+          ["ENTER","Z","X","C","V","B","N","M","⌫"]
+        ];
+        shabdKeyboard.innerHTML = "";
+        rows.forEach(keys => {
+          const rowEl = document.createElement("div");
+          rowEl.className = "flex items-center justify-center gap-1 sm:gap-1.5";
+          keys.forEach(k => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = k;
+            const st = shabdKeyStates[k];
+            btn.className = "kb-key" + (k.length > 1 ? " px-2.5 text-[11px]" : "") + (st ? ` kb-${st}` : "");
+            btn.addEventListener("click", () => handleShabdKey(k));
+            rowEl.appendChild(btn);
+          });
+          shabdKeyboard.appendChild(rowEl);
+        });
+      }
+
+      function handleShabdKey(key) {
+        if (shabdOver) return;
+        if (key === "⌫" || key === "BACKSPACE") {
+          shabdCurrent = shabdCurrent.slice(0, -1);
+          renderShabdBoard();
+          return;
+        }
+        if (key === "ENTER") {
+          if (shabdCurrent.length < 5) {
+            showToast("Enter 5 letters");
+            return;
+          }
+          const guess = shabdCurrent.toUpperCase();
+          const states = scoreGuess(guess, shabdTarget.word);
+          shabdGuesses.push({ word: guess, states });
+          const rank = { absent: 1, present: 2, correct: 3 };
+          for (let i = 0; i < 5; i++) {
+            const ch = guess[i];
+            if (!shabdKeyStates[ch] || rank[states[i]] > rank[shabdKeyStates[ch]]) {
+              shabdKeyStates[ch] = states[i];
+            }
+          }
+          shabdCurrent = "";
+          renderShabdBoard();
+          renderShabdKeyboard();
+
+          if (guess === shabdTarget.word) {
+            shabdOver = true;
+            shabdStreak++;
+            saveJSON(SHABD_STREAK_KEY, shabdStreak);
+            shabdStreakEl.textContent = shabdStreak;
+            shabdResultMsg.textContent = `Brilliant! You cracked ${shabdTarget.word} in ${shabdGuesses.length}/6 — "${shabdTarget.clue}"`;
+            shabdEndBar.classList.remove("hidden");
+          } else if (shabdGuesses.length >= 6) {
+            shabdOver = true;
+            shabdStreak = 0;
+            saveJSON(SHABD_STREAK_KEY, 0);
+            shabdStreakEl.textContent = 0;
+            shabdResultMsg.textContent = `The word was ${shabdTarget.word} — "${shabdTarget.clue}"`;
+            shabdEndBar.classList.remove("hidden");
+          }
+          return;
+        }
+        if (/^[A-Z]$/.test(key) && shabdCurrent.length < 5) {
+          shabdCurrent += key;
+          renderShabdBoard();
+        }
+      }
+
+      document.addEventListener("keydown", e => {
+        if (activeGame !== "shabd" || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        const k = e.key.toUpperCase();
+        if (k === "ENTER" || k === "BACKSPACE" || /^[A-Z]$/.test(k)) {
+          handleShabdKey(k);
+        }
+      });
+
+      document.getElementById("shabdHintBtn").addEventListener("click", () => {
+        shabdClue.classList.toggle("hidden");
+      });
+
+      document.getElementById("shabdNewWordBtn").addEventListener("click", () => {
+        const pool = SHABD_WORDS.filter(w => w.word !== shabdTarget.word);
+        initShabd(pool[Math.floor(Math.random() * pool.length)], false);
+      });
+
+      document.getElementById("shabdShareBtn").addEventListener("click", () => {
+        const map = { correct: "🟩", present: "🟨", absent: "⬛" };
+        const grid = shabdGuesses.map(g => g.states.map(s => map[s]).join("")).join("\n");
+        const text = `Indic Bharat · शब्द (Shabd) ${shabdGuesses.length}/6\n${grid}\nhttps://www.indicbharat.com/games/`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Result copied to clipboard!")).catch(() => showToast("Copied!"));
+        } else {
+          showToast("Share ready!");
+        }
+      });
+
+      /* ===================== INIT ===================== */
+      startQuiz("trivia");
+      initShabd(getDailyWord(), true);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("../sw.js").catch(() => {});
+      }
+    })();
+  </script>
 </body>
 </html>
