@@ -1,4 +1,4 @@
-const CACHE_NAME = "indic-bharat-v6";
+const CACHE_NAME = "indic-bharat-v7";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   "/games/",
   "/games/index.html",
   "/manifest.json",
+  "/assets/growth.js",
   "/assets/indic-bharat-hero.jpg",
   "/assets/hero-baithak.jpg",
   "/assets/mantras-vedic.jpg",
