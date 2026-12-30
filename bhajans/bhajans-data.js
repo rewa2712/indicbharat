@@ -16,6 +16,10 @@ window.SANGAT_PLAYLISTS = [
       {
         "id": "cinematic",
         "label": "Cinematic & Indie"
+      },
+      {
+        "id": "mehfil",
+        "label": "Mehfil & Qawwali"
       }
     ]
   },
@@ -1167,6 +1171,652 @@ window.SANGAT_CURATED_SONGS = [
         "cue": "SHLOKA",
         "hinglish": "Twameva Mata cha Pita Twameva,\nTwameva Bandhush-cha Sakha Twameva.\nTwameva Vidya Dravinam Twameva,\nTwameva Sarvam Mama Deva Deva.",
         "hindi": "त्वमेव माता च पिता त्वमेव,\nत्वमेव बन्धुश्च सखा त्वमेव।\nत्वमेव विद्या द्रविणं त्वमेव,\nत्वमेव सर्वं मम देव देव॥"
+      }
+    ]
+  },
+  {
+    "id": "gb-bhajan-clubbing-20m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "20 Min Bhajan Clubbing Sing-Along",
+    "devanagari": "भजन क्लबिंग — २० मिनट नॉनस्टॉप",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Sober clubbing anthem everyone sings along to.",
+    "youtubeIds": [
+      "XEa6muURSjI"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-hare-krishna-clubbing-25m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Hare Krishna Bhajan Clubbing (25 Min)",
+    "devanagari": "हरे कृष्ण भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Chant. Sing. Connect. Nonstop 25-minute set.",
+    "youtubeIds": [
+      "LcpH2BdLxLs"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-mahamantra-clubbing-20m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Hare Krishna Mahamantra Clubbing (20 Min)",
+    "devanagari": "हरे कृष्ण महामंत्र — क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "High-energy Mahamantra kirtan clubbing.",
+    "youtubeIds": [
+      "YJmL1tey8qk"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-spiritual-edm-20m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Hare Krishna Spiritual EDM (20 Min)",
+    "devanagari": "हरे कृष्ण — स्पिरिचुअल ईडीएम",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Nonstop devotional EDM & Maha Mantra drop.",
+    "youtubeIds": [
+      "4tws0alYD4M"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-narasimha-festival-edm",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Narasimha Festival Night (Devotional EDM)",
+    "devanagari": "नरसिंह उत्सव — डिवोशनल ईडीएम",
+    "artist": "Gurnani Bhakti",
+    "vibe": "20 minutes of fierce, uplifting kirtan EDM.",
+    "youtubeIds": [
+      "prmFJ2J5tb4"
+    ],
+    "verses": [
+      {
+        "cue": "CHANT · POWER",
+        "hinglish": "Ugram Viram Maha-Vishnum, Jvalantam Sarvato Mukham,\nNrisimham Bhishanam Bhadram, Mrityur-Mrityum Namamyaham!",
+        "hindi": "उग्रं वीरं महाविष्णुं ज्वलन्तं सर्वतोमुखम्।\nनृसिंहं भीषणं भद्रं मृत्युर्मृत्युं नमाम्यहम्॥"
+      }
+    ]
+  },
+  {
+    "id": "gb-genz-krishna-festival",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Gen Z Krishna Festival Vibes (Clubbing)",
+    "devanagari": "जेन-ज़ी कृष्ण भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Modern beats, timeless Hare Krishna chorus.",
+    "youtubeIds": [
+      "q9l2Mi-cHf0"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-banke-bihari-clubbing-22m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Banke Bihari Bhajan Clubbing (22 Min)",
+    "devanagari": "बांके बिहारी भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "22 minutes of pure Vrindavan devotion.",
+    "youtubeIds": [
+      "RCnTE2SDR8A"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-sanson-ki-mala-remix",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Sanson Ki Mala Pe (Radhe Shyam Remix)",
+    "devanagari": "साँसों की माला पे — राधे श्याम रीमिक्स",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Soulful Radhe Shyam remix with deep groove.",
+    "youtubeIds": [
+      "XLb1qWRkaoI"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · MEHFIL",
+        "hinglish": "Sanson ki mala pe simru main pi ka naam,\nRadhe Shyam, Radhe Shyam, Radhe Shyam!",
+        "hindi": "साँसों की माला पे सिमरूँ मैं पी का नाम,\nराधे श्याम, राधे श्याम, राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-radhe-party-25m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Radhe Radhe Party Bhajan Clubbing (25 Min)",
+    "devanagari": "राधे राधे पार्टी भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Pure joy — party energy powered by Radhe Radhe.",
+    "youtubeIds": [
+      "DFbLB0XcmVM"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-radhe-devotion-mix",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Radhe Radhe Devotional Club Mix",
+    "devanagari": "राधे राधे — भक्ति क्लब मिक्स",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Upbeat Krishna bhajan clubbing session.",
+    "youtubeIds": [
+      "TfhpaqYVD50"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-banke-bihari-called",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Banke Bihari Bhajan Clubbing Session",
+    "devanagari": "बांके बिहारी बुलावा — क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Warm, uplifting Banke Bihari bhakti groove.",
+    "youtubeIds": [
+      "jvDsWMUhUPI"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-love-meets-krishna",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Love Meets Krishna (Radhe Radhe Clubbing)",
+    "devanagari": "राधे राधे प्रेम भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Joyful Radhe Radhe chorus for the whole room.",
+    "youtubeIds": [
+      "seS0KArOAVQ"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-ram-naam-clubbing-20m",
+    "playlist": "remix",
+    "mood": "club",
+    "title": "Ram Naam Bhajan Clubbing (20 Min)",
+    "devanagari": "राम नाम भजन क्लबिंग",
+    "artist": "Gurnani Bhakti",
+    "vibe": "20-minute nonstop Ram chant with modern rhythm.",
+    "youtubeIds": [
+      "yk4wU7QudLQ"
+    ],
+    "verses": [
+      {
+        "cue": "CHANT · PEACEFUL",
+        "hinglish": "Shri Ram Jai Ram Jai Jai Ram,\nRam Ram Hare Ram, Sita Ram!",
+        "hindi": "श्री राम जय राम जय जय राम,\nराम राम हरे राम, सीता राम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-bas-30-min-ram",
+    "playlist": "remix",
+    "mood": "lofi",
+    "title": "Bas 30 Min Ram Ke Naam (Peaceful Clubbing)",
+    "devanagari": "बस ३० मिनट राम के नाम",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Peaceful 30-minute Ram bhajan unwind.",
+    "youtubeIds": [
+      "xX3FC9sWPCU"
+    ],
+    "verses": [
+      {
+        "cue": "CHANT · PEACEFUL",
+        "hinglish": "Shri Ram Jai Ram Jai Jai Ram,\nRam Ram Hare Ram, Sita Ram!",
+        "hindi": "श्री राम जय राम जय जय राम,\nराम राम हरे राम, सीता राम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radha-raman-peaceful",
+    "playlist": "remix",
+    "mood": "lofi",
+    "title": "Radha Raman Hari Bol (Peaceful Kirtan Mix)",
+    "devanagari": "राधा रमण हरि बोल — शांत मिक्स",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Soulful, calming Radha Raman kirtan flow.",
+    "youtubeIds": [
+      "maFYzWpA8Z0"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS",
+        "hinglish": "Radha Raman Hari Bol, Radha Raman Hari Bol!",
+        "hindi": "राधा रमण हरि बोल, राधा रमण हरि बोल!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-shyam-sandhya",
+    "playlist": "remix",
+    "mood": "lofi",
+    "title": "Radhe Shyam Sandhya (Soulful Bhajan)",
+    "devanagari": "राधे श्याम संध्या",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Twilight serenity and soft Krishna bhakti.",
+    "youtubeIds": [
+      "yUIm6RcvZFM"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-hare-krishna-madhuram",
+    "playlist": "remix",
+    "mood": "lofi",
+    "title": "Hare Krishna Madhuram · Raga of Prem (25 Min)",
+    "devanagari": "हरे कृष्ण मधुरम् — राग ऑफ़ प्रेम",
+    "artist": "Gurnani Bhakti",
+    "vibe": "25 minutes of blissful, melodic bhakti.",
+    "youtubeIds": [
+      "-n-AYFioyKM"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-radhe-25m-bliss",
+    "playlist": "remix",
+    "mood": "lofi",
+    "title": "25 Min Blissful Radhe Radhe Chant",
+    "devanagari": "२५ मिनट मधुर राधे राधे संकीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Gentle, meditative Radhe Radhe chant.",
+    "youtubeIds": [
+      "NOsI5kumjCE"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-govinda-mehfil-1",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Radhe Govinda Mehfil (Evening Unwind)",
+    "devanagari": "राधे गोविंदा महफ़िल",
+    "artist": "Gurnani Bhakti",
+    "vibe": "The warm baithak mehfil you need after a long day.",
+    "youtubeIds": [
+      "z9_BriZU7Os"
+    ],
+    "verses": [
+      {
+        "cue": "MEHFIL",
+        "hinglish": "Radhe Govinda, Bhajo Radhe Gopala!",
+        "hindi": "राधे गोविंदा, भजो राधे गोपाला!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-govinda-mehfil-2",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Radhe Govinda Mehfil (Nonstop Kirtan)",
+    "devanagari": "राधे गोविंदा महफ़िल — नॉनस्टॉप",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Once this mehfil starts, you won't want it to end.",
+    "youtubeIds": [
+      "ILBNReiUQHs"
+    ],
+    "verses": [
+      {
+        "cue": "MEHFIL",
+        "hinglish": "Radhe Govinda, Bhajo Radhe Gopala!",
+        "hindi": "राधे गोविंदा, भजो राधे गोपाला!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-shyam-qawwali",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Radhe Shyam Qawwali",
+    "devanagari": "राधे श्याम क़व्वाली",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Soul-stirring Krishna qawwali with harmonium & claps.",
+    "youtubeIds": [
+      "KfrqreCLcLk"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-ram-bhajan-qawwali-25m",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "25 Min Peaceful Ram Bhajan (Sufi Qawwali)",
+    "devanagari": "शांतिपूर्ण राम भजन — सूफ़ी क़व्वाली",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Warm Sufi-style acoustic Ram bhajan mehfil.",
+    "youtubeIds": [
+      "wZvnFlcmRTo"
+    ],
+    "verses": [
+      {
+        "cue": "CHANT · PEACEFUL",
+        "hinglish": "Shri Ram Jai Ram Jai Jai Ram,\nRam Ram Hare Ram, Sita Ram!",
+        "hindi": "श्री राम जय राम जय जय राम,\nराम राम हरे राम, सीता राम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-ram-ram-hare-ram-qawwali",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Ram Ram Hare Ram (30 Min Sufi Qawwali Mehfil)",
+    "devanagari": "राम राम हरे राम — सूफ़ी क़व्वाली महफ़िल",
+    "artist": "Gurnani Bhakti",
+    "vibe": "30 minutes of nonstop peaceful Ram qawwali.",
+    "youtubeIds": [
+      "wk9HjQ9SREw"
+    ],
+    "verses": [
+      {
+        "cue": "CHANT · PEACEFUL",
+        "hinglish": "Shri Ram Jai Ram Jai Jai Ram,\nRam Ram Hare Ram, Sita Ram!",
+        "hindi": "श्री राम जय राम जय जय राम,\nराम राम हरे राम, सीता राम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-sanson-ki-mala-mehfil",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Sanson Ki Mala Pe (Radhe Shyam Mehfil)",
+    "devanagari": "साँसों की माला पे — राधे श्याम महफ़िल",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Intimate devotional mehfil classic.",
+    "youtubeIds": [
+      "lWXtnbdNfEI"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · MEHFIL",
+        "hinglish": "Sanson ki mala pe simru main pi ka naam,\nRadhe Shyam, Radhe Shyam, Radhe Shyam!",
+        "hindi": "साँसों की माला पे सिमरूँ मैं पी का नाम,\nराधे श्याम, राधे श्याम, राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-shyam-qawwali-darbar",
+    "playlist": "remix",
+    "mood": "mehfil",
+    "title": "Radhe Shyam Qawwali Darbar (30 Min)",
+    "devanagari": "राधे श्याम क़व्वाली दरबार",
+    "artist": "Gurnani Bhakti",
+    "vibe": "30-minute nonstop Krishna qawwali & bhakti darbar.",
+    "youtubeIds": [
+      "VLctdvVV8E0"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-gaur-nitai-festival",
+    "playlist": "dancing",
+    "mood": "festival",
+    "title": "Gaur Nitai Festival Night",
+    "devanagari": "गौर निताई उत्सव रात्रि",
+    "artist": "Gurnani Bhakti",
+    "vibe": "When devotion turns into the happiest dance floor.",
+    "youtubeIds": [
+      "BGyEv7Idscg"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · DANCE",
+        "hinglish": "Nitai Gauranga! Jaya Sacinandana!\nHare Krishna Hare Rama!",
+        "hindi": "निताई गौरांग! जय शचीनन्दन!\nहरे कृष्ण हरे राम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-govinda-festival-night",
+    "playlist": "dancing",
+    "mood": "festival",
+    "title": "Govinda Festival Night (Hare Krishna Kirtan)",
+    "devanagari": "गोविंदा फेस्टिवल नाइट",
+    "artist": "Gurnani Bhakti",
+    "vibe": "High-energy festival kirtan & celebration.",
+    "youtubeIds": [
+      "q810iOGFskY"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-divine-festival-kirtan",
+    "playlist": "dancing",
+    "mood": "festival",
+    "title": "Hare Krishna Mahamantra (Divine Festival Kirtan)",
+    "devanagari": "हरे कृष्ण महामंत्र — उत्सव कीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Full-room festival claps and dance.",
+    "youtubeIds": [
+      "oPgllobSro4"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-hare-krishna-dance-vibes",
+    "playlist": "dancing",
+    "mood": "festival",
+    "title": "Hare Krishna Dance Vibes (15 Min Clubbing)",
+    "devanagari": "हरे कृष्ण डांस वाइब्स",
+    "artist": "Gurnani Bhakti",
+    "vibe": "15 minutes of joyful Radhe Krishna dance beats.",
+    "youtubeIds": [
+      "Ck6LNv4JonM"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-5-mahamantras-21m",
+    "playlist": "dancing",
+    "mood": "kirtan",
+    "title": "5 Hare Krishna Mahamantras (21 Min Kirtan)",
+    "devanagari": "५ हरे कृष्ण महामंत्र — २१ मिनट कीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Five ecstatic kirtan tunes back-to-back.",
+    "youtubeIds": [
+      "ZZvLxSB_O04"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-pure-krishna-bhakti-20m",
+    "playlist": "dancing",
+    "mood": "kirtan",
+    "title": "20 Min Pure Krishna Bhakti Kirtan",
+    "devanagari": "२० मिनट शुद्ध कृष्ण भक्ति कीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Pure Maha Mantra kirtan circle.",
+    "youtubeIds": [
+      "_xl2N2IE1iY"
+    ],
+    "verses": [
+      {
+        "cue": "MAHAMANTRA · EVERYONE",
+        "hinglish": "Hare Krishna Hare Krishna, Krishna Krishna Hare Hare,\nHare Rama Hare Rama, Rama Rama Hare Hare!",
+        "hindi": "हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे,\nहरे राम हरे राम, राम राम हरे हरे!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radhe-krishna-chant-15m",
+    "playlist": "dancing",
+    "mood": "kirtan",
+    "title": "15 Min Radhe Krishna Chant & Kirtan",
+    "devanagari": "१५ मिनट राधे कृष्ण संकीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Keep chanting Radhe Krishna long after it ends.",
+    "youtubeIds": [
+      "FuFjl_9yskM"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-radha-krishna-soul-kirtan",
+    "playlist": "dancing",
+    "mood": "raas",
+    "title": "Soulful Radha Krishna Kirtan",
+    "devanagari": "मधुर राधा कृष्ण कीर्तन",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Heart-melting Vrindavan kirtan & raas.",
+    "youtubeIds": [
+      "OfZyG8a3Sp8"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
+      }
+    ]
+  },
+  {
+    "id": "gb-shyam-mila-de-mahotsav",
+    "playlist": "dancing",
+    "mood": "raas",
+    "title": "Radhe Radhe Mahotsav · Shyam Mila De",
+    "devanagari": "राधे राधे महोत्सव — श्याम मिला दे",
+    "artist": "Gurnani Bhakti",
+    "vibe": "Soulful Krishna kirtan mahotsav.",
+    "youtubeIds": [
+      "7lD9oUX_KD4"
+    ],
+    "verses": [
+      {
+        "cue": "CHORUS · SING ALONG",
+        "hinglish": "Radhe Radhe, Radhe Shyam,\nVrindavan Dham, Jai Radhe Shyam!",
+        "hindi": "राधे राधे, राधे श्याम,\nवृंदावन धाम, जय राधे श्याम!"
       }
     ]
   }
