@@ -14,8 +14,8 @@
     "@context": "https://schema.org",
     "@type": "MusicPlaylist",
     "name": "SANGAT (संगत) — Bhajan Playlists (Remix, Dancing, Elders & Kids)",
-    "numTracks": 28,
-    "description": "Curated Hindi & Sanskrit Bhajans organized into four easy playlists: Remix & Clubbing, Dancing & Kirtan, Elders & Peaceful Classics, and Kids & Bal Bhajans."
+    "numTracks": 48,
+    "description": "48 curated Hindi & Sanskrit Bhajans organized into four main categories (Remix, Dancing, Elders & Kids) with 12 mood subcategories."
   }
   </script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);})();"></script>
@@ -228,8 +228,9 @@
         </p>
       </div>
 
-      <!-- Simple 4-Playlist Selector Strip -->
-      <div id="stationStrip" class="flex flex-wrap items-center justify-center gap-2 mb-5 max-w-xl" role="tablist" aria-label="Choose bhajan playlist"></div>
+      <!-- Simple 4-Playlist Selector Strip + Mood Subcategory Strip -->
+      <div id="stationStrip" class="flex flex-wrap items-center justify-center gap-2 mb-2.5 max-w-xl" role="tablist" aria-label="Choose bhajan playlist"></div>
+      <div id="moodStrip" class="flex flex-wrap items-center justify-center gap-1.5 mb-5 max-w-xl" role="tablist" aria-label="Choose mood subcategory"></div>
 
       <!-- THE ONE Floating Glassmorphic Player Pill -->
       <div id="radioPill" class="glass-pill w-full max-w-xl rounded-3xl p-4 sm:p-5 text-left space-y-3.5" aria-label="Bhajan Radio player">
@@ -370,6 +371,7 @@
 
       <!-- Playlist Filter Strip inside Sheet -->
       <div id="sheetPlaylistTabs" class="px-4 py-2.5 border-b border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Filter playlist category"></div>
+      <div id="sheetMoodTabs" class="hidden px-4 py-2 border-b border-white/10 bg-white/[0.03] flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Filter mood subcategory"></div>
 
       <div id="playlistBody" class="flex-1 overflow-y-auto px-3 py-3 space-y-1"></div>
 
@@ -417,374 +419,13 @@
   <!-- Minimal Toast -->
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full text-xs font-semibold glass-pill text-[#fffaf2]" role="status" aria-live="polite"></div>
 
+  <script src="bhajans-data.js"></script>
   <script>
     (function () {
       "use strict";
 
-      var PLAYLISTS = [
-        { id: "remix", label: "Remix", fullLabel: "Bhajan Remix & Clubbing", quote: "Sober nights. Full-volume bhakti." },
-        { id: "dancing", label: "Dancing", fullLabel: "Dancing & Kirtan", quote: "Hands up, claps loud, full-room joy." },
-        { id: "elders", label: "Elders", fullLabel: "Elders & Peaceful Classics", quote: "Timeless voices, calm evening sukoon." },
-        { id: "kids", label: "Kids", fullLabel: "Kids & Bal Bhajans", quote: "Fun stories & sing-along rhymes for little ones." }
-      ];
-
-      var CURATED_SONGS = [
-        /* ---------------- 1. BHAJAN REMIX & CLUBBING ---------------- */
-        {
-          id: "achyutam-remix",
-          playlist: "remix",
-          title: "Achyutam Keshavam (Clubbing)",
-          devanagari: "अच्युतं केशवम् — भजन क्लबिंग",
-          artist: "Backstage Siblings · Alka Yagnik",
-          vibe: "Sober nights. Full-volume bhakti.",
-          youtubeIds: ["Gms0Fjb_i9o", "5-Xoh7jKVo8", "pzzPowh241o"],
-          verses: [
-            { cue: "CHORUS · EVERYONE", hinglish: "Achyutam Keshavam Krishna Damodaram,\nRama Narayanam Janaki Vallabham.", hindi: "अच्युतं केशवं कृष्ण दामोदरं,\nराम नारायणं जानकी वल्लभम्।" },
-            { cue: "LEAD", hinglish: "Kaun kehte hain Bhagwan aate nahi,\nTum Meera ke jaise bulate nahi.", hindi: "कौन कहते हैं भगवान आते नहीं,\nतुम मीरा के जैसे बुलाते नहीं।" },
-            { cue: "CALL & RESPONSE", hinglish: "Kaun kehte hain Bhagwan khaate nahi,\nBer Shabri ke jaise khilate nahi.", hindi: "कौन कहते हैं भगवान खाते नहीं,\nबेर शबरी के जैसे खिलाते नहीं।" }
-          ]
-        },
-        {
-          id: "har-har-shambhu-remix",
-          playlist: "remix",
-          title: "Har Har Shambhu (Remix)",
-          devanagari: "हर हर शंभू — रीमिक्स",
-          artist: "Abhilipsa Panda & Jeetu Sharma",
-          vibe: "Drop the bass, raise the chant.",
-          youtubeIds: ["d_Q7xBZeyOE", "aRoMeNr1mMQ", "XQJSfZkiv-k"],
-          verses: [
-            { cue: "CHORUS · DROP", hinglish: "Har Har Shambhu, Shambhu Shambhu,\nShiva Mahadeva Shambhu!", hindi: "हर हर शंभू, शंभू शंभू,\nशिव महादेवा शंभू!" },
-            { cue: "VERSE", hinglish: "Karpura Gauram Karunavataram,\nSamsara Saram Bhujagendra Haram.", hindi: "कर्पूरगौरं करुणावतारं,\nसंसारसारं भुजगेन्द्रहारम्।" }
-          ]
-        },
-        {
-          id: "hanuman-chalisa-lofi",
-          playlist: "remix",
-          title: "Hanuman Chalisa (Lo-Fi Mix)",
-          devanagari: "हनुमान चालीसा — लो-फाई",
-          artist: "Shankar Mahadevan · Rasraj Ji",
-          vibe: "Late-night chill meets pure strength.",
-          youtubeIds: ["v1qHd4QHOfE", "UnV5XgKKIpU", "BLlTFapgvOo"],
-          verses: [
-            { cue: "OPENING DOHA", hinglish: "Shri Guru Charan Saroj Raj, Nij Man Mukur Sudhaari,\nBaranau Raghuvar Bimal Jasu, Jo Daayaku Phal Chaari.", hindi: "श्री गुरु चरन सरोज रज, निज मन मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
-            { cue: "CHORUS", hinglish: "Jai Hanuman Gyan Gun Sagar,\nJai Kapis Tihun Lok Ujagar.\nRam Doot Atulit Bal Dhama,\nAnjani Putra Pavan Sut Nama.", hindi: "जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥\nराम दूत अतुलित बल धामा।\nअंजनि पुत्र पवनसुत नामा॥" }
-          ]
-        },
-        {
-          id: "namo-namo",
-          playlist: "remix",
-          title: "Namo Namo Ji Shankara",
-          devanagari: "नमो नमो जी शंकरा",
-          artist: "Amit Trivedi · Kedarnath",
-          vibe: "Modern acoustic-beat anthem.",
-          youtubeIds: ["dx4Teh-nv3A", "HFX6AZ5bDDo", "gNdJnlGoQJs"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Namo Namo Ji Shankara, Bholenath Shankara,\nJai Triloknath Shambhu Hey Shivay Shankara.", hindi: "नमो नमो जी शंकरा, भोलेनाथ शंकरा,\nजय त्रिलोकनाथ शंभू हे शिवाय शंकरा।" },
-            { cue: "EVERYONE", hinglish: "Namo Namo Ji Shankara, Bholenath Shankara,\nRudradev Hey Maheshwara!", hindi: "नमो नमो जी शंकरा, भोलेनाथ शंकरा,\nरुद्रदेव हे महेश्वरा!" }
-          ]
-        },
-        {
-          id: "ram-siya-ram",
-          playlist: "remix",
-          title: "Ram Siya Ram",
-          devanagari: "राम सिया राम",
-          artist: "Sachet & Parampara Tandon",
-          vibe: "Warm cinematic chorus for the whole room.",
-          youtubeIds: ["Tl4bQBfOtbg", "GXWfue9VhTY", "u_HxDGOv_gM"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Mangal Bhavan Amangal Haari,\nDrabahu Su Dashrath Ajir Bihari.\nRam Siya Ram, Siya Ram Jai Jai Ram.", hindi: "मंगल भवन अमंगल हारी,\nद्रबहु सुदसरथ अजिर बिहारी।\nराम सिया राम, सिया राम जय जय राम।" }
-          ]
-        },
-        {
-          id: "shiv-tandav",
-          playlist: "remix",
-          title: "Shiv Tandav Stotram",
-          devanagari: "शिव तांडव स्तोत्रम्",
-          artist: "Shankar Mahadevan & Uma Mohan",
-          vibe: "Pure goosebumps when the damaru drops.",
-          youtubeIds: ["S980-z1qx3g", "0xmyEp2uCfE", "hEW6JtGWr14"],
-          verses: [
-            { cue: "INTRO", hinglish: "Jata-tavi-galaj-jala-pravaha-pavitasthale,\nGale-avalambya lambitam bhujanga-tunga-malikam.", hindi: "जटाटवीगलज्जलप्रवाहपावितस्थले,\nगलेऽवलम्ब्य लम्बितां भुजंगतुंगमालिकाम्।" },
-            { cue: "DROP", hinglish: "Damad-damad-damad-damanninada-vadda-marvayam,\nChakara chand-tandavam tanotu nah shivah shivam.", hindi: "डमड्डमड्डमड्डमन्निनादवड्डमर्वयं,\nचकार चण्डताण्डवं तनोतु नः शिवः शिवम्।" }
-          ]
-        },
-
-        /* ---------------- 2. DANCING & KIRTAN ---------------- */
-        {
-          id: "radhe-radhe-barsane",
-          playlist: "dancing",
-          title: "Radhe Radhe Barsane Wali",
-          devanagari: "राधे राधे बरसाने वाली राधे",
-          artist: "84 Kos Yatra · Vipul Music",
-          vibe: "Hands up, claps loud, full-room joy.",
-          youtubeIds: ["4rURry0UFB8", "gjpdxOs8Vu0", "W_CDMxrrlCY"],
-          verses: [
-            { cue: "CHORUS · DANCE", hinglish: "Radhe Radhe Barsane Wali Radhe,\nRadhe Radhe Barsane Wali Radhe!", hindi: "राधे राधे बरसाने वाली राधे,\nराधे राधे बरसाने वाली राधे!" },
-            { cue: "CALL & RESPONSE", hinglish: "Brij mein dhoom machi hai bhaari,\nDekho naach rahe Banwari.", hindi: "बृज में धूम मची है भारी,\nदेखो नाच रहे बनवारी।" }
-          ]
-        },
-        {
-          id: "deva-shree-ganesha",
-          playlist: "dancing",
-          title: "Deva Shree Ganesha",
-          devanagari: "देवा श्री गणेशा",
-          artist: "Ajay-Atul · Agneepath",
-          vibe: "Dhol-tasha energy to get everyone on their feet.",
-          youtubeIds: ["RYqJ5w-GrfM", "gOt4QFTQpBU", "KYUURuT4W5Y"],
-          verses: [
-            { cue: "CHORUS · FULL ENERGY", hinglish: "Deva Shree Ganesha, Deva Shree Ganesha!\nJwala si jalti hai aankhon mein jiske bhi,\nDil mein tera naam hai!", hindi: "देवा श्री गणेशा, देवा श्री गणेशा!\nज्वाला सी जलती है आँखों में जिसके भी,\nदिल में तेरा नाम है!" }
-          ]
-        },
-        {
-          id: "mera-aapki-kripa",
-          playlist: "dancing",
-          title: "Mera Aapki Kripa Se",
-          devanagari: "मेरा आपकी कृपा से सब काम हो रहा है",
-          artist: "Vinod Agarwal · Jaya Kishori",
-          vibe: "Joyful clap-along crowd favorite.",
-          youtubeIds: ["H0TyoW01m1o", "rr7k9jvssTM", "sb1HENOMjHY"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Mera aapki kripa se sab kaam ho raha hai,\nKarte ho tum Kanhaiya, mera naam ho raha hai.", hindi: "मेरा आपकी कृपा से सब काम हो रहा है,\nकरते हो तुम कन्हैया, मेरा नाम हो रहा है।" },
-            { cue: "CLAP ALONG", hinglish: "Patwaar ke bina hi meri naav chal rahi hai,\nHairaan hai zamaana, manzil bhi mil rahi hai.", hindi: "पतवार के बिना ही मेरी नाव चल रही है,\nहैरान है ज़माना, मंज़िल भी मिल रही है।" }
-          ]
-        },
-        {
-          id: "kishori-kuch-aisa",
-          playlist: "dancing",
-          title: "Kishori Kuch Aisa Intezam Ho Jaye",
-          devanagari: "किशोरी कुछ ऐसा इंतज़ाम हो जाए",
-          artist: "Jaya Kishori · Gaurav Krishna",
-          vibe: "Swaying circle & smiling faces.",
-          youtubeIds: ["oYO3Zyupf1k", "MsUvmcM7ZBI", "D2hILZuhwZI"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Kishori kuch aisa intezam ho jaye,\nZubaan pe Radha Radha Radha naam ho jaye.", hindi: "किशोरी कुछ ऐसा इंतज़ाम हो जाए,\nज़ुबां पे राधा राधा राधा नाम हो जाए।" }
-          ]
-        },
-        {
-          id: "chalo-bulawa-aaya",
-          playlist: "dancing",
-          title: "Chalo Bulawa Aaya Hai",
-          devanagari: "चलो बुलावा आया है",
-          artist: "Narendra Chanchal & Asha Bhosle",
-          vibe: "Classic Mata Rani beat that wakes up the floor.",
-          youtubeIds: ["ANyQiYlEkmk", "UIvpNrP4WQs", "cz8i6XbGnC8"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Chalo bulawa aaya hai, Mata ne bulaya hai!\nPrem se bolo — Jai Mata Di!\nSaare bolo — Jai Mata Di!", hindi: "चलो बुलावा आया है, माता ने बुलाया है!\nप्रेम से बोलो — जय माता दी!\nसारे बोलो — जय माता दी!" }
-          ]
-        },
-        {
-          id: "bolo-bolo-sab-mil",
-          playlist: "dancing",
-          title: "Bolo Bolo Sab Mil Bolo",
-          devanagari: "बोलो बोलो सब मिल बोलो ॐ नमः शिवाय",
-          artist: "Shiv Kirtan Circle",
-          vibe: "Fast rising kirtan for standing circles.",
-          youtubeIds: ["tWoI4KgDzS8", "4bu32mVT7mc", "w6wURvpU7Xw"],
-          verses: [
-            { cue: "CALL & RESPONSE", hinglish: "Bolo bolo sab mil bolo Om Namah Shivaya,\nOm Namah Shivaya, Om Namah Shivaya!", hindi: "बोलो बोलो सब मिल बोलो ॐ नमः शिवाय,\nॐ नमः शिवाय, ॐ नमः शिवाय!" },
-            { cue: "FAST CLAPS", hinglish: "Joota jata mein Gangadhari, trishoola dhari damaru bajaye,\nDama dama dama dama damaru bajaye!", hindi: "जूट जटा में गंगाधारी, त्रिशूलधारी डमरू बजाए,\nडम डम डम डम डमरू बजाए!" }
-          ]
-        },
-        {
-          id: "govind-bolo",
-          playlist: "dancing",
-          title: "Govind Bolo Hari Gopal Bolo",
-          devanagari: "गोविंद बोलो हरि गोपाल बोलो",
-          artist: "Classic Krishna Kirtan",
-          vibe: "Easy rhythm anyone can dance & clap to.",
-          youtubeIds: ["obppCkYGqI8", "D_5BQKitO1U", "YrVnguz3K7s"],
-          verses: [
-            { cue: "CALL", hinglish: "Govind bolo Hari Gopal bolo,\nRadha Raman Hari Govind bolo!", hindi: "गोविंद बोलो हरि गोपाल बोलो,\nराधा रमण हरि गोविंद बोलो!" }
-          ]
-        },
-
-        /* ---------------- 3. ELDERS & PEACEFUL CLASSICS ---------------- */
-        {
-          id: "payoji-maine",
-          playlist: "elders",
-          title: "Payoji Maine Ram Ratan",
-          devanagari: "पायो जी मैंने राम रतन धन पायो",
-          artist: "Anup Jalota · Lata Mangeshkar",
-          vibe: "Timeless voices, calm evening sukoon.",
-          youtubeIds: ["IxO4uErNGfI", "eVzyOEhTBy8", "mv0Pf0pCcCU"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Payoji maine Ram ratan dhan payo,\nPayoji maine Ram ratan dhan payo.", hindi: "पायो जी मैंने राम रतन धन पायो,\nपायो जी मैंने राम रतन धन पायो।" },
-            { cue: "VERSE", hinglish: "Vastu amolik di mere Satguru,\nKripa kari apnaayo.", hindi: "वस्तु अमोलिक दी मेरे सतगुरु,\nकृपा करि अपनायो।" }
-          ]
-        },
-        {
-          id: "hey-ram-jagjit",
-          playlist: "elders",
-          title: "Hey Ram Hey Ram",
-          devanagari: "हे राम हे राम",
-          artist: "Jagjit Singh",
-          vibe: "Deep, soothing dhun for peaceful evenings.",
-          youtubeIds: ["Hy55Ij78amM", "O6rrsYHp1lg", "M3PsXWnRywU"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Hey Ram, Hey Ram,\nJag mein sachu tera naam.\nTu hi mata, tu hi pita hai,\nTu hi to hai Radha ka Shyam.", hindi: "हे राम, हे राम,\nजग में साँचो तेरो नाम।\nतू ही माता, तू ही पिता है,\nतू ही तो है राधा का श्याम।" }
-          ]
-        },
-        {
-          id: "aisi-lagi-lagan",
-          playlist: "elders",
-          title: "Aisi Lagi Lagan",
-          devanagari: "ऐसी लागी लगन",
-          artist: "Anup Jalota",
-          vibe: "Meera Bai's soulful classic with chai.",
-          youtubeIds: ["qKIvNveGE8U", "xvjtyvcNnTc", "4FwVitiSOe4"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Aisi laagi lagan, Meera ho gayi magan,\nWoh to gali gali Hari gun gaane lagi.", hindi: "ऐसी लागी लगन, मीरा हो गई मगन,\nवो तो गली गली हरि गुण गाने लगी।" }
-          ]
-        },
-        {
-          id: "hanuman-chalisa-original",
-          playlist: "elders",
-          title: "Shree Hanuman Chalisa (Original)",
-          devanagari: "श्री हनुमान चालीसा",
-          artist: "Hariharan & Gulshan Kumar",
-          vibe: "The timeless original every home knows by heart.",
-          youtubeIds: ["AETFvQonfV8", "LUx8wlA_dk8", "PlgIlN5gmQw"],
-          verses: [
-            { cue: "OPENING DOHA", hinglish: "Shri Guru Charan Saroj Raj, Nij Man Mukur Sudhaari,\nBaranau Raghuvar Bimal Jasu, Jo Daayaku Phal Chaari.", hindi: "श्री गुरु चरन सरोज रज, निज मन मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
-            { cue: "CHORUS", hinglish: "Jai Hanuman Gyan Gun Sagar,\nJai Kapis Tihun Lok Ujagar.", hindi: "जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥" }
-          ]
-        },
-        {
-          id: "shree-krishna-govind",
-          playlist: "elders",
-          title: "Shree Krishna Govind Hare Murari",
-          devanagari: "श्री कृष्ण गोविंद हरे मुरारी",
-          artist: "Ravindra Jain · Swasti Mehul",
-          vibe: "Gentle, comforting morning & evening prayer.",
-          youtubeIds: ["KA7UEiIelYA", "YutkSde3F3k", "rGaU0_v64OE"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Shree Krishna Govind Hare Murari,\nHey Nath Narayan Vasudeva.", hindi: "श्री कृष्ण गोविंद हरे मुरारी,\nहे नाथ नारायण वासुदेवा।" }
-          ]
-        },
-        {
-          id: "vaishnav-jan-to",
-          playlist: "elders",
-          title: "Vaishnav Jan To",
-          devanagari: "वैष्णव जन तो तेने कहिए",
-          artist: "Lata Mangeshkar · Narsinh Mehta",
-          vibe: "Quiet wisdom and compassion.",
-          youtubeIds: ["xipue67yfPQ", "ri7IPwgqE34", "5-OTLlB-DxE"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Vaishnav jan to tene kahiye je,\nPeed paraayi jaane re.", hindi: "वैष्णव जन तो तेने कहिए जे,\nपीड़ पराई जाणे रे।" }
-          ]
-        },
-        {
-          id: "raghupati-raghav",
-          playlist: "elders",
-          title: "Raghupati Raghav Raja Ram",
-          devanagari: "रघुपति राघव राजा राम",
-          artist: "Hari Om Sharan",
-          vibe: "Peaceful unity dhun for all ages.",
-          youtubeIds: ["D8awFx_qgQw", "Gtfufkz68KM", "nlTjtcyDgzI"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Raghupati Raghav Raja Ram,\nPatit Paavan Sita Ram.\nIshwar Allah tero naam,\nSabko sanmati de Bhagwan.", hindi: "रघुपति राघव राजा राम,\nपतित पावन सीताराम।\nईश्वर अल्ला तेरो नाम,\nसबको सन्मति दे भगवान।" }
-          ]
-        },
-        {
-          id: "om-jai-jagdish",
-          playlist: "elders",
-          title: "Om Jai Jagdish Hare",
-          devanagari: "ॐ जय जगदीश हरे",
-          artist: "Anuradha Paudwal",
-          vibe: "Evening diya & family aarti.",
-          youtubeIds: ["NE3SWh9_vR4", "3ucCEjXS9n8", "8bhRtllX75Q"],
-          verses: [
-            { cue: "AARTI", hinglish: "Om Jai Jagdish Hare, Swami Jai Jagdish Hare,\nBhakt jano ke sankat, kshan mein door kare.", hindi: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे,\nभक्त जनों के संकट, क्षण में दूर करे।" }
-          ]
-        },
-
-        /* ---------------- 4. KIDS & BAL BHAJANS ---------------- */
-        {
-          id: "aasman-ko-chukar",
-          playlist: "kids",
-          title: "Aasman Ko Chukar Dekha",
-          devanagari: "आसमान को छू कर देखा",
-          artist: "Daler Mehndi · Return of Hanuman",
-          vibe: "Super-fun Bal Hanuman anthem kids adore!",
-          youtubeIds: ["Abk7L9zmbG4", "uHz2ng84hFE", "Jc_j4VQFV3s"],
-          verses: [
-            { cue: "CHORUS · KIDS", hinglish: "Aasman ko chukar dekha, taaron ki kar li sawaari,\nChaand par bhi naache hum, ki toofano se yaari!", hindi: "आसमान को छू कर देखा, तारों की कर ली सवारी,\nचाँद पर भी नाचे हम, की तूफानों से यारी!" }
-          ]
-        },
-        {
-          id: "choti-choti-gaiya",
-          playlist: "kids",
-          title: "Choti Choti Gaiya Chote Chote Gwal",
-          devanagari: "छोटी छोटी गैया छोटे छोटे ग्वाल",
-          artist: "Little Krishna Bal Leela",
-          vibe: "Sweet, easy rhyme for little ones to sing.",
-          youtubeIds: ["56eNuoOVNQM", "dD651ALK8PU", "HfI5tK58pI4"],
-          verses: [
-            { cue: "CHORUS · KIDS", hinglish: "Choti choti gaiya, chote chote gwal,\nChoto so mero Madan Gopal!", hindi: "छोटी छोटी गैया, छोटे छोटे ग्वाल,\nछोटो सो मेरो मदन गोपाल!" },
-            { cue: "VERSE", hinglish: "Aage aage gaiya, peeche peeche gwal,\nBeech mein mero Madan Gopal.", hindi: "आगे आगे गैया, पीछे पीछे ग्वाल,\nबीच में मेरो मदन गोपाल।" }
-          ]
-        },
-        {
-          id: "yashomati-maiya",
-          playlist: "kids",
-          title: "Yashomati Maiya Se Bole Nandlala",
-          devanagari: "यशोमती मैया से बोले नंदलाला",
-          artist: "Lata Mangeshkar & Manna Dey",
-          vibe: "Playful story of little Kanha & Maiya.",
-          youtubeIds: ["8e7e0RArZq8", "9EDRLKt1vik", "RIYVVqu2XY4"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Yashomati maiya se bole Nandlala,\nRadha kyun gori, main kyun kaala?", hindi: "यशोमती मैया से बोले नंदलाला,\nराधा क्यों गोरी, मैं क्यों काला?" }
-          ]
-        },
-        {
-          id: "bada-natkhat-hai",
-          playlist: "kids",
-          title: "Bada Natkhat Hai Re Krishna",
-          devanagari: "बड़ा नटखट है रे कृष्ण कन्हैया",
-          artist: "Lata Mangeshkar",
-          vibe: "Playful mischievous Little Krishna classic.",
-          youtubeIds: ["UnIeS_oxfuM", "g8siENrpCiA", "qLu5Nw6WKCI"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Bada natkhat hai re Krishna Kanhaiya,\nKa kare Yashoda maiya!", hindi: "बड़ा नटखट है रे कृष्ण कन्हैया,\nका करे यशोदा मैया!" }
-          ]
-        },
-        {
-          id: "jai-ganesh-deva",
-          playlist: "kids",
-          title: "Jai Ganesh Deva Aarti",
-          devanagari: "जय गणेश जय गणेश देवा",
-          artist: "Anuradha Paudwal",
-          vibe: "Simple, cheerful Ganesh aarti every child loves.",
-          youtubeIds: ["Yuex2EnsGiY", "mI83z5Se86s", "OCSoEm8h5iM"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Jai Ganesh, Jai Ganesh, Jai Ganesh Deva,\nMata jaki Parvati, pita Mahadeva.\nLaddooan ka bhog lage, sant kare seva!", hindi: "जय गणेश, जय गणेश, जय गणेश देवा,\nमाता जाकी पार्वती, पिता महादेवा।\nलड्डुअन का भोग लगे, संत करें सेवा!" }
-          ]
-        },
-        {
-          id: "itni-shakti",
-          playlist: "kids",
-          title: "Itni Shakti Hame Dena Data",
-          devanagari: "इतनी शक्ति हमें देना दाता",
-          artist: "Morning School Prayer",
-          vibe: "Beloved prayer for kindness & courage.",
-          youtubeIds: ["L9sqs4kJfO8", "dorYNqCxh3Y", "plb1tRnBIs0"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Itni shakti hame dena data,\nMan ka vishwas kamzor ho na.\nHum chalein nek raste pe humse,\nBhool kar bhi koi bhool ho na.", hindi: "इतनी शक्ति हमें देना दाता,\nमन का विश्वास कमज़ोर हो ना।\nहम चलें नेक रस्ते पे हमसे,\nभूल कर भी कोई भूल हो ना।" }
-          ]
-        },
-        {
-          id: "tumhi-ho-mata",
-          playlist: "kids",
-          title: "Tumhi Ho Mata Pita Tumhi Ho",
-          devanagari: "तुम्ही हो माता पिता तुम्ही हो",
-          artist: "Lata Mangeshkar · Morning Prayer",
-          vibe: "Gentle bedtime & morning family prayer.",
-          youtubeIds: ["NIBQ0X24wUY", "4Ihmzg8T1h0", "ddGhtm69ug4"],
-          verses: [
-            { cue: "CHORUS", hinglish: "Tumhi ho mata, pita tumhi ho,\nTumhi ho bandhu, sakha tumhi ho.", hindi: "तुम्ही हो माता, पिता तुम्ही हो,\nतुम्ही हो बंधु, सखा तुम्ही हो।" }
-          ]
-        }
-      ];
+      var PLAYLISTS = window.SANGAT_PLAYLISTS || [];
+      var CURATED_SONGS = window.SANGAT_CURATED_SONGS || [];
 
       function safeGet(key, fallback) {
         try {
@@ -829,7 +470,9 @@
 
       var state = {
         activePlaylist: "remix",
+        activeMood: "all",
         sheetFilter: "remix",
+        sheetMood: "all",
         songId: CURATED_SONGS[0].id,
         playing: false,
         lang: safeGet("sangat_lang", "hinglish"),
@@ -856,17 +499,31 @@
 
       function getPlaylistMeta(pid) {
         if (pid === "favorites") {
-          return { id: "favorites", label: "Saved ♥", fullLabel: "Saved Favorites", quote: "Your handpicked bhajans, always one tap away." };
+          return { id: "favorites", label: "Saved ♥", fullLabel: "Saved Favorites", quote: "Your handpicked bhajans, always one tap away.", moods: [] };
         }
         return PLAYLISTS.find(function (p) { return p.id === pid; }) || PLAYLISTS[0];
       }
 
-      function getPlaylistSongs(pid) {
-        if (pid === "all") return allSongs;
-        if (pid === "favorites") {
-          return allSongs.filter(function (s) { return favoriteIds.indexOf(s.id) !== -1; });
+      function getMoodLabel(pid, moodId) {
+        if (!moodId || moodId === "all") return "";
+        var meta = getPlaylistMeta(pid);
+        var moods = (meta && meta.moods) ? meta.moods : [];
+        var hit = moods.find(function (m) { return m.id === moodId; });
+        return hit ? hit.label : "";
+      }
+
+      function getPlaylistSongs(pid, moodId) {
+        var list;
+        if (pid === "all") list = allSongs;
+        else if (pid === "favorites") {
+          list = allSongs.filter(function (s) { return favoriteIds.indexOf(s.id) !== -1; });
+        } else {
+          list = allSongs.filter(function (s) { return s.playlist === pid; });
         }
-        return allSongs.filter(function (s) { return s.playlist === pid; });
+        if (moodId && moodId !== "all" && pid !== "all" && pid !== "favorites") {
+          list = list.filter(function (s) { return s.mood === moodId; });
+        }
+        return list;
       }
 
       function isFav(songId) {
@@ -933,7 +590,7 @@
       }
 
       function currentSong() {
-        return allSongs.find(function (s) { return s.id === state.songId; }) || getPlaylistSongs(state.activePlaylist)[0] || allSongs[0];
+        return allSongs.find(function (s) { return s.id === state.songId; }) || getPlaylistSongs(state.activePlaylist, state.activeMood)[0] || allSongs[0];
       }
 
       function activeVid(song, attempt) {
@@ -981,10 +638,40 @@
         });
       }
 
+      function renderMoodStrip() {
+        var strip = document.getElementById("moodStrip");
+        if (!strip) return;
+        var meta = getPlaylistMeta(state.activePlaylist);
+        var moods = (meta && meta.moods) ? meta.moods : [];
+        if (!moods.length) {
+          strip.innerHTML = "";
+          strip.classList.add("hidden");
+          return;
+        }
+        strip.classList.remove("hidden");
+        var items = [{ id: "all", label: "All " + meta.label }].concat(moods);
+        strip.innerHTML = items.map(function (m) {
+          var active = state.activeMood === m.id;
+          var count = getPlaylistSongs(state.activePlaylist, m.id).length;
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-mood="' + m.id + '" ' +
+            'class="mood-btn px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer transition-colors ' +
+            (active ? "bg-[#f5b942]/25 text-[#ffd9a0] border border-[#f5b942]/60 font-semibold" : "bg-black/40 text-[#fff1df]/75 border border-white/12 hover:border-[#f5b942]/45 hover:text-[#fffaf2]") + '">' +
+            esc(m.label) + ' <span class="opacity-65 font-mono-num">(' + count + ')</span></button>';
+        }).join("");
+
+        Array.prototype.forEach.call(strip.querySelectorAll(".mood-btn"), function (btn) {
+          btn.addEventListener("click", function () {
+            switchMood(btn.getAttribute("data-mood"), state.playing);
+          });
+        });
+      }
+
       function switchPlaylist(plId, autoPlay) {
         state.activePlaylist = plId;
+        state.activeMood = "all";
         state.sheetFilter = plId;
-        var list = getPlaylistSongs(plId);
+        state.sheetMood = "all";
+        var list = getPlaylistSongs(plId, "all");
         if (list.length) {
           selectSongById(list[0].id, autoPlay);
         } else {
@@ -997,16 +684,33 @@
         if (!autoPlay) setHint(meta.fullLabel + " — press Play");
       }
 
+      function switchMood(moodId, autoPlay) {
+        state.activeMood = moodId || "all";
+        state.sheetFilter = state.activePlaylist;
+        state.sheetMood = state.activeMood;
+        var list = getPlaylistSongs(state.activePlaylist, state.activeMood);
+        if (list.length) {
+          selectSongById(list[0].id, autoPlay);
+        } else {
+          updatePlayerUI();
+        }
+        var meta = getPlaylistMeta(state.activePlaylist);
+        var moodLbl = getMoodLabel(state.activePlaylist, state.activeMood);
+        if (!autoPlay) setHint((moodLbl ? meta.label + " · " + moodLbl : meta.fullLabel) + " — press Play");
+      }
+
       function updatePlayerUI() {
         var song = currentSong();
         var plMeta = getPlaylistMeta(state.activePlaylist);
-        var plSongs = getPlaylistSongs(state.activePlaylist);
+        var plSongs = getPlaylistSongs(state.activePlaylist, state.activeMood);
+        var moodLbl = getMoodLabel(song.playlist, song.mood);
+        var activeMoodLbl = getMoodLabel(state.activePlaylist, state.activeMood);
         var vid = activeVid(song, 0);
 
         document.getElementById("trackTitle").textContent = song.title;
-        document.getElementById("trackArtist").textContent = (song.artist || "Added by you") + " · " + plMeta.label;
+        document.getElementById("trackArtist").textContent = (song.artist || "Added by you") + " · " + getPlaylistMeta(song.playlist).label + (moodLbl ? " · " + moodLbl : "");
         document.getElementById("vibeQuote").textContent = song.vibe || plMeta.quote;
-        document.getElementById("pillPlaylistLabel").textContent = plMeta.label;
+        document.getElementById("pillPlaylistLabel").textContent = activeMoodLbl ? activeMoodLbl : plMeta.label;
         document.getElementById("playlistCount").textContent = String(plSongs.length);
         document.getElementById("pillYoutubeLink").href = vid
           ? "https://www.youtube.com/watch?v=" + encodeURIComponent(vid)
@@ -1026,6 +730,7 @@
         document.getElementById("lyricsPlayBtn").textContent = state.playing ? "Pause" : "Play";
 
         renderStationStrip();
+        renderMoodStrip();
         renderLyrics();
         renderPlaylistSheet();
         renderCast();
@@ -1219,7 +924,10 @@
         var found = allSongs.find(function (s) { return s.id === songId; });
         if (!found) return;
         state.songId = found.id;
-        state.activePlaylist = found.playlist;
+        if (state.activePlaylist !== "favorites" && state.activePlaylist !== found.playlist) {
+          state.activePlaylist = found.playlist;
+          state.activeMood = "all";
+        }
         state.attemptIdx = 0;
         state.castIdx = 0;
         updateProgress(0, 0);
@@ -1234,7 +942,7 @@
       }
 
       function stepSong(delta, forcePlay) {
-        var list = getPlaylistSongs(state.activePlaylist);
+        var list = getPlaylistSongs(state.activePlaylist, state.activeMood);
         if (!list.length) return;
         var curIdx = list.findIndex(function (s) { return s.id === state.songId; });
         if (curIdx < 0) curIdx = 0;
@@ -1268,7 +976,7 @@
       function renderPlaylistSheet() {
         var tabs = [{ id: "all", label: "All (" + allSongs.length + ")" }].concat(
           PLAYLISTS.map(function (p) {
-            return { id: p.id, label: p.label + " (" + getPlaylistSongs(p.id).length + ")" };
+            return { id: p.id, label: p.label + " (" + getPlaylistSongs(p.id, "all").length + ")" };
           }),
           [{ id: "favorites", label: "Saved ♥ (" + favoriteIds.length + ")" }]
         );
@@ -1284,31 +992,64 @@
         Array.prototype.forEach.call(tabBar.querySelectorAll(".sheet-tab-btn"), function (btn) {
           btn.addEventListener("click", function () {
             state.sheetFilter = btn.getAttribute("data-filter");
+            state.sheetMood = "all";
             renderPlaylistSheet();
           });
         });
 
-        var list = getPlaylistSongs(state.sheetFilter);
+        var moodBar = document.getElementById("sheetMoodTabs");
+        var catMeta = (state.sheetFilter !== "all" && state.sheetFilter !== "favorites") ? getPlaylistMeta(state.sheetFilter) : null;
+        var moods = (catMeta && catMeta.moods) ? catMeta.moods : [];
+        if (moodBar) {
+          if (moods.length) {
+            moodBar.classList.remove("hidden");
+            var mTabs = [{ id: "all", label: "All Moods" }].concat(moods);
+            moodBar.innerHTML = mTabs.map(function (m) {
+              var active = state.sheetMood === m.id;
+              var cnt = getPlaylistSongs(state.sheetFilter, m.id).length;
+              return '<button type="button" role="tab" aria-selected="' + active + '" data-sheet-mood="' + m.id + '" ' +
+                'class="sheet-mood-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ' +
+                (active ? "bg-[#f5b942]/25 text-[#ffd9a0] border border-[#f5b942]/60 font-semibold" : "bg-white/5 text-white/70 border border-white/10 hover:bg-white/15") + '">' +
+                esc(m.label) + ' (' + cnt + ')</button>';
+            }).join("");
+            Array.prototype.forEach.call(moodBar.querySelectorAll(".sheet-mood-btn"), function (btn) {
+              btn.addEventListener("click", function () {
+                state.sheetMood = btn.getAttribute("data-sheet-mood");
+                renderPlaylistSheet();
+              });
+            });
+          } else {
+            moodBar.innerHTML = "";
+            moodBar.classList.add("hidden");
+          }
+        }
+
+        var list = getPlaylistSongs(state.sheetFilter, state.sheetMood);
+        var moodLbl = getMoodLabel(state.sheetFilter, state.sheetMood);
         var sub = state.sheetFilter === "all"
           ? "All " + allSongs.length + " bhajans across every playlist"
-          : getPlaylistMeta(state.sheetFilter).fullLabel;
+          : (catMeta ? catMeta.fullLabel + (moodLbl ? " · " + moodLbl : "") : getPlaylistMeta(state.sheetFilter).fullLabel);
         document.getElementById("playlistSubhead").textContent = sub;
 
         if (!list.length) {
-          document.getElementById("playlistBody").innerHTML = '<div class="px-4 py-8 text-center text-xs text-white/60">No saved bhajans yet. Tap ♡ Save on any track to build your Favorites list.</div>';
+          document.getElementById("playlistBody").innerHTML = '<div class="px-4 py-8 text-center text-xs text-white/60">No bhajans in this filter yet. Tap ♡ Save on any track to build your Favorites list.</div>';
           return;
         }
 
         document.getElementById("playlistBody").innerHTML = list.map(function (s, i) {
           var active = s.id === state.songId;
           var plLabel = getPlaylistMeta(s.playlist).label;
+          var sMood = getMoodLabel(s.playlist, s.mood);
+          var metaSuffix = (state.sheetFilter === "all" || state.sheetFilter === "favorites")
+            ? " · " + plLabel + (sMood ? " · " + sMood : "")
+            : (sMood && state.sheetMood === "all" ? " · " + sMood : "");
           var favMark = isFav(s.id) ? '<span class="text-xs text-[#f5b942] shrink-0" title="Saved">♥</span>' : '';
           return '<button type="button" data-song-id="' + esc(s.id) + '" class="song-row w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ' +
             (active ? "bg-[#d94e1f]/20 border border-[#d94e1f]/50" : "hover:bg-white/10 border border-transparent") + '">' +
             '<span class="font-mono-num text-xs w-6 shrink-0 ' + (active ? "text-[#f5b942] font-bold" : "text-white/45") + '">' + String(i + 1).padStart(2, "0") + '</span>' +
             '<span class="min-w-0 flex-1">' +
               '<span class="block text-sm font-semibold text-[#fffaf2] truncate">' + esc(s.title) + '</span>' +
-              '<span class="block text-xs text-white/60 truncate">' + esc(s.artist || "Added by you") + (state.sheetFilter === "all" || state.sheetFilter === "favorites" ? " · " + esc(plLabel) : "") + '</span>' +
+              '<span class="block text-xs text-white/60 truncate">' + esc(s.artist || "Added by you") + esc(metaSuffix) + '</span>' +
             '</span>' +
             favMark +
             (active && state.playing ? '<span class="text-xs font-semibold text-[#f5b942] shrink-0">Playing</span>' : '') +
@@ -1317,6 +1058,10 @@
 
         Array.prototype.forEach.call(document.querySelectorAll(".song-row"), function (btn) {
           btn.addEventListener("click", function () {
+            if (state.sheetFilter !== "all") {
+              state.activePlaylist = state.sheetFilter;
+              state.activeMood = state.sheetMood || "all";
+            }
             selectSongById(btn.getAttribute("data-song-id"), true);
             closeSheet("playlistSheet");
           });
@@ -1336,6 +1081,7 @@
       function openSheet(id) {
         if (id === "playlistSheet") {
           state.sheetFilter = state.activePlaylist;
+          state.sheetMood = state.activeMood;
           renderPlaylistSheet();
         }
         document.getElementById(id).classList.remove("hidden");
