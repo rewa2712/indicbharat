@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>कथा · Indic Stories — Hindi &amp; English Tales | Indic Bharat</title>
-  <meta name="description" content="Read or listen to 12 timeless Indian stories in Hindi (हिन्दी) and English — Panchatantra fables, interactive Vikram & Betaal riddles, Birbal & Tenali Rama folk tales, and Indian epics — with Indian Female & Male narration." />
+  <title>कथा · Indic Stories — 24 Hindi &amp; English Tales | Indic Bharat</title>
+  <meta name="description" content="Read or listen to 24 timeless Indian stories in Hindi (हिन्दी), English, or Side-by-Side — Panchatantra, Vikram & Betaal riddles, Folk Tales, Epics, Saints & Bhakti, Jataka Tales, and Great Indians." />
   <link rel="canonical" href="https://www.indicbharat.com/stories/" />
-  <meta property="og:title" content="कथा · Indic Stories (हिन्दी &amp; English) — Indic Bharat" />
-  <meta property="og:description" content="12 timeless Indian stories in Hindi & English with Indian Female & Male audio narration, adjustable elder-friendly text size, and interactive Vikram & Betaal riddles." />
+  <meta property="og:title" content="कथा · Indic Stories (24 Hindi &amp; English Tales) — Indic Bharat" />
+  <meta property="og:description" content="24 timeless Indian stories with custom hand-painted illustrations, Indian Female & Male narration, Warm Parchment mode, Bedtime Sleep Timer, and Kids Quizzes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.indicbharat.com/stories/" />
   <meta name="theme-color" content="#120b08" />
@@ -22,6 +22,7 @@
       --ink: #fffaf2;
       --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
       --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Kohinoor Devanagari", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -40,14 +41,19 @@
       letter-spacing: -0.015em;
     }
 
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
     .stage-scrim {
       background:
-        radial-gradient(circle at 50% 25%, rgba(20, 12, 8, 0.36) 0%, rgba(15, 9, 6, 0.78) 60%, rgba(12, 7, 5, 0.94) 100%),
+        radial-gradient(circle at 50% 25%, rgba(20, 12, 8, 0.36) 0%, rgba(15, 9, 6, 0.8) 60%, rgba(12, 7, 5, 0.94) 100%),
         linear-gradient(180deg, rgba(16, 10, 7, 0.65) 0%, rgba(16, 10, 7, 0.42) 35%, rgba(12, 7, 5, 0.94) 100%);
     }
 
     .glass-card {
-      background: rgba(22, 14, 10, 0.72);
+      background: rgba(22, 14, 10, 0.74);
       border: 1px solid rgba(255, 236, 210, 0.16);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -57,15 +63,49 @@
     .glass-card:hover {
       transform: translateY(-2px);
       border-color: rgba(245, 185, 66, 0.48);
-      background: rgba(28, 18, 12, 0.82);
+      background: rgba(28, 18, 12, 0.84);
     }
 
     .glass-panel {
-      background: rgba(20, 13, 9, 0.92);
+      background: rgba(20, 13, 9, 0.94);
       border: 1px solid rgba(255, 236, 210, 0.16);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
+      transition: background-color 200ms ease, color 200ms ease;
     }
+
+    /* Warm Parchment Reader Theme for Elders & Daylight Reading */
+    .reader-parchment {
+      background: #fbf5e8 !important;
+      color: #241710 !important;
+      border-color: rgba(166, 114, 62, 0.28) !important;
+    }
+    .reader-parchment .parch-header,
+    .reader-parchment .parch-toolbar,
+    .reader-parchment .parch-footer {
+      background: #f3e8d2 !important;
+      border-color: rgba(120, 74, 34, 0.18) !important;
+    }
+    .reader-parchment .parch-title { color: #241710 !important; }
+    .reader-parchment .parch-sub { color: #9c3814 !important; }
+    .reader-parchment .parch-muted { color: #6b5344 !important; }
+    .reader-parchment .parch-prose { color: #2b1b12 !important; }
+    .reader-parchment .parch-box {
+      background: rgba(186, 124, 62, 0.11) !important;
+      border-color: rgba(166, 114, 62, 0.28) !important;
+    }
+    .reader-parchment .parch-btn {
+      background: rgba(36, 23, 16, 0.08) !important;
+      color: #241710 !important;
+      border-color: rgba(36, 23, 16, 0.16) !important;
+    }
+    .reader-parchment .parch-btn:hover { background: rgba(36, 23, 16, 0.15) !important; }
+    .reader-parchment .parch-select {
+      background: #efe2c8 !important;
+      color: #241710 !important;
+      border-color: rgba(36, 23, 16, 0.2) !important;
+    }
+    .reader-parchment .parch-dual-hi { color: #7a2c10 !important; }
 
     .glass-chip {
       background: rgba(22, 14, 10, 0.58);
@@ -100,17 +140,17 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .story-prose p {
-      margin-bottom: 1.15em;
+      margin-bottom: 1.1em;
       line-height: 1.85;
     }
     .story-prose.is-en p:first-child::first-letter {
       font-family: var(--font-display);
-      font-size: 2.6em;
+      font-size: 2.5em;
       line-height: 0.9;
       float: left;
       padding-right: 0.18em;
       padding-top: 0.06em;
-      color: #f5b942;
+      color: #d94e1f;
       font-weight: 700;
     }
   </style>
@@ -137,36 +177,35 @@
     </header>
 
     <!-- Main Catalog Container -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       <!-- Hero Intro + Top Language Switcher -->
       <section class="text-center max-w-2xl mx-auto space-y-3">
         <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#f5b942]">
-          कथा · Bedtime &amp; Chai-Time Tales
+          कथा · 24 Illustrated Indian Tales
         </p>
         <h1 id="pageHeading" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#fffaf2] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
           Indic Stories
         </h1>
         <p id="pageSubhead" class="text-sm sm:text-base text-[#fff1df]/82 leading-relaxed">
-          Timeless Panchatantra fables, interactive Vikram &amp; Betaal riddles, Birbal &amp; Tenali Rama wit, and epics — in both हिन्दी and English, with Indian Female &amp; Male narration.
+          Panchatantra, Vikram &amp; Betaal, Folk Tales, Epics, Saints &amp; Bhakti, Jataka Tales &amp; Great Indians — read in English, हिन्दी, or Both with Indian Female &amp; Male narration.
         </p>
 
         <!-- Primary Language Toggle -->
         <div class="pt-1 flex justify-center">
           <div class="inline-flex items-center rounded-full glass-chip p-1 text-xs" role="group" aria-label="Story language">
-            <button id="topLangEn" type="button" class="px-4 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">English</button>
-            <button id="topLangHi" type="button" class="px-4 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">हिन्दी</button>
+            <button id="topLangEn" type="button" class="px-3.5 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">English</button>
+            <button id="topLangHi" type="button" class="px-3.5 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">हिन्दी</button>
+            <button id="topLangBoth" type="button" class="px-3.5 py-1.5 rounded-full font-semibold transition-colors cursor-pointer">Both</button>
           </div>
         </div>
       </section>
 
       <!-- Filter & Search Bar -->
-      <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3" aria-label="Filter stories">
-        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0" role="tablist"></div>
+      <section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3" aria-label="Filter stories">
+        <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist"></div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <div class="relative flex-1 md:w-56">
-            <input id="storySearch" type="search" placeholder="Search tales or morals..." aria-label="Search stories" class="w-full px-3.5 py-2 rounded-full text-xs bg-[#160e0a]/80 border border-[#ffecd2]/20 text-[#fffaf2] placeholder:text-[#fff1df]/45 focus:outline-none focus:border-[#f5b942]" />
-          </div>
+          <input id="storySearch" type="search" placeholder="Search tales or morals..." aria-label="Search stories" class="flex-1 lg:w-52 px-3.5 py-2 rounded-full text-xs bg-[#160e0a]/80 border border-[#ffecd2]/20 text-[#fffaf2] placeholder:text-[#fff1df]/45 focus:outline-none focus:border-[#f5b942]" />
           <button id="surpriseBtn" type="button" class="btn-saffron px-4 py-2 rounded-full text-xs font-semibold shrink-0 cursor-pointer">
             Surprise Me
           </button>
@@ -175,127 +214,155 @@
 
       <!-- Progress Summary -->
       <div class="flex items-center justify-between text-xs text-[#fff1df]/65 px-1">
-        <span id="storyCountLabel">Showing 12 tales</span>
-        <span id="readProgressLabel">0 of 12 read</span>
+        <span id="storyCountLabel">Showing 24 tales</span>
+        <span id="readProgressLabel">0 of 24 read</span>
       </div>
 
       <!-- Story Cards Grid -->
-      <section id="storyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" aria-label="Story library"></section>
+      <section id="storyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Story library"></section>
     </main>
 
     <!-- Footer -->
     <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#fff1df]/50">
       <span>www.indicbharat.com/stories</span>
-      <span>Tap any story to read or listen in हिन्दी or English</span>
+      <span>Read in English, हिन्दी, or Side-by-Side · Listen with Indian voices</span>
     </footer>
   </div>
 
   <!-- Full-Screen Story Reader Modal -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <div class="glass-panel w-full max-w-3xl h-[94dvh] sm:h-auto sm:max-h-[90dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/78 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div id="readerShell" class="glass-panel w-full max-w-3xl h-[94dvh] sm:h-auto sm:max-h-[92dvh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
       <!-- Reading Progress Bar -->
       <div class="h-1 w-full bg-white/10 shrink-0">
         <div id="readerProgress" class="h-full bg-[#f5b942] transition-all duration-150" style="width: 0%"></div>
       </div>
 
       <!-- Reader Top Header -->
-      <div class="px-5 sm:px-7 py-4 border-b border-white/10 flex items-start justify-between gap-3 shrink-0">
+      <div class="parch-header px-5 sm:px-7 py-3.5 border-b border-white/10 flex items-start justify-between gap-3 shrink-0">
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5b942]">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5b942] parch-sub">
             <span id="readerCategory">Panchatantra</span>
             <span aria-hidden="true">·</span>
-            <span id="readerReadTime" class="text-[#fff1df]/65">3 min read</span>
+            <span id="readerReadTime" class="text-[#fff1df]/65 parch-muted">3 min read</span>
           </div>
-          <h2 id="readerTitle" class="font-display text-xl sm:text-2xl font-bold text-[#fffaf2] mt-1 leading-snug"></h2>
-          <p id="readerSubtitle" class="text-xs text-[#ffd9a0]/85 mt-0.5"></p>
+          <h2 id="readerTitle" class="parch-title font-display text-xl sm:text-2xl font-bold text-[#fffaf2] mt-0.5 leading-snug"></h2>
+          <p id="readerSubtitle" class="parch-sub text-xs text-[#ffd9a0]/85 mt-0.5"></p>
         </div>
-        <button id="closeReaderBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0 cursor-pointer" aria-label="Close reader">✕</button>
+        <button id="closeReaderBtn" type="button" class="parch-btn w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] inline-flex items-center justify-center text-sm shrink-0 cursor-pointer" aria-label="Close reader">✕</button>
       </div>
 
-      <!-- Reader Toolbar: Language, Indian Female/Male Narration, Font Size, Bookmark, Share -->
-      <div class="px-5 sm:px-7 py-3 border-b border-white/10 bg-black/25 space-y-2.5 shrink-0">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
+      <!-- Reader Toolbar -->
+      <div class="parch-toolbar px-5 sm:px-7 py-2.5 border-b border-white/10 bg-black/25 space-y-2 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Audio Controls -->
+          <div class="flex flex-wrap items-center gap-1.5">
             <button id="speakBtn" type="button" class="btn-saffron px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
               <span id="speakIcon" aria-hidden="true">▶</span>
               <span id="speakLabel">Listen</span>
             </button>
-            <button id="stopSpeakBtn" type="button" class="hidden px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer">
+            <button id="stopSpeakBtn" type="button" class="hidden parch-btn px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer">
               Stop
             </button>
 
-            <!-- Language Toggle inside Reader -->
-            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Story language">
-              <button id="readerLangEn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer">EN</button>
-              <button id="readerLangHi" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer">हिन्दी</button>
+            <!-- Language Toggle -->
+            <div class="parch-btn inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Story language">
+              <button id="readerLangEn" type="button" class="px-2 py-1 rounded-full font-medium cursor-pointer">EN</button>
+              <button id="readerLangHi" type="button" class="px-2 py-1 rounded-full font-medium cursor-pointer">हिन्दी</button>
+              <button id="readerLangBoth" type="button" class="px-2 py-1 rounded-full font-medium cursor-pointer">Both</button>
             </div>
 
             <!-- Indian Female / Male Narrator Toggle -->
-            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Narrator voice">
-              <button id="voiceFemaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="true" title="Indian Female narrator">Female</button>
-              <button id="voiceMaleBtn" type="button" class="px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer" aria-pressed="false" title="Indian Male narrator">Male</button>
+            <div class="parch-btn inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Narrator voice">
+              <button id="voiceFemaleBtn" type="button" class="px-2 py-1 rounded-full font-medium cursor-pointer" aria-pressed="true" title="Indian Female narrator">Female</button>
+              <button id="voiceMaleBtn" type="button" class="px-2 py-1 rounded-full font-medium cursor-pointer" aria-pressed="false" title="Indian Male narrator">Male</button>
             </div>
 
-            <select id="speechRate" aria-label="Narration speed" class="px-2.5 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none focus:border-[#f5b942]">
-              <option value="0.85">0.85x Calm</option>
-              <option value="1" selected>1.0x Normal</option>
-              <option value="1.15">1.15x Brisk</option>
+            <select id="speechRate" aria-label="Narration speed" class="parch-select px-2 py-1.5 rounded-full text-xs bg-[#261812] border border-white/15 text-[#fffaf2] focus:outline-none">
+              <option value="0.85">0.85x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
             </select>
+
+            <button id="sleepTimerBtn" type="button" class="parch-btn px-2.5 py-1.5 rounded-full text-xs font-medium font-mono-num bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" title="Bedtime Sleep Timer (15m / 30m / 45m / Off)">
+              🌙 Sleep
+            </button>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <div class="inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Text size">
-              <button id="fontDownBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] cursor-pointer" title="Smaller text">A-</button>
-              <button id="fontResetBtn" type="button" class="px-2 py-1 rounded-full hover:bg-white/15 text-[#fff1df]/75 cursor-pointer" title="Default text">A</button>
-              <button id="fontUpBtn" type="button" class="px-2.5 py-1 rounded-full hover:bg-white/15 text-[#fffaf2] font-semibold cursor-pointer" title="Larger text">A+</button>
-            </div>
-            <button id="bookmarkBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" aria-pressed="false" title="Save story">
-              ♡ Save
+          <!-- Reading Controls: Parchment Mode, Font Size, Video, Bookmark -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="themeToggleBtn" type="button" class="parch-btn px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" title="Toggle Warm Parchment / Dark reading mode">
+              ☀ Paper
             </button>
-            <button id="shareStoryBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" title="Copy story link">
-              Share
+            <div class="parch-btn inline-flex items-center rounded-full bg-white/10 p-0.5 text-xs" role="group" aria-label="Text size">
+              <button id="fontDownBtn" type="button" class="px-2 py-1 rounded-full hover:bg-white/15 cursor-pointer" title="Smaller text">A-</button>
+              <button id="fontUpBtn" type="button" class="px-2 py-1 rounded-full hover:bg-white/15 font-semibold cursor-pointer" title="Larger text">A+</button>
+            </div>
+            <a id="watchKathaLink" href="#" target="_blank" rel="noopener noreferrer" class="parch-btn px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#ffd9a0] no-underline" title="Watch animated Katha on YouTube">
+              ▶ Katha ↗
+            </a>
+            <button id="bookmarkBtn" type="button" class="parch-btn px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 text-[#fffaf2] cursor-pointer" aria-pressed="false">
+              ♡
             </button>
           </div>
         </div>
 
-        <!-- Audio Scrubber Row (shown while playing/paused) -->
-        <div id="audioBar" class="hidden flex items-center gap-2.5 text-[11px] font-mono text-[#fff1df]/75 pt-0.5">
+        <!-- Audio Scrubber Row -->
+        <div id="audioBar" class="hidden flex items-center gap-2.5 text-[11px] font-mono-num text-[#fff1df]/75 parch-muted pt-0.5">
           <span id="audioCur" class="w-9 shrink-0">0:00</span>
-          <input id="audioSeek" type="range" min="0" max="100" value="0" aria-label="Seek narration position" class="flex-1 accent-[#f5b942] cursor-pointer h-1.5" />
+          <input id="audioSeek" type="range" min="0" max="100" value="0" aria-label="Seek narration position" class="flex-1 accent-[#d94e1f] cursor-pointer h-1.5" />
           <span id="audioDur" class="w-9 shrink-0 text-right">0:00</span>
         </div>
       </div>
 
       <!-- Scrollable Story Body -->
-      <div id="readerScroll" class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-6">
-        <article id="readerBody" class="story-prose text-[#fff6ea]/92"></article>
+      <div id="readerScroll" class="flex-1 overflow-y-auto px-5 sm:px-8 py-5 space-y-6">
+        <!-- Hand-Painted Chapter Banner -->
+        <div class="relative h-40 sm:h-48 rounded-2xl overflow-hidden border border-white/10">
+          <img id="readerBannerImg" src="../assets/stories-katha.jpg" alt="Storybook chapter illustration" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Story Paragraphs -->
+        <article id="readerBody" class="story-prose parch-prose text-[#fff6ea]/92"></article>
 
         <!-- Interactive Vikram & Betaal Riddle Box -->
-        <section id="riddleBox" class="hidden rounded-2xl p-5 bg-[#d94e1f]/12 border border-[#f5b942]/35 space-y-4">
+        <section id="riddleBox" class="hidden parch-box rounded-2xl p-5 bg-[#d94e1f]/12 border border-[#f5b942]/35 space-y-4">
           <div class="space-y-1">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Betaal's Riddle · बेताल का प्रश्न</p>
-            <p id="riddleQuestion" class="font-display text-lg font-bold text-[#fffaf2]"></p>
+            <p class="parch-sub text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Betaal's Riddle · बेताल का प्रश्न</p>
+            <p id="riddleQuestion" class="parch-title font-display text-lg font-bold text-[#fffaf2]"></p>
           </div>
           <div id="riddleOptions" class="grid grid-cols-1 gap-2"></div>
-          <div id="riddleVerdict" class="hidden rounded-xl p-4 bg-black/35 border border-[#f5b942]/25 space-y-1.5">
-            <p id="riddleVerdictLabel" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]">King Vikramaditya's Verdict</p>
-            <p id="riddleAnswerText" class="text-sm text-[#fff1df]/90 leading-relaxed"></p>
+          <div id="riddleVerdict" class="hidden parch-box rounded-xl p-4 bg-black/35 border border-[#f5b942]/25 space-y-1.5">
+            <p id="riddleVerdictLabel" class="parch-sub text-xs font-semibold uppercase tracking-[0.16em] text-[#f5b942]">King Vikramaditya's Verdict</p>
+            <p id="riddleAnswerText" class="parch-prose text-sm text-[#fff1df]/90 leading-relaxed"></p>
           </div>
         </section>
 
+        <!-- Interactive Kids & Family Story Quiz Box -->
+        <section id="quizBox" class="hidden parch-box rounded-2xl p-5 bg-[#d94e1f]/10 border border-[#f5b942]/30 space-y-3.5">
+          <div class="space-y-1">
+            <p class="parch-sub text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Story Check · कहानी प्रश्नोत्तरी</p>
+            <p id="quizQuestion" class="parch-title font-display text-base sm:text-lg font-bold text-[#fffaf2]"></p>
+          </div>
+          <div id="quizOptions" class="grid grid-cols-1 gap-2"></div>
+        </section>
+
         <!-- Moral & Sanskrit Subhashita Box -->
-        <section class="rounded-2xl p-5 bg-white/[0.05] border border-[#ffecd2]/15 space-y-2.5">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Essence &amp; Moral · सार</p>
-          <p id="readerSubhashita" class="text-base sm:text-lg font-medium text-[#ffd9a0]"></p>
-          <p id="readerMoral" class="text-sm text-[#fff1df]/85 leading-relaxed"></p>
+        <section class="parch-box rounded-2xl p-5 bg-white/[0.05] border border-[#ffecd2]/15 space-y-2.5">
+          <p class="parch-sub text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5b942]">Essence &amp; Moral · सार</p>
+          <p id="readerSubhashita" class="parch-sub text-base sm:text-lg font-medium text-[#ffd9a0]"></p>
+          <p id="readerMoral" class="parch-prose text-sm text-[#fff1df]/85 leading-relaxed"></p>
         </section>
       </div>
 
       <!-- Reader Bottom Footer -->
-      <div class="px-5 sm:px-7 py-3.5 border-t border-white/10 bg-black/25 flex items-center justify-between gap-2 shrink-0 text-xs">
-        <button id="prevStoryBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium cursor-pointer">← Prev Tale</button>
-        <button id="markReadBtn" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffd9a0] font-semibold cursor-pointer">Mark as Read ✓</button>
-        <button id="nextStoryBtn" type="button" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium cursor-pointer">Next Tale →</button>
+      <div class="parch-footer px-5 sm:px-7 py-3 border-t border-white/10 bg-black/25 flex items-center justify-between gap-2 shrink-0 text-xs">
+        <button id="prevStoryBtn" type="button" class="parch-btn px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium cursor-pointer">← Prev Tale</button>
+        <div class="flex items-center gap-2">
+          <button id="markReadBtn" type="button" class="parch-btn px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffd9a0] font-semibold cursor-pointer">Mark as Read ✓</button>
+          <button id="shareStoryBtn" type="button" class="parch-btn px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium cursor-pointer">Share</button>
+        </div>
+        <button id="nextStoryBtn" type="button" class="parch-btn px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#fffaf2] font-medium cursor-pointer">Next Tale →</button>
       </div>
     </div>
   </div>
@@ -314,6 +381,9 @@
         { id: "vikram-betaal", label: "Vikram & Betaal", labelHi: "विक्रम-बेताल" },
         { id: "folk", label: "Folk Tales", labelHi: "लोक कथा" },
         { id: "epics", label: "Indian Epics", labelHi: "महाकाव्य" },
+        { id: "saints", label: "Saints & Bhakti", labelHi: "संत कथा" },
+        { id: "jataka", label: "Jataka Tales", labelHi: "जातक कथा" },
+        { id: "heroes", label: "Great Indians", labelHi: "वीर गाथा" },
         { id: "saved", label: "Saved ♥", labelHi: "पसंदीदा ♥" }
       ];
 
@@ -322,6 +392,7 @@
       const STORAGE_FONT = "indicbharat_stories_font_v1";
       const STORAGE_VOICE = "indicbharat_stories_voice_v1";
       const STORAGE_LANG = "indicbharat_stories_lang_v1";
+      const STORAGE_THEME = "indicbharat_stories_theme_v1";
 
       function loadJSON(key, fallback) {
         try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -334,14 +405,18 @@
       let searchQuery = "";
       let savedIds = loadJSON(STORAGE_SAVED, []);
       let readIds = loadJSON(STORAGE_READ, []);
-      let fontScale = loadJSON(STORAGE_FONT, 1.06);
+      let fontScale = loadJSON(STORAGE_FONT, 1.08);
       let narratorVoice = loadJSON(STORAGE_VOICE, "female");
       if (narratorVoice !== "female" && narratorVoice !== "male") narratorVoice = "female";
       let storyLang = loadJSON(STORAGE_LANG, "en");
-      if (storyLang !== "en" && storyLang !== "hi") storyLang = "en";
+      if (!["en", "hi", "both"].includes(storyLang)) storyLang = "en";
+      let readerTheme = loadJSON(STORAGE_THEME, "dark");
 
       let currentStoryIndex = 0;
-      let isSpeaking = false;
+      let sleepSecLeft = 0;
+      let sleepInterval = null;
+      const SLEEP_STEPS = [0, 15, 30, 45];
+      let sleepIdx = 0;
 
       const categoryTabsEl = document.getElementById("categoryTabs");
       const storyGridEl = document.getElementById("storyGrid");
@@ -350,18 +425,15 @@
       const readProgressLabel = document.getElementById("readProgressLabel");
       const surpriseBtn = document.getElementById("surpriseBtn");
 
-      const topLangEn = document.getElementById("topLangEn");
-      const topLangHi = document.getElementById("topLangHi");
-      const readerLangEn = document.getElementById("readerLangEn");
-      const readerLangHi = document.getElementById("readerLangHi");
-
       const readerModal = document.getElementById("readerModal");
+      const readerShell = document.getElementById("readerShell");
       const readerProgress = document.getElementById("readerProgress");
       const readerScroll = document.getElementById("readerScroll");
       const readerCategory = document.getElementById("readerCategory");
       const readerReadTime = document.getElementById("readerReadTime");
       const readerTitle = document.getElementById("readerTitle");
       const readerSubtitle = document.getElementById("readerSubtitle");
+      const readerBannerImg = document.getElementById("readerBannerImg");
       const readerBody = document.getElementById("readerBody");
       const readerSubhashita = document.getElementById("readerSubhashita");
       const readerMoral = document.getElementById("readerMoral");
@@ -371,6 +443,9 @@
       const riddleVerdict = document.getElementById("riddleVerdict");
       const riddleVerdictLabel = document.getElementById("riddleVerdictLabel");
       const riddleAnswerText = document.getElementById("riddleAnswerText");
+      const quizBox = document.getElementById("quizBox");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
 
       const speakBtn = document.getElementById("speakBtn");
       const speakIcon = document.getElementById("speakIcon");
@@ -379,6 +454,9 @@
       const speechRate = document.getElementById("speechRate");
       const voiceFemaleBtn = document.getElementById("voiceFemaleBtn");
       const voiceMaleBtn = document.getElementById("voiceMaleBtn");
+      const sleepTimerBtn = document.getElementById("sleepTimerBtn");
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const watchKathaLink = document.getElementById("watchKathaLink");
       const audioBar = document.getElementById("audioBar");
       const audioCur = document.getElementById("audioCur");
       const audioDur = document.getElementById("audioDur");
@@ -406,23 +484,33 @@
         return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
       }
 
+      function applyReaderTheme() {
+        const isPaper = readerTheme === "parchment";
+        readerShell.classList.toggle("reader-parchment", isPaper);
+        themeToggleBtn.textContent = isPaper ? "☾ Dark" : "☀ Paper";
+      }
+
       function renderLangToggles() {
-        const isHi = storyLang === "hi";
-        [
-          [topLangEn, !isHi],
-          [topLangHi, isHi],
-          [readerLangEn, !isHi],
-          [readerLangHi, isHi]
-        ].forEach(([btn, active]) => {
+        const map = [
+          ["topLangEn", storyLang === "en"],
+          ["topLangHi", storyLang === "hi"],
+          ["topLangBoth", storyLang === "both"],
+          ["readerLangEn", storyLang === "en"],
+          ["readerLangHi", storyLang === "hi"],
+          ["readerLangBoth", storyLang === "both"]
+        ];
+        map.forEach(([id, active]) => {
+          const btn = document.getElementById(id);
           btn.style.backgroundColor = active ? "#d94e1f" : "transparent";
-          btn.style.color = active ? "#fffaf2" : "rgba(255,245,232,0.75)";
+          btn.style.color = active ? "#fffaf2" : "";
           btn.setAttribute("aria-pressed", String(active));
         });
 
+        const isHi = storyLang === "hi";
         document.getElementById("pageHeading").textContent = isHi ? "कथा · भारतीय कहानियाँ" : "Indic Stories";
         document.getElementById("pageSubhead").textContent = isHi
-          ? "पंचतंत्र, विक्रम और बेताल की रोचक पहेलियाँ, बीरबल व तेनाली रामा की लोक कथाएँ और महाकाव्य — हिन्दी व अंग्रेज़ी में पढ़ें या सुनें।"
-          : "Timeless Panchatantra fables, interactive Vikram & Betaal riddles, Birbal & Tenali Rama wit, and epics — in both हिन्दी and English, with Indian Female & Male narration.";
+          ? "पंचतंत्र, विक्रम-बेताल, लोक कथाएँ, महाकाव्य, संत कथा, जातक कथा और वीर गाथा — हिन्दी, अंग्रेज़ी या दोनों भाषाओं में पढ़ें व सुनें।"
+          : "Panchatantra, Vikram & Betaal, Folk Tales, Epics, Saints & Bhakti, Jataka Tales & Great Indians — read in English, हिन्दी, or Both with Indian Female & Male narration.";
         storySearchEl.placeholder = isHi ? "कहानी खोजें..." : "Search tales or morals...";
         surpriseBtn.textContent = isHi ? "कोई भी कथा चुनें" : "Surprise Me";
       }
@@ -430,11 +518,51 @@
       function renderVoiceToggle() {
         const isF = narratorVoice === "female";
         voiceFemaleBtn.style.backgroundColor = isF ? "#d94e1f" : "transparent";
-        voiceFemaleBtn.style.color = isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceFemaleBtn.style.color = isF ? "#fffaf2" : "";
         voiceFemaleBtn.setAttribute("aria-pressed", String(isF));
         voiceMaleBtn.style.backgroundColor = !isF ? "#d94e1f" : "transparent";
-        voiceMaleBtn.style.color = !isF ? "#fffaf2" : "rgba(255,245,232,0.75)";
+        voiceMaleBtn.style.color = !isF ? "#fffaf2" : "";
         voiceMaleBtn.setAttribute("aria-pressed", String(!isF));
+      }
+
+      function renderSleepBtn() {
+        if (sleepSecLeft > 0) {
+          sleepTimerBtn.textContent = `🌙 ${fmtSec(sleepSecLeft)}`;
+          sleepTimerBtn.style.color = "#f5b942";
+        } else {
+          sleepTimerBtn.textContent = "🌙 Sleep";
+          sleepTimerBtn.style.color = "";
+        }
+      }
+
+      function cycleSleepTimer() {
+        sleepIdx = (sleepIdx + 1) % SLEEP_STEPS.length;
+        const mins = SLEEP_STEPS[sleepIdx];
+        clearInterval(sleepInterval);
+        sleepInterval = null;
+        if (mins === 0) {
+          sleepSecLeft = 0;
+          renderSleepBtn();
+          showToast("Bedtime sleep timer off");
+          return;
+        }
+        sleepSecLeft = mins * 60;
+        renderSleepBtn();
+        showToast(`Sleep timer set for ${mins} min 🌙`);
+        sleepInterval = setInterval(() => {
+          sleepSecLeft--;
+          renderSleepBtn();
+          if (sleepSecLeft <= 0) {
+            clearInterval(sleepInterval);
+            sleepInterval = null;
+            sleepIdx = 0;
+            renderSleepBtn();
+            storyAudio.pause();
+            speakIcon.textContent = "▶";
+            speakLabel.textContent = storyLang === "hi" ? "सुनें" : "Listen";
+            showToast("Sleep timer finished — Shubh Ratri 🌙");
+          }
+        }, 1000);
       }
 
       function getFilteredStories() {
@@ -462,10 +590,10 @@
           btn.role = "tab";
           const isActive = activeCategory === cat.id;
           btn.setAttribute("aria-selected", String(isActive));
-          btn.className = "glass-chip px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer " + (isActive ? "glass-chip-active" : "text-[#fffaf2]/85");
+          btn.className = "glass-chip px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer " + (isActive ? "glass-chip-active" : "text-[#fffaf2]/85");
           const count = cat.id === "saved" ? savedIds.length : (cat.id === "all" ? STORIES.length : STORIES.filter(s => s.category === cat.id).length);
           const lbl = isHi ? cat.labelHi : cat.label;
-          btn.textContent = cat.id === "saved" ? `${lbl} (${count})` : lbl;
+          btn.textContent = `${lbl} (${count})`;
           btn.addEventListener("click", () => {
             activeCategory = cat.id;
             renderTabs();
@@ -478,22 +606,12 @@
       function renderGrid() {
         const isHi = storyLang === "hi";
         const list = getFilteredStories();
-        storyCountLabel.textContent = isHi
-          ? `${list.length} कथाएँ उपलब्ध`
-          : `Showing ${list.length} ${list.length === 1 ? "tale" : "tales"}`;
-        readProgressLabel.textContent = isHi
-          ? `${readIds.length} / ${STORIES.length} पढ़ी गईं`
-          : `${readIds.length} of ${STORIES.length} read`;
+        storyCountLabel.textContent = isHi ? `${list.length} कथाएँ उपलब्ध` : `Showing ${list.length} ${list.length === 1 ? "tale" : "tales"}`;
+        readProgressLabel.textContent = isHi ? `${readIds.length} / ${STORIES.length} पढ़ी गईं` : `${readIds.length} of ${STORIES.length} read`;
         storyGridEl.innerHTML = "";
 
         if (!list.length) {
-          const empty = document.createElement("div");
-          empty.className = "col-span-full glass-card rounded-3xl p-8 text-center space-y-3";
-          empty.innerHTML = `
-            <p class="font-display text-xl text-[#fffaf2]">${isHi ? "कोई कहानी नहीं मिली" : "No stories match that filter yet"}</p>
-            <p class="text-xs text-[#fff1df]/70">${activeCategory === "saved" ? (isHi ? "किसी भी कहानी में ♡ Save दबाकर अपनी पसंदीदा सूची बनाएँ।" : "Tap ♡ Save inside any story to build your personal reading list.") : (isHi ? "कृपया दूसरी श्रेणी चुनें।" : "Try clearing your search or switching categories.")}</p>
-          `;
-          storyGridEl.appendChild(empty);
+          storyGridEl.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-sm text-[#fff1df]/75">${isHi ? "कोई कहानी नहीं मिली।" : "No stories match that filter yet."}</div>`;
           return;
         }
 
@@ -501,7 +619,7 @@
           const isSaved = savedIds.includes(story.id);
           const isRead = readIds.includes(story.id);
           const card = document.createElement("article");
-          card.className = "glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 cursor-pointer";
+          card.className = "glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer";
           card.tabIndex = 0;
           card.setAttribute("role", "button");
           card.setAttribute("aria-label", `Read ${story.title}`);
@@ -514,22 +632,26 @@
           const ctaLbl = isHi ? "पढ़ें / सुनें →" : "Read / Listen →";
 
           card.innerHTML = `
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2.5 py-0.5 rounded-full bg-[#d94e1f]/25 text-[#ffd9a0] border border-[#f5b942]/30 font-semibold">${catLbl}</span>
-                <div class="flex items-center gap-2 text-[#fff1df]/60">
+            <div>
+              <div class="relative h-36 overflow-hidden">
+                <img src="${story.image}" alt="${story.title}" loading="lazy" class="w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#160e0a] via-transparent to-black/25"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#160e0a]/80 text-[#ffd9a0] border border-[#f5b942]/35 backdrop-blur-md">${catLbl}</span>
+                <div class="absolute top-3 right-3 flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] bg-[#160e0a]/75 text-[#fff1df]/85 backdrop-blur-md">
                   <span>${story.readTime}</span>
-                  ${isRead ? '<span class="text-[#86efac] font-semibold" title="Read">✓</span>' : ""}
-                  ${isSaved ? '<span class="text-[#f5b942]" title="Saved">♥</span>' : ""}
+                  ${isRead ? '<span class="text-[#86efac] font-bold">✓</span>' : ""}
+                  ${isSaved ? '<span class="text-[#f5b942]">♥</span>' : ""}
                 </div>
               </div>
-              <div>
-                <h2 class="font-display text-xl font-bold text-[#fffaf2] leading-snug">${mainTitle}</h2>
-                <p class="text-xs text-[#f5b942]/90 mt-0.5">${subTitle}</p>
+              <div class="p-5 pb-3 space-y-2">
+                <div>
+                  <h2 class="font-display text-xl font-bold text-[#fffaf2] leading-snug">${mainTitle}</h2>
+                  <p class="text-xs text-[#f5b942]/90 mt-0.5">${subTitle}</p>
+                </div>
+                <p class="text-sm text-[#fff1df]/78 leading-relaxed">${excerpt}</p>
               </div>
-              <p class="text-sm text-[#fff1df]/78 leading-relaxed">${excerpt}</p>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+            <div class="px-5 pb-4 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
               <span class="text-[#fff1df]/60">${vibeLbl}</span>
               <span class="font-semibold text-[#ffd9a0]">${ctaLbl}</span>
             </div>
@@ -537,22 +659,17 @@
 
           const open = () => openStory(story.id);
           card.addEventListener("click", open);
-          card.addEventListener("keydown", e => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              open();
-            }
-          });
+          card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
           storyGridEl.appendChild(card);
         });
       }
 
-      function applyFontSize() {
-        readerBody.style.fontSize = `${fontScale}rem`;
+      function audioLangCode() {
+        return storyLang === "hi" ? "hi" : "en";
       }
 
       function audioPathFor(story) {
-        return storyLang === "hi"
+        return audioLangCode() === "hi"
           ? `../assets/audio/stories/${story.id}-hi-${narratorVoice}.mp3`
           : `../assets/audio/stories/${story.id}-${narratorVoice}.mp3`;
       }
@@ -561,7 +678,6 @@
         storyAudio.pause();
         storyAudio.currentTime = 0;
         audioLoadedKey = "";
-        isSpeaking = false;
         speakIcon.textContent = "▶";
         speakLabel.textContent = storyLang === "hi" ? "सुनें" : "Listen";
         stopSpeakBtn.classList.add("hidden");
@@ -572,21 +688,20 @@
       }
 
       function startSpeech(story, seekRatio) {
-        const key = `${story.id}-${storyLang}-${narratorVoice}`;
+        const aLang = audioLangCode();
+        const key = `${story.id}-${aLang}-${narratorVoice}`;
         const rate = parseFloat(speechRate.value) || 1;
 
         if (audioLoadedKey === key && seekRatio === undefined) {
           if (storyAudio.paused) {
             storyAudio.playbackRate = rate;
             storyAudio.play().catch(() => showToast("Tap Listen again to start audio"));
-            isSpeaking = true;
             speakIcon.textContent = "⏸";
-            speakLabel.textContent = storyLang === "hi" ? "रोकें" : "Pause";
+            speakLabel.textContent = aLang === "hi" ? "रोकें" : "Pause";
           } else {
             storyAudio.pause();
-            isSpeaking = false;
             speakIcon.textContent = "▶";
-            speakLabel.textContent = storyLang === "hi" ? "जारी रखें" : "Resume";
+            speakLabel.textContent = aLang === "hi" ? "जारी रखें" : "Resume";
           }
           return;
         }
@@ -597,7 +712,7 @@
         audioBar.classList.remove("hidden");
         stopSpeakBtn.classList.remove("hidden");
         speakIcon.textContent = "⏸";
-        speakLabel.textContent = storyLang === "hi" ? "लोड हो रहा..." : "Loading...";
+        speakLabel.textContent = aLang === "hi" ? "लोड हो रहा..." : "Loading...";
 
         const playNow = () => {
           if (typeof seekRatio === "number" && storyAudio.duration > 0) {
@@ -605,14 +720,12 @@
           }
           storyAudio.playbackRate = parseFloat(speechRate.value) || 1;
           storyAudio.play().then(() => {
-            isSpeaking = true;
             speakIcon.textContent = "⏸";
-            speakLabel.textContent = storyLang === "hi" ? "रोकें" : "Pause";
+            speakLabel.textContent = aLang === "hi" ? "रोकें" : "Pause";
           }).catch(() => {
-            isSpeaking = false;
             speakIcon.textContent = "▶";
-            speakLabel.textContent = storyLang === "hi" ? "सुनें" : "Listen";
-            showToast(storyLang === "hi" ? "सुनने के लिए फिर दबाएँ" : "Tap Listen to play narration");
+            speakLabel.textContent = aLang === "hi" ? "सुनें" : "Listen";
+            showToast(aLang === "hi" ? "सुनने के लिए फिर दबाएँ" : "Tap Listen to play narration");
           });
         };
 
@@ -634,13 +747,12 @@
       });
 
       storyAudio.addEventListener("ended", () => {
-        isSpeaking = false;
         speakIcon.textContent = "▶";
         speakLabel.textContent = storyLang === "hi" ? "फिर सुनें" : "Listen Again";
       });
 
       storyAudio.addEventListener("error", () => {
-        showToast(storyLang === "hi" ? "ऑडियो अभी उपलब्ध नहीं है" : "Audio unavailable right now — please try again");
+        showToast("Audio track unavailable — try switching language or voice");
         stopSpeech();
       });
 
@@ -660,14 +772,9 @@
         narratorVoice = gender;
         saveJSON(STORAGE_VOICE, gender);
         renderVoiceToggle();
-        showToast(gender === "female"
-          ? (storyLang === "hi" ? "हिन्दी महिला स्वर चुना गया" : "Indian Female narrator selected")
-          : (storyLang === "hi" ? "हिन्दी पुरुष स्वर चुना गया" : "Indian Male narrator selected"));
-        if (wasPlaying) {
-          startSpeech(STORIES[currentStoryIndex], ratio);
-        } else if (wasActive) {
-          stopSpeech();
-        }
+        showToast(gender === "female" ? "Indian Female narrator selected" : "Indian Male narrator selected");
+        if (wasPlaying) startSpeech(STORIES[currentStoryIndex], ratio);
+        else if (wasActive) stopSpeech();
       }
 
       function switchStoryLang(lang) {
@@ -682,43 +789,62 @@
         renderGrid();
         if (modalOpen) {
           renderReaderContent(STORIES[currentStoryIndex]);
-          if (wasPlaying) {
-            startSpeech(STORIES[currentStoryIndex], ratio);
-          } else {
-            stopSpeech();
-          }
+          if (wasPlaying) startSpeech(STORIES[currentStoryIndex], ratio);
+          else stopSpeech();
         }
-        showToast(lang === "hi" ? "भाषा: हिन्दी" : "Language: English");
+        showToast(lang === "hi" ? "भाषा: हिन्दी" : lang === "both" ? "Bilingual: English + हिन्दी" : "Language: English");
       }
 
       function updateReaderButtons(story) {
         const isSaved = savedIds.includes(story.id);
-        bookmarkBtn.textContent = isSaved ? "♥ Saved" : "♡ Save";
+        bookmarkBtn.textContent = isSaved ? "♥" : "♡";
         bookmarkBtn.setAttribute("aria-pressed", String(isSaved));
-        bookmarkBtn.classList.toggle("text-[#f5b942]", isSaved);
+        bookmarkBtn.style.color = isSaved ? "#f5b942" : "";
 
         const isRead = readIds.includes(story.id);
         markReadBtn.textContent = isRead ? "Read ✓" : "Mark as Read ✓";
-        markReadBtn.classList.toggle("bg-[#d94e1f]/30", isRead);
       }
 
       function renderReaderContent(story) {
         const isHi = storyLang === "hi";
+        const isBoth = storyLang === "both";
         readerCategory.textContent = isHi ? story.categoryLabelHi : story.categoryLabel;
-        readerReadTime.textContent = isHi ? `${story.readTime}` : `${story.readTime} read`;
+        readerReadTime.textContent = isHi ? story.readTime : `${story.readTime} read`;
         readerTitle.textContent = isHi ? story.devanagari : story.title;
         readerSubtitle.textContent = isHi ? story.title : story.devanagari;
+        readerBannerImg.src = story.image;
+        readerBannerImg.alt = story.title;
 
-        const paras = isHi ? story.paragraphsHi : story.paragraphs;
-        readerBody.classList.toggle("is-en", !isHi);
-        readerBody.innerHTML = paras.map(p => `<p>${p}</p>`).join("");
+        const q = encodeURIComponent(isHi ? `${story.devanagari} कहानी animated story` : `${story.title} Indian story for kids`);
+        watchKathaLink.href = `https://www.youtube.com/results?search_query=${q}`;
+
+        readerBody.classList.toggle("is-en", storyLang === "en");
+        if (isBoth) {
+          const maxLen = Math.max(story.paragraphs.length, story.paragraphsHi.length);
+          let html = "";
+          for (let i = 0; i < maxLen; i++) {
+            const enP = story.paragraphs[i] || "";
+            const hiP = story.paragraphsHi[i] || "";
+            html += `<div class="mb-5 pb-4 border-b border-white/10 space-y-2">`;
+            if (enP) html += `<p class="!mb-1.5">${enP}</p>`;
+            if (hiP) html += `<p class="parch-dual-hi text-[#ffd9a0]/90 !mb-0">${hiP}</p>`;
+            html += `</div>`;
+          }
+          readerBody.innerHTML = html;
+        } else {
+          const paras = isHi ? story.paragraphsHi : story.paragraphs;
+          readerBody.innerHTML = paras.map(p => `<p>${p}</p>`).join("");
+        }
+
+        readerBody.style.fontSize = `${fontScale}rem`;
         readerSubhashita.textContent = story.subhashita;
-        readerMoral.textContent = isHi ? story.moralHi : story.moral;
-        applyFontSize();
+        readerMoral.textContent = isBoth ? `${story.moral} — ${story.moralHi}` : (isHi ? story.moralHi : story.moral);
         updateReaderButtons(story);
 
+        // Vikram & Betaal Riddle OR Kids Story Quiz
         if (story.riddle) {
           riddleBox.classList.remove("hidden");
+          quizBox.classList.add("hidden");
           riddleQuestion.textContent = isHi ? story.riddle.questionHi : story.riddle.question;
           riddleVerdict.classList.add("hidden");
           riddleVerdictLabel.textContent = isHi ? "राजा विक्रमादित्य का उत्तर" : "King Vikramaditya's Verdict";
@@ -727,28 +853,49 @@
           story.riddle.options.forEach(opt => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "w-full text-left px-4 py-2.5 rounded-xl text-sm bg-white/10 hover:bg-white/20 border border-white/15 text-[#fffaf2] transition-colors cursor-pointer";
+            btn.className = "parch-btn w-full text-left px-4 py-2.5 rounded-xl text-sm bg-white/10 hover:bg-white/20 border border-white/15 text-[#fffaf2] transition-colors cursor-pointer";
             btn.textContent = isHi ? opt.textHi : opt.text;
             btn.addEventListener("click", () => {
               Array.from(riddleOptions.children).forEach((el, i) => {
                 const isRight = story.riddle.options[i].correct;
                 el.disabled = true;
-                el.classList.remove("hover:bg-white/20");
-                if (isRight) {
-                  el.classList.add("bg-emerald-700/45", "border-emerald-400/60");
-                } else if (el === btn && !isRight) {
-                  el.classList.add("bg-red-800/45", "border-red-400/60");
-                }
+                if (isRight) el.style.borderColor = "#22c55e";
+                if (isRight) el.style.backgroundColor = "rgba(21,128,61,0.35)";
+                else if (el === btn) el.style.backgroundColor = "rgba(185,28,28,0.35)";
               });
               riddleVerdict.classList.remove("hidden");
-              showToast(opt.correct
-                ? (isHi ? "बिल्कुल सही — राजा विक्रमादित्य की तरह!" : "Spot on — just like King Vikramaditya!")
-                : (isHi ? "अच्छा प्रयास! नीचे राजा विक्रमादित्य का उत्तर पढ़ें।" : "Good guess! Read Vikram's verdict below."));
+              showToast(opt.correct ? "Spot on — just like King Vikramaditya!" : "Good guess! Read Vikram's verdict below.");
             });
             riddleOptions.appendChild(btn);
           });
+        } else if (story.quiz) {
+          riddleBox.classList.add("hidden");
+          quizBox.classList.remove("hidden");
+          quizQuestion.textContent = isHi ? story.quiz.qHi : story.quiz.q;
+          quizOptions.innerHTML = "";
+          story.quiz.opts.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "parch-btn w-full text-left px-4 py-2.5 rounded-xl text-sm bg-white/10 hover:bg-white/20 border border-white/15 text-[#fffaf2] transition-colors cursor-pointer";
+            btn.textContent = isHi ? opt.textHi : opt.text;
+            btn.addEventListener("click", () => {
+              Array.from(quizOptions.children).forEach((el, i) => {
+                const isRight = story.quiz.opts[i].correct;
+                el.disabled = true;
+                if (isRight) {
+                  el.style.borderColor = "#22c55e";
+                  el.style.backgroundColor = "rgba(21,128,61,0.35)";
+                } else if (el === btn) {
+                  el.style.backgroundColor = "rgba(185,28,28,0.35)";
+                }
+              });
+              showToast(opt.correct ? (isHi ? "शाबाश! बिल्कुल सही उत्तर!" : "Shabash! Spot on!") : (isHi ? "सही उत्तर हरे रंग में दिखाया गया है!" : "Nice try — see the green answer!"));
+            });
+            quizOptions.appendChild(btn);
+          });
         } else {
           riddleBox.classList.add("hidden");
+          quizBox.classList.add("hidden");
         }
       }
 
@@ -757,13 +904,12 @@
         if (idx === -1) return;
         stopSpeech();
         currentStoryIndex = idx;
-        const story = STORIES[idx];
-        renderReaderContent(story);
+        renderReaderContent(STORIES[idx]);
         readerModal.classList.remove("hidden");
         readerScroll.scrollTop = 0;
         readerProgress.style.width = "0%";
         document.body.style.overflow = "hidden";
-        try { history.replaceState(null, "", `#${story.id}`); } catch (e) {}
+        try { history.replaceState(null, "", `#${storyId}`); } catch (e) {}
       }
 
       function closeReader() {
@@ -789,40 +935,38 @@
       });
 
       document.getElementById("closeReaderBtn").addEventListener("click", closeReader);
-      readerModal.addEventListener("click", e => {
-        if (e.target === readerModal) closeReader();
-      });
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape" && !readerModal.classList.contains("hidden")) closeReader();
-      });
+      readerModal.addEventListener("click", e => { if (e.target === readerModal) closeReader(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !readerModal.classList.contains("hidden")) closeReader(); });
 
-      topLangEn.addEventListener("click", () => switchStoryLang("en"));
-      topLangHi.addEventListener("click", () => switchStoryLang("hi"));
-      readerLangEn.addEventListener("click", () => switchStoryLang("en"));
-      readerLangHi.addEventListener("click", () => switchStoryLang("hi"));
+      document.getElementById("topLangEn").addEventListener("click", () => switchStoryLang("en"));
+      document.getElementById("topLangHi").addEventListener("click", () => switchStoryLang("hi"));
+      document.getElementById("topLangBoth").addEventListener("click", () => switchStoryLang("both"));
+      document.getElementById("readerLangEn").addEventListener("click", () => switchStoryLang("en"));
+      document.getElementById("readerLangHi").addEventListener("click", () => switchStoryLang("hi"));
+      document.getElementById("readerLangBoth").addEventListener("click", () => switchStoryLang("both"));
+
       voiceFemaleBtn.addEventListener("click", () => switchNarratorVoice("female"));
       voiceMaleBtn.addEventListener("click", () => switchNarratorVoice("male"));
+      sleepTimerBtn.addEventListener("click", cycleSleepTimer);
+      themeToggleBtn.addEventListener("click", () => {
+        readerTheme = readerTheme === "parchment" ? "dark" : "parchment";
+        saveJSON(STORAGE_THEME, readerTheme);
+        applyReaderTheme();
+      });
 
       speakBtn.addEventListener("click", () => startSpeech(STORIES[currentStoryIndex]));
       stopSpeakBtn.addEventListener("click", stopSpeech);
-      speechRate.addEventListener("change", () => {
-        storyAudio.playbackRate = parseFloat(speechRate.value) || 1;
-      });
+      speechRate.addEventListener("change", () => { storyAudio.playbackRate = parseFloat(speechRate.value) || 1; });
 
       document.getElementById("fontDownBtn").addEventListener("click", () => {
-        fontScale = Math.max(0.9, +(fontScale - 0.1).toFixed(2));
+        fontScale = Math.max(0.92, +(fontScale - 0.1).toFixed(2));
         saveJSON(STORAGE_FONT, fontScale);
-        applyFontSize();
-      });
-      document.getElementById("fontResetBtn").addEventListener("click", () => {
-        fontScale = 1.06;
-        saveJSON(STORAGE_FONT, fontScale);
-        applyFontSize();
+        readerBody.style.fontSize = `${fontScale}rem`;
       });
       document.getElementById("fontUpBtn").addEventListener("click", () => {
-        fontScale = Math.min(1.5, +(fontScale + 0.1).toFixed(2));
+        fontScale = Math.min(1.55, +(fontScale + 0.1).toFixed(2));
         saveJSON(STORAGE_FONT, fontScale);
-        applyFontSize();
+        readerBody.style.fontSize = `${fontScale}rem`;
       });
 
       bookmarkBtn.addEventListener("click", () => {
@@ -844,12 +988,8 @@
       markReadBtn.addEventListener("click", () => {
         const story = STORIES[currentStoryIndex];
         if (!story) return;
-        if (readIds.includes(story.id)) {
-          readIds = readIds.filter(id => id !== story.id);
-        } else {
-          readIds.push(story.id);
-          showToast("Marked as read ✓");
-        }
+        if (readIds.includes(story.id)) readIds = readIds.filter(id => id !== story.id);
+        else { readIds.push(story.id); showToast("Marked as read ✓"); }
         saveJSON(STORAGE_READ, readIds);
         updateReaderButtons(story);
         renderGrid();
@@ -860,30 +1000,20 @@
         const url = `${window.location.origin}${window.location.pathname}#${story.id}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => showToast("Story link copied!")).catch(() => showToast(url));
-        } else {
-          showToast("Share: " + url);
         }
       });
 
       document.getElementById("prevStoryBtn").addEventListener("click", () => {
-        const prev = (currentStoryIndex - 1 + STORIES.length) % STORIES.length;
-        openStory(STORIES[prev].id);
+        openStory(STORIES[(currentStoryIndex - 1 + STORIES.length) % STORIES.length].id);
       });
       document.getElementById("nextStoryBtn").addEventListener("click", () => {
-        const next = (currentStoryIndex + 1) % STORIES.length;
-        openStory(STORIES[next].id);
+        openStory(STORIES[(currentStoryIndex + 1) % STORIES.length].id);
       });
 
-      storySearchEl.addEventListener("input", e => {
-        searchQuery = e.target.value;
-        renderGrid();
-      });
+      storySearchEl.addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
+      surpriseBtn.addEventListener("click", () => openStory(STORIES[Math.floor(Math.random() * STORIES.length)].id));
 
-      surpriseBtn.addEventListener("click", () => {
-        const pick = STORIES[Math.floor(Math.random() * STORIES.length)];
-        openStory(pick.id);
-      });
-
+      applyReaderTheme();
       renderLangToggles();
       renderVoiceToggle();
       renderTabs();

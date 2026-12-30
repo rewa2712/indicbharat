@@ -1,4 +1,4 @@
-const CACHE_NAME = "indic-bharat-v5";
+const CACHE_NAME = "indic-bharat-v6";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -18,7 +18,14 @@ const PRECACHE_URLS = [
   "/assets/hero-baithak.jpg",
   "/assets/mantras-vedic.jpg",
   "/assets/stories-katha.jpg",
-  "/assets/games-khel.jpg"
+  "/assets/games-khel.jpg",
+  "/assets/stories/cat-panchatantra.jpg",
+  "/assets/stories/cat-vikram-betaal.jpg",
+  "/assets/stories/cat-folk.jpg",
+  "/assets/stories/cat-epics.jpg",
+  "/assets/stories/cat-saints.jpg",
+  "/assets/stories/cat-jataka.jpg",
+  "/assets/stories/cat-heroes.jpg"
 ];
 
 self.addEventListener("install", event => {
