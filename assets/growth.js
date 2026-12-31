@@ -12,8 +12,8 @@
  */
 (function () {
   var CONFIG = {
-    GA4_MEASUREMENT_ID: "",
-    GOATCOUNTER_SITE: "",
+    GA4_MEASUREMENT_ID: "G-B9LPPHJ050",
+    GOATCOUNTER_SITE: "indicbharat",
     CLOUDFLARE_BEACON_TOKEN: ""
   };
 
