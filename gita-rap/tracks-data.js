@@ -24,15 +24,34 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Spoken by Sri Krishna on the battlefield of Kurukshetra as He reveals His cosmic Vishwaroopa — raw, unstoppable authority turned into a dark mafia-rap anthem.",
     featured: true
+  },
+  {
+    id: "karma-mera-2-47",
+    number: "02",
+    sunoId: "9728e34e-2bd3-4aac-a9bc-638d3e7d3d93",
+    sunoShareUrl: "https://suno.com/s/RSFyz1mQU8MHXYIH",
+    cover: "https://cdn2.suno.ai/image_large_9728e34e-2bd3-4aac-a9bc-638d3e7d3d93.jpeg",
+    titleHi: "कर्म मेरा",
+    titleEn: "Karma Mera",
+    chapter: "Adhyay 2 · Shloka 47",
+    yogaName: "Sankhya Yoga",
+    style: "Mafia Rap · Hustle & Discipline",
+    mood: "Focus & Unstoppable Grind",
+    sanskrit:
+      "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+    translit:
+      "Karmaṇy-evādhikāras te mā phaleṣu kadācana |\nmā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi ||",
+    meaningHi:
+      "तेरा अधिकार केवल कर्म करने में है, उसके फलों में कभी नहीं। इसलिए तू कर्मों के फल का हेतु मत बन और न ही अकर्मण्यता (कर्म न करने) में तेरी आसक्ति हो।",
+    meaningEn:
+      "You have a right to perform your prescribed action alone, never to its fruits. Do not be motivated by the results of action, nor let yourself be attached to inaction.",
+    vibeNote:
+      "The ultimate hustle & self-mastery verse of the Bhagavad Gita — zero excuses, zero obsession with applause, pure ruthless execution on a dark mafia beat.",
+    featured: true
   }
 ];
 
 window.GITA_RAP_UPCOMING = [
-  {
-    chapter: "Gita 2.47",
-    title: "कर्मण्येवाधिकारस्ते · Action Only, No Attachment",
-    vibe: "Hustle & Discipline Mafia Flow"
-  },
   {
     chapter: "Gita 4.7",
     title: "यदा यदा हि धर्मस्य · Whenever Dharma Falls",
@@ -47,5 +66,10 @@ window.GITA_RAP_UPCOMING = [
     chapter: "Gita 6.5",
     title: "उद्धरेदात्मनात्मानम् · Be Your Own Empire",
     vibe: "Self-Mastery Boss Anthem"
+  },
+  {
+    chapter: "Gita 2.14",
+    title: "मात्रास्पर्शास्तु कौन्तेय · Unshaken in the Storm",
+    vibe: "Cold Stoic Trap Flow"
   }
 ];
