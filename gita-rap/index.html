@@ -143,6 +143,9 @@
 
       <!-- Featured Active Track Stage -->
       <section id="activeStage" class="glass-card rounded-3xl p-5 sm:p-7 space-y-6" aria-label="Now playing Gita Rap track">
+        <!-- Quick Drop Switcher Pills -->
+        <div id="dropSwitcher" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select Gita Rap drop"></div>
+
         <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]">
@@ -243,15 +246,34 @@
     </footer>
   </div>
 
-  <script src="tracks-data.js"></script>
+  <script src="tracks-data.js?v=2"></script>
   <script>
     (function () {
       const tracks = window.GITA_RAP_TRACKS || [];
       const upcoming = window.GITA_RAP_UPCOMING || [];
-      let activeTrack = tracks[0] || null;
+      let activeTrack = tracks[tracks.length - 1] || null;
       let meaningLang = "both";
 
       const el = id => document.getElementById(id);
+
+      function renderSwitcher() {
+        const box = el("dropSwitcher");
+        if (!box) return;
+        box.innerHTML = tracks.map(t => {
+          const isActive = activeTrack && activeTrack.id === t.id;
+          return `<button type="button" data-switch-id="${t.id}" class="${isActive ? "btn-saffron" : "glass-chip text-[#fff1df]/85"} px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5">
+            <span class="font-mono-num">#${t.number}</span>
+            <span>${t.titleHi}</span>
+            <span class="opacity-75">(${t.chapter.replace("Adhyay ", "").replace(" · Shloka ", ".")})</span>
+          </button>`;
+        }).join("");
+        box.querySelectorAll("[data-switch-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const found = tracks.find(x => x.id === btn.dataset.switchId);
+            if (found) renderActive(found);
+          });
+        });
+      }
 
       function renderActive(track) {
         if (!track) return;
@@ -272,6 +294,7 @@
         if (history.replaceState) {
           history.replaceState(null, "", "#" + track.id);
         }
+        renderSwitcher();
         renderGrid();
       }
 
@@ -355,9 +378,9 @@
         };
       };
 
-      // Deep-link support (#kaal-hoon-main-11-32)
+      // Deep-link support (#karma-mera-2-47) or default to latest drop
       const hashId = (location.hash || "").replace(/^#/, "");
-      const initial = tracks.find(t => t.id === hashId) || tracks[0];
+      const initial = tracks.find(t => t.id === hashId) || tracks[tracks.length - 1];
       renderUpcoming();
       setMeaningLang("both");
       if (initial) renderActive(initial);
