@@ -336,6 +336,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Every crown, every roar, every flash of brilliance in the entire cosmos is just one spark (ek chingaari) from His infinite fire.",
     featured: true
+  },
+  {
+    id: "pahiya-12-13",
+    number: "15",
+    sunoId: "bf1ad70b-bac8-4152-972b-d5c9a945074b",
+    sunoShareUrl: "https://suno.com/s/LW52HaKI5x5arhmy",
+    cover: "https://cdn2.suno.ai/image_large_bf1ad70b-bac8-4152-972b-d5c9a945074b.jpeg",
+    titleHi: "पहिया",
+    titleEn: "Pahiya",
+    chapter: "Adhyay 12 · Shloka 13",
+    yogaName: "Bhakti Yoga",
+    style: "Mafia Rap · Zero Ego, Unshakeable Balance",
+    mood: "Equanimity & Forgiveness",
+    sanskrit:
+      "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च ।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥",
+    translit:
+      "Adveṣṭā sarva-bhūtānāṁ maitraḥ karuṇa eva ca |\nnirmamo nirahaṅkāraḥ sama-duḥkha-sukhaḥ kṣamī ||",
+    meaningHi:
+      "जो किसी भी प्राणी से द्वेष नहीं रखता, सबका मित्र और करुणावान है, जो ममता और अहंकार से रहित, सुख-दुःख में समान और क्षमाशील है — वही भक्त मुझे प्रिय है।",
+    meaningEn:
+      "One who bears no malice toward any being, who is friendly and compassionate, free from possessiveness and ego, equal in joy and sorrow, and forgiving — such a devotee is dear to Me.",
+    vibeNote:
+      "The wheel keeps turning through highs and lows — zero hatred, zero ego, steady as stone in both pain and glory. True strength doesn't need to flex.",
+    featured: true
   }
 ];
 
