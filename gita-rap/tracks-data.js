@@ -264,6 +264,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Pure unseen-architect energy — everyone sees the pearls, almost nobody sees the single thread holding the whole universe together.",
     featured: true
+  },
+  {
+    id: "haath-mein-kaam-8-7",
+    number: "12",
+    sunoId: "44bb9b87-140c-4c0e-9ca5-83ad13cc404c",
+    sunoShareUrl: "https://suno.com/s/bpaQgGlbQIz3hS7l",
+    cover: "https://cdn2.suno.ai/image_large_44bb9b87-140c-4c0e-9ca5-83ad13cc404c.jpeg",
+    titleHi: "हाथ में काम, मन में श्याम",
+    titleEn: "Haath Mein Kaam, Mann Mein Shyam",
+    chapter: "Adhyay 8 · Shloka 7",
+    yogaName: "Akshara Brahma Yoga",
+    style: "Mafia Rap · Remember Me & Fight",
+    mood: "Warrior Devotion & Grind",
+    sanskrit:
+      "तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च ।\nमय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम् ॥",
+    translit:
+      "Tasmāt sarveṣu kāleṣu mām anusmara yudhya ca |\nmayy arpita-mano-buddhir mām evaiṣyasy asaṁśayam ||",
+    meaningHi:
+      "इसलिए हे अर्जुन! तू सब समय में निरन्तर मेरा स्मरण कर और युद्ध भी कर। मुझमें अर्पण किए हुए मन और बुद्धि वाला तू निस्सन्देह मुझको ही प्राप्त होगा।",
+    meaningEn:
+      "Therefore, O Arjuna, remember Me at all times and fight. With your mind and intellect surrendered to Me, you shall attain Me without a shadow of doubt.",
+    vibeNote:
+      "Sri Krishna's ultimate warrior-devotee code — 'mām anusmara yudhya ca': don't escape to a cave, keep Shyam locked in your heart and win your battle on the field.",
+    featured: true
   }
 ];
 
