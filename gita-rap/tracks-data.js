@@ -312,6 +312,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "No gold bribes, no fake grandeur — the King of the Universe only measures real loyalty. One leaf or a drop of water given with heart beats every palace.",
     featured: true
+  },
+  {
+    id: "ek-chingaari-10-41",
+    number: "14",
+    sunoId: "44f7e87a-01e8-45d3-9c28-3b7e2c208432",
+    sunoShareUrl: "https://suno.com/s/g4Cens6p1qJ3Jn2S",
+    cover: "https://cdn2.suno.ai/image_large_44f7e87a-01e8-45d3-9c28-3b7e2c208432.jpeg",
+    titleHi: "एक चिंगारी",
+    titleEn: "Ek Chingaari",
+    chapter: "Adhyay 10 · Shloka 41",
+    yogaName: "Vibhuti Yoga",
+    style: "Mafia Rap · Spark of Splendor",
+    mood: "Brilliance & Divine Power",
+    sanskrit:
+      "यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा ।\nतत्तदेवावगच्छ त्वं मम तेजोंऽशसम्भवम् ॥",
+    translit:
+      "Yad yad vibhūtimat sattvaṁ śrīmad ūrjitam eva vā |\ntat tad evāvagaccha tvaṁ mama tejo-'ṁśa-sambhavam ||",
+    meaningHi:
+      "जो-जो ऐश्वर्ययुक्त, कान्तियुक्त और शक्तियुक्त वस्तु है, उस-उसको तू मेरे तेज के ही एक अंश (एक चिंगारी) से उत्पन्न हुआ जान।",
+    meaningEn:
+      "Know that whatever is glorious, radiant, or mighty in this universe springs from just a single spark of My splendor.",
+    vibeNote:
+      "Every crown, every roar, every flash of brilliance in the entire cosmos is just one spark (ek chingaari) from His infinite fire.",
+    featured: true
   }
 ];
 
