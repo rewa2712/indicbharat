@@ -288,6 +288,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Sri Krishna's ultimate warrior-devotee code — 'mām anusmara yudhya ca': don't escape to a cave, keep Shyam locked in your heart and win your battle on the field.",
     featured: true
+  },
+  {
+    id: "ek-patta-ek-phool-9-26",
+    number: "13",
+    sunoId: "85bbbe1a-6ba6-4249-b147-bb393fd3b558",
+    sunoShareUrl: "https://suno.com/s/LiGp533WgIf6sOic",
+    cover: "https://cdn2.suno.ai/image_large_85bbbe1a-6ba6-4249-b147-bb393fd3b558.jpeg",
+    titleHi: "एक पत्ता, एक फूल",
+    titleEn: "Ek Patta, Ek Phool",
+    chapter: "Adhyay 9 · Shloka 26",
+    yogaName: "Raja Vidya Raja Guhya Yoga",
+    style: "Mafia Rap · Loyalty Over Gold",
+    mood: "Pure Devotion & Real Respect",
+    sanskrit:
+      "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति ।\nतदहं भक्त्युपहृतमश्नामि प्रयतात्मनः ॥",
+    translit:
+      "Patraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati |\ntad ahaṁ bhakty-upahṛtam aśnāmi prayatātmanaḥ ||",
+    meaningHi:
+      "जो कोई भक्त मेरे लिए प्रेम से एक पत्ता, एक फूल, फल या जल अर्पण करता है, उस शुद्धचित्त भक्त का प्रेमपूर्वक अर्पण किया हुआ वह सब मैं स्वीकार करता हूँ।",
+    meaningEn:
+      "Whoever offers Me with devotion a single leaf, a flower, a fruit, or water — that offering of love from a pure heart I gladly accept.",
+    vibeNote:
+      "No gold bribes, no fake grandeur — the King of the Universe only measures real loyalty. One leaf or a drop of water given with heart beats every palace.",
+    featured: true
   }
 ];
 
