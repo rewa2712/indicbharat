@@ -48,6 +48,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The ultimate hustle & self-mastery verse of the Bhagavad Gita — zero excuses, zero obsession with applause, pure ruthless execution on a dark mafia beat.",
     featured: true
+  },
+  {
+    id: "teen-darwaze-16-21",
+    number: "03",
+    sunoId: "8c4721c2-c723-48aa-b94a-d6f3a7f9892f",
+    sunoShareUrl: "https://suno.com/s/QQEoRD2UVDe624dV",
+    cover: "https://cdn2.suno.ai/image_large_8c4721c2-c723-48aa-b94a-d6f3a7f9892f.jpeg",
+    titleHi: "तीन दरवाज़े",
+    titleEn: "Teen Darwaze",
+    chapter: "Adhyay 16 · Shloka 21",
+    yogaName: "Daivasura Sampad Vibhaga Yoga",
+    style: "Mafia Rap · Dark Warning",
+    mood: "Discipline & Self-Control",
+    sanskrit:
+      "त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः ।\nकामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत् ॥",
+    translit:
+      "Tri-vidhaṁ narakasyedaṁ dvāraṁ nāśanam ātmanaḥ |\nkāmaḥ krodhas tathā lobhas tasmād etat trayaṁ tyajet ||",
+    meaningHi:
+      "काम (वासना), क्रोध (गुस्सा) और लोभ (लालच) — ये तीन प्रकार के नरक के द्वार हैं, जो आत्मा का नाश करने वाले हैं। इसलिए इन तीनों का त्याग कर देना चाहिए।",
+    meaningEn:
+      "There are three gates leading to self-destructive hell: lust (kāma), anger (krodha), and greed (lobha). Therefore, every wise person must renounce all three.",
+    vibeNote:
+      "A cold underworld warning straight from Sri Krishna — lust, rage, and greed are the three gates that destroy empires from within. Lock all three doors.",
+    featured: true
   }
 ];
 
