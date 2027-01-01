@@ -144,6 +144,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Pure indestructible energy — blades, fire, floods, and storms can't touch the real self. The ultimate fearless mafia-rap flex straight from Sri Krishna.",
     featured: true
+  },
+  {
+    id: "aur-zara-3-37",
+    number: "07",
+    sunoId: "05e1e91a-2918-4a74-867e-e1228faafabe",
+    sunoShareUrl: "https://suno.com/s/J9FA3anhvZy9s5tw",
+    cover: "https://cdn2.suno.ai/image_large_05e1e91a-2918-4a74-867e-e1228faafabe.jpeg",
+    titleHi: "और ज़रा",
+    titleEn: "Aur Zara",
+    chapter: "Adhyay 3 · Shloka 37",
+    yogaName: "Karma Yoga",
+    style: "Mafia Rap · Insatiable Hunger",
+    mood: "Desire & The Inner Enemy",
+    sanskrit:
+      "काम एष क्रोध एष रजोगुणसमुद्भवः ।\nमहाशनो महापाप्मा विद्ध्येनमिह वैरिणम् ॥",
+    translit:
+      "Kāma eṣa krodha eṣa rajo-guṇa-samudbhavaḥ |\nmahāśano mahā-pāpmā viddhy enam iha vairiṇam ||",
+    meaningHi:
+      "श्रीकृष्ण कहते हैं — \"यह काम (अतृप्त इच्छा) और क्रोध ही है, जो रजोगुण से उत्पन्न होता है। यह महाशन (कभी न भरने वाला) और महापापी है — इसी को इस संसार में अपना सबसे बड़ा शत्रु जान।\"",
+    meaningEn:
+      "Sri Krishna says: \"It is insatiable desire and wrath, born of the mode of passion — all-devouring and deeply destructive. Know this alone to be your fiercest enemy in this world.\"",
+    vibeNote:
+      "The 'mahāśana' trap — the endless whisper of 'just a little more' (aur zara) that turns ambition into addiction and rage. Sri Krishna names the real rival inside your own head.",
+    featured: true
   }
 ];
 
