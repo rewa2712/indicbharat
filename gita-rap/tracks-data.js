@@ -360,6 +360,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The wheel keeps turning through highs and lows — zero hatred, zero ego, steady as stone in both pain and glory. True strength doesn't need to flex.",
     featured: true
+  },
+  {
+    id: "tan-hai-khet-13-2",
+    number: "16",
+    sunoId: "295cb83e-90dd-4b11-b2d1-1f4af8060ed2",
+    sunoShareUrl: "https://suno.com/s/Lp6qgI2HdOkwL4dk",
+    cover: "https://cdn2.suno.ai/image_large_295cb83e-90dd-4b11-b2d1-1f4af8060ed2.jpeg",
+    titleHi: "तन है खेत",
+    titleEn: "Tan Hai Khet",
+    chapter: "Adhyay 13 · Shloka 2",
+    yogaName: "Kshetra Kshetrajna Vibhaga Yoga",
+    style: "Mafia Rap · Field & The Witness",
+    mood: "Self-Awareness & Inner Watch",
+    sanskrit:
+      "इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते ।\nएतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः ॥",
+    translit:
+      "Idaṁ śarīraṁ kaunteya kṣetram ity abhidhīyate |\netad yo vetti taṁ prāhuḥ kṣetrajña iti tad-vidaḥ ||",
+    meaningHi:
+      "हे कौन्तेय (अर्जुन)! यह शरीर 'क्षेत्र' (खेत) कहलाता है और जो इस शरीर को जानता है, उसे ज्ञानीजन 'क्षेत्रज्ञ' (इस खेत का जानने वाला) कहते हैं।",
+    meaningEn:
+      "O son of Kunti, this body is called the Field (kṣetra), and the one who knows and witnesses this body is called the Knower of the Field (kṣetrajña) by the wise.",
+    vibeNote:
+      "The body is just the turf (kṣetra) — you are the silent watcher who owns the field. Whatever you plant in this ground is what you harvest.",
+    featured: true
   }
 ];
 
