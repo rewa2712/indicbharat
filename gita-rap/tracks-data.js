@@ -216,6 +216,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Moving through the muddiest world with zero stain — like water rolling off a lotus leaf. Pure cold detachment and untouchable composure.",
     featured: true
+  },
+  {
+    id: "phir-lauta-6-26",
+    number: "10",
+    sunoId: "d122c49e-789a-4bde-bb1e-f02ae900f561",
+    sunoShareUrl: "https://suno.com/s/VDVAZCrZ66ydXWrr",
+    cover: "https://cdn2.suno.ai/image_large_d122c49e-789a-4bde-bb1e-f02ae900f561.jpeg",
+    titleHi: "फिर लौटा",
+    titleEn: "Phir Lauta",
+    chapter: "Adhyay 6 · Shloka 26",
+    yogaName: "Dhyana Yoga",
+    style: "Mafia Rap · Mind Mastery & Comeback",
+    mood: "Relentless Focus & Return",
+    sanskrit:
+      "यतो यतो निश्चरति मनश्चञ्चलमस्थिरम् ।\nततस्ततो नियम्यैतदात्मन्येव वशं नयेत् ॥",
+    translit:
+      "Yato yato niścarati manaś cañcalam asthiram |\ntatas tato niyamyaitad ātmany eva vaśaṁ nayet ||",
+    meaningHi:
+      "यह चञ्चल और अस्थिर मन जिन-जिन विषयों में भागे, वहाँ-वहाँ से उसे बार-बार रोककर अपने आत्मा के ही वश में लाना चाहिए।",
+    meaningEn:
+      "From wherever the restless, unsteady mind wanders away, one must repeatedly rein it back and bring it under the sole command of the Self.",
+    vibeNote:
+      "A cold mental-discipline anthem — no matter how many times the restless mind drifts into distractions, pull it back on a leash and return to the throne every single time.",
+    featured: true
   }
 ];
 
