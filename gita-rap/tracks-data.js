@@ -96,6 +96,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The opening verse of the entire Bhagavad Gita — Dhritarashtra draws the bloodline between 'mine' (māmakāḥ) and 'theirs' (pāṇḍavāḥ), exposing how blind ego sparks the greatest war in history.",
     featured: true
+  },
+  {
+    id: "dhanush-neeche-1-46",
+    number: "05",
+    sunoId: "e2b5228d-bc4e-4725-9381-dc2ea45fd8e9",
+    sunoShareUrl: "https://suno.com/s/f3jZR8K6t2DNP1Pa",
+    cover: "https://cdn2.suno.ai/image_large_e2b5228d-bc4e-4725-9381-dc2ea45fd8e9.jpeg",
+    titleHi: "धनुष नीचे",
+    titleEn: "Dhanush Neeche",
+    chapter: "Adhyay 1 · Shloka 46",
+    yogaName: "Arjuna Vishada Yoga",
+    style: "Mafia Rap · Heavy Inner Conflict",
+    mood: "Doubt Before Awakening",
+    sanskrit:
+      "यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः ।\nधार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत् ॥",
+    translit:
+      "Yadi mām apratīkāram aśastraṁ śastra-pāṇayaḥ |\ndhārtarāṣṭrā raṇe hanyus tan me kṣemataraṁ bhavet ||",
+    meaningHi:
+      "अर्जुन कहते हैं — \"यदि शस्त्रधारी धृतराष्ट्र के पुत्र रणभूमि में मुझ शस्त्ररहित और प्रतिकार न करने वाले को मार भी डालें, तो वह मेरे लिए अधिक कल्याणकारी होगा।\"",
+    meaningEn:
+      "Arjuna says: \"It would be far better for me if the armed sons of Dhritarashtra were to slay me unarmed and unresisting on the battlefield, than for me to strike my own kin.\"",
+    vibeNote:
+      "The darkest breaking point on Kurukshetra — Arjuna drops his legendary Gandiva bow and sinks down in the chariot, right before Sri Krishna ignites the timeless wisdom of the Gita.",
+    featured: true
   }
 ];
 
