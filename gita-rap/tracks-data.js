@@ -408,6 +408,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "In Sanskrit, 'guṇa' literally means rope — three invisible cords (light, fire, and shadow) tying down an unstoppable soul until you learn to cut free.",
     featured: true
+  },
+  {
+    id: "hawa-le-chali-mehak-15-8",
+    number: "18",
+    sunoId: "c8275503-6388-4563-8e72-d440f03893d4",
+    sunoShareUrl: "https://suno.com/s/1UixSTAgmCv0VwNz",
+    cover: "https://cdn2.suno.ai/image_large_c8275503-6388-4563-8e72-d440f03893d4.jpeg",
+    titleHi: "हवा ले चली महक",
+    titleEn: "Hawa Le Chali Mehak",
+    chapter: "Adhyay 15 · Shloka 8",
+    yogaName: "Purushottama Yoga",
+    style: "Mafia Rap · Soul & The Wind",
+    mood: "Journey Beyond the Body",
+    sanskrit:
+      "शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः ।\nगृहीत्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥",
+    translit:
+      "Śarīraṁ yad avāpnoti yac cāpy utkrāmatīśvaraḥ |\ngṛhītvaitāni saṁyāti vāyur gandhān ivāśayāt ||",
+    meaningHi:
+      "वायु जैसे गन्ध के स्थान से सुगन्ध को लेकर आगे बढ़ जाती है, वैसे ही जीवात्मा भी पुराने शरीर को छोड़कर मन और इन्द्रियों को साथ लेकर नए शरीर की ओर प्रस्थान करता है।",
+    meaningEn:
+      "Just as the wind carries fragrances from their source, so does the soul carry the mind and senses along when departing one body and entering another.",
+    vibeNote:
+      "Bodies change like safe houses, but whatever scent you carry inside — your mind, habits, and karma — travels with the soul like perfume on the wind.",
+    featured: true
   }
 ];
 
