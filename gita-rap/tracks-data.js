@@ -192,6 +192,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The most iconic promise in Indian civilization — when chaos takes over the streets and the flame of dharma flickers, the Boss steps back onto the board Himself.",
     featured: true
+  },
+  {
+    id: "kamal-ka-patta-5-10",
+    number: "09",
+    sunoId: "c8f84d23-6649-4670-81ea-8210d1748f64",
+    sunoShareUrl: "https://suno.com/s/gGBa6nBLa40hA66Q",
+    cover: "https://cdn2.suno.ai/image_large_c8f84d23-6649-4670-81ea-8210d1748f64.jpeg",
+    titleHi: "कमल का पत्ता",
+    titleEn: "Kamal Ka Patta",
+    chapter: "Adhyay 5 · Shloka 10",
+    yogaName: "Karma Sanyasa Yoga",
+    style: "Mafia Rap · Untouched & Detached",
+    mood: "Clean Hands in a Dirty World",
+    sanskrit:
+      "ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः ।\nलिप्यते न स पापेन पद्मपत्रमिवाम्भसा ॥",
+    translit:
+      "Brahmaṇy ādhāya karmāṇi saṅgaṁ tyaktvā karoti yaḥ |\nlipyate na sa pāpena padma-patram ivāmbhasā ||",
+    meaningHi:
+      "जो मनुष्य सब कर्मों को परमात्मा में अर्पण करके और आसक्ति को त्याग कर कर्म करता है, वह जल में रहने वाले कमल के पत्ते की तरह पाप से लिप्त नहीं होता।",
+    meaningEn:
+      "One who dedicates all actions to the Supreme and acts without attachment is never stained by sin — just as a lotus leaf remains completely untouched by water.",
+    vibeNote:
+      "Moving through the muddiest world with zero stain — like water rolling off a lotus leaf. Pure cold detachment and untouchable composure.",
+    featured: true
   }
 ];
 
