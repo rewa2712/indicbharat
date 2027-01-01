@@ -456,6 +456,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Real bosses don't bark — every word is weighed, truthful, calm, and sharp. Master your tongue and you command the entire room.",
     featured: true
+  },
+  {
+    id: "meri-sharan-aa-18-66",
+    number: "20",
+    sunoId: "31424ab3-9259-49f4-ba1d-e2882f7e23ca",
+    sunoShareUrl: "https://suno.com/s/rwVZnYdg45xVejuo",
+    cover: "https://cdn2.suno.ai/image_large_31424ab3-9259-49f4-ba1d-e2882f7e23ca.jpeg",
+    titleHi: "मेरी शरण आ",
+    titleEn: "Meri Sharan Aa",
+    chapter: "Adhyay 18 · Shloka 66",
+    yogaName: "Moksha Sanyasa Yoga · Grand Finale",
+    style: "Mafia Rap · Dark Choir & Total Surrender",
+    mood: "Fearless Grace & Liberation",
+    sanskrit:
+      "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज ।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥",
+    translit:
+      "Sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja |\nahaṁ tvāṁ sarva-pāpebhyo mokṣayiṣyāmi mā śucaḥ ||",
+    meaningHi:
+      "सम्पूर्ण धर्मों (अन्य सभी आश्रयों) को त्यागकर केवल एक मेरी शरण में आ जा। मैं तुझे सभी पापों से मुक्त कर दूँगा — तू शोक मत कर।",
+    meaningEn:
+      "Abandon all lesser anxieties and surrender unto Me alone. I shall liberate you from every sin and burden — do not grieve or fear.",
+    vibeNote:
+      "The ultimate final vow of the Bhagavad Gita — 'mā śucaḥ' (do not fear). Drop every weight, walk under His protection, and step out untouchable. All 18 chapters complete.",
+    featured: true
   }
 ];
 
@@ -463,21 +487,21 @@ window.GITA_RAP_UPCOMING = [
   {
     chapter: "Gita 2.20",
     title: "न जायते म्रियते · Unborn, Unkillable Soul",
-    vibe: "Dark Cinematic Drill"
+    vibe: "Season 2 · Dark Cinematic Drill"
   },
   {
     chapter: "Gita 6.5",
     title: "उद्धरेदात्मनात्मानम् · Be Your Own Empire",
-    vibe: "Self-Mastery Boss Anthem"
+    vibe: "Season 2 · Self-Mastery Boss Anthem"
   },
   {
     chapter: "Gita 2.14",
     title: "मात्रास्पर्शास्तु कौन्तेय · Unshaken in the Storm",
-    vibe: "Cold Stoic Trap Flow"
+    vibe: "Season 2 · Cold Stoic Trap Flow"
   },
   {
-    chapter: "Gita 18.66",
-    title: "सर्वधर्मान्परित्यज्य · Fear Nothing, Walk With Me",
-    vibe: "Final Chapter Dark Choir Rap"
+    chapter: "Gita 18.78",
+    title: "यत्र योगेश्वरः कृष्णो · Certain Victory",
+    vibe: "Bonus Finale · Kurukshetra Triumph"
   }
 ];
