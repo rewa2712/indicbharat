@@ -240,6 +240,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "A cold mental-discipline anthem — no matter how many times the restless mind drifts into distractions, pull it back on a leash and return to the throne every single time.",
     featured: true
+  },
+  {
+    id: "moti-anek-dhaaga-ek-7-7",
+    number: "11",
+    sunoId: "b92cf2a5-823b-4d20-9585-7eac182b3f19",
+    sunoShareUrl: "https://suno.com/s/JNUhIA8dlo4hWReF",
+    cover: "https://cdn2.suno.ai/image_large_b92cf2a5-823b-4d20-9585-7eac182b3f19.jpeg",
+    titleHi: "मोती अनेक, धागा एक",
+    titleEn: "Moti Anek, Dhaaga Ek",
+    chapter: "Adhyay 7 · Shloka 7",
+    yogaName: "Jnana Vijnana Yoga",
+    style: "Mafia Rap · Hidden Thread of Power",
+    mood: "Unity & Cosmic Authority",
+    sanskrit:
+      "मत्तः परतरं नान्यत्किञ्चिदस्ति धनञ्जय ।\nमयि सर्वमिदं प्रोतं सूत्रे मणिगणा इव ॥",
+    translit:
+      "Mattaḥ parataraṁ nānyat kiñcid asti dhanañjaya |\nmayi sarvam idaṁ protaṁ sūtre maṇi-gaṇā iva ||",
+    meaningHi:
+      "हे धनञ्जय (अर्जुन)! मुझसे बढ़कर अन्य कुछ भी नहीं है। यह सम्पूर्ण जगत मुझमें उसी प्रकार पिरोया हुआ है, जैसे एक ही धागे में अनेक मोती पिरोए रहते हैं।",
+    meaningEn:
+      "O Dhananjaya, there is no truth higher than Me. Everything in this universe rests strung upon Me, like countless pearls threaded on a single string.",
+    vibeNote:
+      "Pure unseen-architect energy — everyone sees the pearls, almost nobody sees the single thread holding the whole universe together.",
+    featured: true
   }
 ];
 
