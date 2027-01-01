@@ -168,15 +168,34 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The 'mahāśana' trap — the endless whisper of 'just a little more' (aur zara) that turns ambition into addiction and rage. Sri Krishna names the real rival inside your own head.",
     featured: true
+  },
+  {
+    id: "jab-dharma-ki-lau-4-7",
+    number: "08",
+    sunoId: "db166cc1-5e7a-4d69-8a2d-6852e51bd8c0",
+    sunoShareUrl: "https://suno.com/s/j4Vyrij7O8IcNN14",
+    cover: "https://cdn2.suno.ai/image_large_db166cc1-5e7a-4d69-8a2d-6852e51bd8c0.jpeg",
+    titleHi: "जब धर्म की लौ डगमगाए",
+    titleEn: "Jab Dharma Ki Lau Dagmagaye",
+    chapter: "Adhyay 4 · Shloka 7",
+    yogaName: "Jnana Karma Sanyasa Yoga",
+    style: "Mafia Rap · Heavy 808s & Return of the King",
+    mood: "Dharma & Divine Intervention",
+    sanskrit:
+      "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
+    translit:
+      "Yadā yadā hi dharmasya glānir bhavati bhārata |\nabhyutthānam adharmasya tadātmānaṁ sṛjāmy aham ||",
+    meaningHi:
+      "हे भारत (अर्जुन)! जब-जब धर्म की हानि होती है और अधर्म बढ़ने लगता है, तब-तब मैं स्वयं को इस संसार में प्रकट करता हूँ (अवतार लेता हूँ)।",
+    meaningEn:
+      "Whenever there is a decline in righteousness (dharma) and a rise in unrighteousness (adharma), O Bharata, at that time I manifest Myself into the world.",
+    vibeNote:
+      "The most iconic promise in Indian civilization — when chaos takes over the streets and the flame of dharma flickers, the Boss steps back onto the board Himself.",
+    featured: true
   }
 ];
 
 window.GITA_RAP_UPCOMING = [
-  {
-    chapter: "Gita 4.7",
-    title: "यदा यदा हि धर्मस्य · Whenever Dharma Falls",
-    vibe: "Heavy 808s · Return of the King"
-  },
   {
     chapter: "Gita 2.20",
     title: "न जायते म्रियते · Unborn, Unkillable Soul",
@@ -191,5 +210,10 @@ window.GITA_RAP_UPCOMING = [
     chapter: "Gita 2.14",
     title: "मात्रास्पर्शास्तु कौन्तेय · Unshaken in the Storm",
     vibe: "Cold Stoic Trap Flow"
+  },
+  {
+    chapter: "Gita 18.66",
+    title: "सर्वधर्मान्परित्यज्य · Fear Nothing, Walk With Me",
+    vibe: "Final Chapter Dark Choir Rap"
   }
 ];
