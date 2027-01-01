@@ -384,6 +384,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The body is just the turf (kṣetra) — you are the silent watcher who owns the field. Whatever you plant in this ground is what you harvest.",
     featured: true
+  },
+  {
+    id: "teen-rassiyan-14-5",
+    number: "17",
+    sunoId: "e221fcc1-2c12-449c-82b2-8a6f8044ebc2",
+    sunoShareUrl: "https://suno.com/s/9g6qVVwzVRyNLFvt",
+    cover: "https://cdn2.suno.ai/image_large_e221fcc1-2c12-449c-82b2-8a6f8044ebc2.jpeg",
+    titleHi: "तीन रस्सियाँ",
+    titleEn: "Teen Rassiyan",
+    chapter: "Adhyay 14 · Shloka 5",
+    yogaName: "Gunatraya Vibhaga Yoga",
+    style: "Mafia Rap · Sattva, Rajas & Tamas",
+    mood: "Breaking the Invisible Chains",
+    sanskrit:
+      "सत्त्वं रजस्तम इति गुणाः प्रकृतिसम्भवाः ।\nनिबध्नन्ति महाबाहो देहे देहिनमव्ययम् ॥",
+    translit:
+      "Sattvaṁ rajas tama iti guṇāḥ prakṛti-sambhavāḥ |\nnibadhnanti mahā-bāho dehe dehinam avyayam ||",
+    meaningHi:
+      "हे महाबाहो (अर्जुन)! सत्त्वगुण, रजोगुण और तमोगुण — प्रकृति से उत्पन्न ये तीनों गुण (तीन रस्सियाँ) अविनाशी जीवात्मा को शरीर में बाँधते हैं।",
+    meaningEn:
+      "O mighty-armed Arjuna, Sattva (clarity), Rajas (passion), and Tamas (inertia) — these three strands born of nature bind the imperishable soul within the body.",
+    vibeNote:
+      "In Sanskrit, 'guṇa' literally means rope — three invisible cords (light, fire, and shadow) tying down an unstoppable soul until you learn to cut free.",
+    featured: true
   }
 ];
 
