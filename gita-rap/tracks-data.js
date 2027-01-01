@@ -432,6 +432,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "Bodies change like safe houses, but whatever scent you carry inside — your mind, habits, and karma — travels with the soul like perfume on the wind.",
     featured: true
+  },
+  {
+    id: "bolne-ka-dhang-17-15",
+    number: "19",
+    sunoId: "f52edb77-24d9-41ef-90e9-fddc62aa6491",
+    sunoShareUrl: "https://suno.com/s/aVwAGch3czm6KUiY",
+    cover: "https://cdn2.suno.ai/image_large_f52edb77-24d9-41ef-90e9-fddc62aa6491.jpeg",
+    titleHi: "बोलने का ढंग",
+    titleEn: "Bolne Ka Dhang",
+    chapter: "Adhyay 17 · Shloka 15",
+    yogaName: "Shraddhatraya Vibhaga Yoga",
+    style: "Mafia Rap · Power of Measured Words",
+    mood: "Discipline of Speech",
+    sanskrit:
+      "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् ।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते ॥",
+    translit:
+      "Anudvega-karaṁ vākyaṁ satyaṁ priya-hitaṁ ca yat |\nsvādhyāyābhyasanaṁ caiva vāṅ-mayaṁ tapa ucyate ||",
+    meaningHi:
+      "जो उद्वेग न करने वाला, प्रिय, हितकारक और सत्य भाषण है तथा शास्त्रों का स्वाध्याय करना — यही वाणी का तप (बोलने का सच्चा ढंग) कहलाता है।",
+    meaningEn:
+      "Words that cause no agitation, that are truthful, pleasant, and beneficial, along with self-study of sacred wisdom — this is called the austerity of speech.",
+    vibeNote:
+      "Real bosses don't bark — every word is weighed, truthful, calm, and sharp. Master your tongue and you command the entire room.",
+    featured: true
   }
 ];
 
