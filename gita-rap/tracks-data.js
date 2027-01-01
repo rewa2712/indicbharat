@@ -120,6 +120,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The darkest breaking point on Kurukshetra — Arjuna drops his legendary Gandiva bow and sinks down in the chariot, right before Sri Krishna ignites the timeless wisdom of the Gita.",
     featured: true
+  },
+  {
+    id: "dhaar-ke-paar-2-23",
+    number: "06",
+    sunoId: "1b36440e-664a-42ed-99a2-fde9814404f1",
+    sunoShareUrl: "https://suno.com/s/oeE0RZw1jMTfE29M",
+    cover: "https://cdn2.suno.ai/image_large_1b36440e-664a-42ed-99a2-fde9814404f1.jpeg",
+    titleHi: "धार के पार",
+    titleEn: "Dhaar Ke Paar",
+    chapter: "Adhyay 2 · Shloka 23",
+    yogaName: "Sankhya Yoga",
+    style: "Mafia Rap · Untouchable Soul",
+    mood: "Fearless & Indestructible",
+    sanskrit:
+      "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।\nन चैनं क्लेदयन्त्यापो न शोषयति मारुतः ॥",
+    translit:
+      "Nainaṁ chindanti śastrāṇi nainaṁ dahati pāvakaḥ |\nna cainaṁ kledayanty āpo na śoṣayati mārutaḥ ||",
+    meaningHi:
+      "इस आत्मा को शस्त्र काट नहीं सकते, अग्नि जला नहीं सकती, जल भिगो नहीं सकता और वायु सुखा नहीं सकती।",
+    meaningEn:
+      "Weapons cannot pierce or cut the soul, fire cannot burn it, water cannot drench it, and the wind cannot wither or dry it.",
+    vibeNote:
+      "Pure indestructible energy — blades, fire, floods, and storms can't touch the real self. The ultimate fearless mafia-rap flex straight from Sri Krishna.",
+    featured: true
   }
 ];
 
