@@ -72,6 +72,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "A cold underworld warning straight from Sri Krishna — lust, rage, and greed are the three gates that destroy empires from within. Lock all three doors.",
     featured: true
+  },
+  {
+    id: "mere-aur-unke-1-1",
+    number: "04",
+    sunoId: "25ad73a5-e36a-4c4a-a351-5eb89992525c",
+    sunoShareUrl: "https://suno.com/s/BPMi2vd1m80fQE05",
+    cover: "https://cdn2.suno.ai/image_large_25ad73a5-e36a-4c4a-a351-5eb89992525c.jpeg",
+    titleHi: "मेरे और उनके",
+    titleEn: "Mere Aur Unke",
+    chapter: "Adhyay 1 · Shloka 1",
+    yogaName: "Arjuna Vishada Yoga",
+    style: "Mafia Rap · Dynasty & Turf War",
+    mood: "Tension & Blind Attachment",
+    sanskrit:
+      "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥",
+    translit:
+      "Dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+    meaningHi:
+      "धृतराष्ट्र ने कहा — \"हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से एकत्र हुए मेरे पुत्रों (मामकाः) और पाण्डु के पुत्रों ने क्या किया?\"",
+    meaningEn:
+      "Dhritarashtra asked: \"O Sanjaya, assembled on the sacred battlefield of Kurukshetra, eager for war, what did my sons and the sons of Pandu do?\"",
+    vibeNote:
+      "The opening verse of the entire Bhagavad Gita — Dhritarashtra draws the bloodline between 'mine' (māmakāḥ) and 'theirs' (pāṇḍavāḥ), exposing how blind ego sparks the greatest war in history.",
+    featured: true
   }
 ];
 
