@@ -1,4 +1,4 @@
-const CACHE_NAME = "indic-bharat-v31";
+const CACHE_NAME = "indic-bharat-v32";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
   "/assets/stories-katha.jpg",
   "/assets/kathaloka-universe.jpg",
   "/assets/gita-rap.jpg",
+  "/assets/gita-rap/kaal-hoon-main-cover.jpg",
   "/assets/games-khel.jpg",
   "/assets/stories/cat-panchatantra.jpg",
   "/assets/stories/cat-vikram-betaal.jpg",

@@ -6,7 +6,7 @@ window.GITA_RAP_TRACKS = [
     number: "01",
     sunoId: "460cd25e-bf12-4b3a-8f63-6bb6dcf7e308",
     sunoShareUrl: "https://suno.com/s/lf5vk9iwApAMd5i0",
-    cover: "https://cdn2.suno.ai/image_large_460cd25e-bf12-4b3a-8f63-6bb6dcf7e308.jpeg",
+    cover: "../assets/gita-rap/kaal-hoon-main-cover.jpg",
     titleHi: "काल हूँ मैं",
     titleEn: "Kaal Hoon Main",
     chapter: "Adhyay 11 · Shloka 32",
