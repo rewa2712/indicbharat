@@ -504,6 +504,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The first tactical move on Kurukshetra — Duryodhana scans the rival formation and walks straight to the war-room commander before the first arrow flies.",
     featured: true
+  },
+  {
+    id: "mausam-hai-2-14",
+    number: "22",
+    sunoId: "4daa74b8-a3b1-4a9e-96a6-87c161ec4444",
+    sunoShareUrl: "https://suno.com/s/0f8J0QLKQ2J5i2gH",
+    cover: "https://cdn2.suno.ai/image_large_4daa74b8-a3b1-4a9e-96a6-87c161ec4444.jpeg",
+    titleHi: "मौसम है",
+    titleEn: "Mausam Hai",
+    chapter: "Adhyay 2 · Shloka 14",
+    yogaName: "Sankhya Yoga",
+    style: "Mafia Rap · Cold Stoic Endurance",
+    mood: "Unshaken in Every Storm",
+    sanskrit:
+      "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥",
+    translit:
+      "Mātrā-sparśās tu kaunteya śītoṣṇa-sukha-duḥkha-dāḥ |\nāgamāpāyino 'nityās tāṁs titikṣasva bhārata ||",
+    meaningHi:
+      "हे कुन्तीपुत्र! सर्दी-गर्मी और सुख-दुःख देने वाले इन्द्रिय-विषयों के संयोग तो मौसम की तरह आने-जाने वाले और अनित्य हैं। हे भारत! तू उन्हें धैर्यपूर्वक सहन कर।",
+    meaningEn:
+      "O son of Kunti, experiences of cold and heat, pleasure and pain come and go like changing seasons and never last forever. Endure them steadily, O Bharata.",
+    vibeNote:
+      "Wins, losses, heat, cold — they're all just passing weather (mausam hai). Stand still like stone and outlast every storm.",
+    featured: true
   }
 ];
 
@@ -519,9 +543,9 @@ window.GITA_RAP_UPCOMING = [
     vibe: "Season 2 · Self-Mastery Boss Anthem"
   },
   {
-    chapter: "Gita 2.14",
-    title: "मात्रास्पर्शास्तु कौन्तेय · Unshaken in the Storm",
-    vibe: "Season 2 · Cold Stoic Trap Flow"
+    chapter: "Gita 2.62",
+    title: "ध्यायतो विषयान्पुंसः · The Chain of Obsession",
+    vibe: "Season 2 · Dark Psychological Flow"
   },
   {
     chapter: "Gita 18.78",
