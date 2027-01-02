@@ -480,6 +480,30 @@ window.GITA_RAP_TRACKS = [
     vibeNote:
       "The ultimate final vow of the Bhagavad Gita — 'mā śucaḥ' (do not fear). Drop every weight, walk under His protection, and step out untouchable. All 18 chapters complete.",
     featured: true
+  },
+  {
+    id: "pehla-kadam-1-2",
+    number: "21",
+    sunoId: "9d54207f-e35b-492c-9a19-6f3b6e7f6bbd",
+    sunoShareUrl: "https://suno.com/s/wdHVdAXMUkWkSBO7",
+    cover: "https://cdn2.suno.ai/image_large_9d54207f-e35b-492c-9a19-6f3b6e7f6bbd.jpeg",
+    titleHi: "पहला क़दम",
+    titleEn: "Pehla Kadam",
+    chapter: "Adhyay 1 · Shloka 2",
+    yogaName: "Arjuna Vishada Yoga",
+    style: "Mafia Rap · Opening Chess Move",
+    mood: "War Room Strategy & Tension",
+    sanskrit:
+      "दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा ।\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत् ॥",
+    translit:
+      "Dṛṣṭvā tu pāṇḍavānīkaṁ vyūhaṁ duryodhanas tadā |\nācāryam upasaṅgamya rājā vacanam abravīt ||",
+    meaningHi:
+      "संजय ने कहा — \"उस समय राजा दुर्योधन ने व्यूह-रचना में खड़ी पाण्डवों की सेना को देखकर आचार्य द्रोण के पास जाकर यह वचन कहा।\"",
+    meaningEn:
+      "Sanjaya said: \"Seeing the Pandava army drawn up in battle formation, King Duryodhana approached Guru Dronacharya and spoke these words.\"",
+    vibeNote:
+      "The first tactical move on Kurukshetra — Duryodhana scans the rival formation and walks straight to the war-room commander before the first arrow flies.",
+    featured: true
   }
 ];
 
